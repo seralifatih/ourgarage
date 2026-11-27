@@ -158,26 +158,40 @@ void main() {
   });
 
   group('scheduleReminder', () {
-    Future<void> schedule({
-      String ruleId = 'rule-1',
-      String vehicleId = 'vehicle-1',
-      String nickname = 'Blue Civic',
-      String typeLabel = 'Oil change',
-      DateTime? dueDate,
-      DateTime? now,
+    ReminderNotification note(
+      DateTime date, {
+      ReminderNotificationKind kind = ReminderNotificationKind.dueToday,
+      String title = 'Blue Civic: Oil change due today',
+      String body = "Tap to log it once it's done.",
     }) {
-      return service.scheduleReminder(
-        ruleId: ruleId,
-        vehicleId: vehicleId,
-        vehicleNickname: nickname,
-        typeLabel: typeLabel,
-        dueDate: dueDate ?? DateTime(2026, 9, 10),
-        now: now ?? DateTime(2026, 6, 15),
+      return ReminderNotification(
+        kind: kind,
+        date: date,
+        title: title,
+        body: body,
       );
     }
 
-    test('schedules at 09:00 local on the due date', () async {
-      await schedule(dueDate: DateTime(2026, 9, 10));
+    Future<List<ReminderNotification>> schedule({
+      String ruleId = 'rule-1',
+      String vehicleId = 'vehicle-1',
+      List<ReminderNotification>? notifications,
+      DateTime? now,
+      int? limit,
+    }) {
+      return service.scheduleReminder(
+        ScheduledReminder(
+          ruleId: ruleId,
+          vehicleId: vehicleId,
+          notifications: notifications ?? [note(DateTime(2026, 9, 10))],
+        ),
+        now: now ?? DateTime(2026, 6, 15),
+        limit: limit,
+      );
+    }
+
+    test('schedules at 09:00 local on the date', () async {
+      await schedule(notifications: [note(DateTime(2026, 9, 10))]);
 
       final at = plugin.scheduled.single.scheduledDate;
       expect(at.year, 2026);
@@ -188,22 +202,34 @@ void main() {
       expect(at.location.name, zone);
     });
 
-    test('uses the specified title and body', () async {
-      await schedule(nickname: 'Blue Civic', typeLabel: 'Oil change');
+    test('uses the planned title and body', () async {
+      await schedule(
+        notifications: [
+          note(DateTime(2026, 9, 10), title: 'The title', body: 'The body'),
+        ],
+      );
 
-      expect(plugin.scheduled.single.title, 'Blue Civic: Oil change due');
-      expect(plugin.scheduled.single.body, 'Tap to log it.');
+      expect(plugin.scheduled.single.title, 'The title');
+      expect(plugin.scheduled.single.body, 'The body');
     });
 
-    test('derives the id from the base plus a stable hash', () async {
-      await schedule(ruleId: 'rule-1');
-
-      expect(
-        plugin.scheduled.single.id,
-        NotificationService.reminderNotificationId('rule-1'),
+    test('gives each notification of a rule its own slot id', () async {
+      await schedule(
+        ruleId: 'rule-1',
+        notifications: [
+          note(DateTime(2026, 9, 3)),
+          note(DateTime(2026, 9, 10)),
+          note(DateTime(2026, 9, 17)),
+        ],
       );
+
+      expect(plugin.scheduled.map((s) => s.id), [
+        NotificationService.reminderNotificationId('rule-1'),
+        NotificationService.reminderNotificationId('rule-1', slot: 1),
+        NotificationService.reminderNotificationId('rule-1', slot: 2),
+      ]);
       expect(
-        plugin.scheduled.single.id,
+        plugin.scheduled.first.id,
         greaterThanOrEqualTo(AppConstants.reminderNotificationBase),
       );
     });
@@ -217,22 +243,39 @@ void main() {
       expect(payload['ruleId'], 'rule-1');
     });
 
-    test('skips a due date already in the past', () async {
-      await schedule(
-        dueDate: DateTime(2026, 1, 10),
-        now: DateTime(2026, 6, 15),
+    test(
+      'skips dates already in the past and returns what it scheduled',
+      () async {
+        final future = note(DateTime(2026, 9, 10));
+        final scheduled = await schedule(
+          notifications: [note(DateTime(2026, 1, 10)), future],
+          now: DateTime(2026, 6, 15),
+        );
+
+        expect(scheduled, [future]);
+        expect(plugin.scheduled, hasLength(1));
+      },
+    );
+
+    test('schedules no more than the limit, soonest first', () async {
+      final scheduled = await schedule(
+        notifications: [
+          note(DateTime(2026, 9, 3)),
+          note(DateTime(2026, 9, 10)),
+          note(DateTime(2026, 9, 17)),
+        ],
+        limit: 2,
       );
 
-      expect(
-        plugin.scheduled,
-        isEmpty,
-        reason: 'firing "due today" for something months lapsed reads as a bug',
-      );
+      expect(scheduled.map((n) => n.date), [
+        DateTime(2026, 9, 3),
+        DateTime(2026, 9, 10),
+      ]);
     });
 
     test('skips today once 09:00 has passed', () async {
       await schedule(
-        dueDate: DateTime(2026, 6, 15),
+        notifications: [note(DateTime(2026, 6, 15))],
         now: DateTime(2026, 6, 15, 10),
       );
 
@@ -241,7 +284,7 @@ void main() {
 
     test('still schedules today before 09:00', () async {
       await schedule(
-        dueDate: DateTime(2026, 6, 15),
+        notifications: [note(DateTime(2026, 6, 15))],
         now: DateTime(2026, 6, 15, 7),
       );
 
@@ -313,12 +356,27 @@ void main() {
   });
 
   group('cancelReminder', () {
-    test('cancels the id derived from the rule', () async {
+    test('cancels every slot derived from the rule', () async {
       await service.cancelReminder('rule-1');
 
       expect(plugin.cancelled, [
-        NotificationService.reminderNotificationId('rule-1'),
+        for (var slot = 0; slot < NotificationService.maxSlotsPerRule; slot++)
+          NotificationService.reminderNotificationId('rule-1', slot: slot),
       ]);
+    });
+
+    test('slot 0 keeps the id older builds used', () {
+      // FNV-1a of "rule-1" folded into the id range, unchanged since 1.0.0,
+      // so a notification scheduled before the update is still cancellable.
+      expect(
+        NotificationService.reminderNotificationId('rule-1', slot: 0),
+        NotificationService.reminderNotificationId('rule-1'),
+      );
+      expect(
+        NotificationService.reminderNotificationId('rule-1', slot: 1) -
+            NotificationService.reminderNotificationId('rule-1'),
+        1000000,
+      );
     });
   });
 
@@ -369,13 +427,23 @@ void main() {
   });
 
   group('rescheduleAll', () {
-    ScheduledReminder reminder(String ruleId, DateTime dueDate) {
+    ScheduledReminder reminder(
+      String ruleId,
+      DateTime dueDate, {
+      int count = 1,
+    }) {
       return ScheduledReminder(
         ruleId: ruleId,
         vehicleId: 'vehicle-1',
-        vehicleNickname: 'Blue Civic',
-        typeLabel: 'Oil change',
-        dueDate: dueDate,
+        notifications: [
+          for (var i = 0; i < count; i++)
+            ReminderNotification(
+              kind: ReminderNotificationKind.dueToday,
+              date: dueDate.add(Duration(days: 7 * i)),
+              title: 'Blue Civic: Oil change due today',
+              body: "Tap to log it once it's done.",
+            ),
+        ],
       );
     }
 
@@ -436,6 +504,24 @@ void main() {
         plugin.scheduled.map((s) => s.id),
         isNot(contains(AppConstants.odometerNudgeNotificationId)),
       );
+    });
+
+    test('keeps only the soonest notifications under the iOS cap', () async {
+      // 20 rules x 4 notifications = 80, well over the cap.
+      final scheduled = await service.rescheduleAll([
+        for (var i = 0; i < 20; i++)
+          reminder('rule-$i', DateTime(2026, 7, 1 + i), count: 4),
+      ], now: DateTime(2026, 6, 15));
+
+      expect(
+        plugin.scheduled,
+        hasLength(NotificationService.maxPendingReminders),
+      );
+      // The first rule keeps all four; the last loses its latest ones first.
+      expect(scheduled['rule-0'], hasLength(4));
+      final last = scheduled['rule-19']!;
+      expect(last.length, lessThan(4));
+      if (last.isNotEmpty) expect(last.first.date, DateTime(2026, 7, 20));
     });
 
     test('an empty set leaves nothing scheduled', () async {

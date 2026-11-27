@@ -8,26 +8,57 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../core/constants.dart';
 
-/// A reminder that should have an OS notification scheduled for it.
+/// Which point in a reminder's life a notification marks.
+enum ReminderNotificationKind {
+  /// A week before the due date.
+  dueSoon,
+
+  /// On the due date.
+  dueToday,
+
+  /// Weekly once the due date has passed.
+  overdue,
+
+  /// Sent instead of the next reminder after several went unopened; the rule
+  /// then stops notifying until the user turns it back on.
+  goingQuiet,
+}
+
+/// One OS notification planned for a reminder rule.
+class ReminderNotification {
+  const ReminderNotification({
+    required this.kind,
+    required this.date,
+    required this.title,
+    required this.body,
+  });
+
+  final ReminderNotificationKind kind;
+
+  /// The day it fires. Only the date part is used; the notification always
+  /// fires at [NotificationService.notificationHour].
+  final DateTime date;
+
+  final String title;
+  final String body;
+
+  /// The local wall-clock moment this fires at.
+  DateTime get firesAt => NotificationService.fireTimeFor(date);
+}
+
+/// A reminder rule and the notifications planned for it, in firing order.
 ///
 /// A plain value type so the service never touches drift rows directly.
 class ScheduledReminder {
   const ScheduledReminder({
     required this.ruleId,
     required this.vehicleId,
-    required this.vehicleNickname,
-    required this.typeLabel,
-    required this.dueDate,
+    required this.notifications,
   });
 
   final String ruleId;
   final String vehicleId;
-  final String vehicleNickname;
-  final String typeLabel;
-
-  /// The day the rule falls due. Only the date part is used; the notification
-  /// always fires at [NotificationService.notificationHour].
-  final DateTime dueDate;
+  final List<ReminderNotification> notifications;
 }
 
 /// What a tapped notification asks the app to do.
@@ -316,32 +347,55 @@ class NotificationService {
   /// Opens the system Settings page where notifications are switched on.
   Future<bool> openSettings() => _plugin.openNotificationSettings();
 
-  /// Schedules the reminder for [ruleId] at 09:00 local time on [dueDate].
+  /// Most notifications one rule ever has pending: up to
+  /// `ReminderNotificationPlanner.maxUnopened` reminders plus the "going
+  /// quiet" one.
+  static const int maxSlotsPerRule = 4;
+
+  /// How many reminder notifications may be pending at once.
   ///
-  /// A due date already in the past is skipped rather than fired immediately:
-  /// an overdue rule is surfaced in the UI, and firing a "due today" alert for
-  /// something that lapsed weeks ago reads as a bug.
-  Future<void> scheduleReminder({
-    required String ruleId,
-    required String vehicleId,
-    required String vehicleNickname,
-    required String typeLabel,
-    required DateTime dueDate,
+  /// iOS keeps only the 64 soonest; staying under that leaves room for the
+  /// odometer nudge. Later ones get scheduled on a future app open.
+  static const int maxPendingReminders = 60;
+
+  /// Schedules [reminder]'s notifications at 09:00 local on their dates.
+  ///
+  /// Anything already in the past is skipped rather than fired immediately.
+  /// At most [limit] are scheduled, soonest first. Returns the notifications
+  /// actually handed to the OS.
+  Future<List<ReminderNotification>> scheduleReminder(
+    ScheduledReminder reminder, {
     DateTime? now,
+    int? limit,
   }) async {
     _ensureTimeZonesReady();
-    final scheduledAt = _atNotificationHour(dueDate);
-    if (!scheduledAt.isAfter(_localNow(now))) return;
+    final localNow = _localNow(now);
+    final scheduled = <ReminderNotification>[];
 
-    await _plugin.zonedSchedule(
-      id: reminderNotificationId(ruleId),
-      scheduledDate: scheduledAt,
-      title: '$vehicleNickname: $typeLabel due',
-      body: 'Tap to log it.',
-      notificationDetails: _reminderDetails,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      payload: jsonEncode({'vehicleId': vehicleId, 'ruleId': ruleId}),
-    );
+    final notifications = reminder.notifications.take(maxSlotsPerRule);
+    var slot = 0;
+    for (final notification in notifications) {
+      if (limit != null && scheduled.length >= limit) break;
+      final scheduledAt = _atNotificationHour(notification.date);
+      if (scheduledAt.isAfter(localNow)) {
+        await _plugin.zonedSchedule(
+          id: reminderNotificationId(reminder.ruleId, slot: slot),
+          scheduledDate: scheduledAt,
+          title: notification.title,
+          body: notification.body,
+          notificationDetails: _reminderDetails,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: jsonEncode({
+            'vehicleId': reminder.vehicleId,
+            'ruleId': reminder.ruleId,
+          }),
+        );
+        scheduled.add(notification);
+      }
+      slot++;
+    }
+
+    return scheduled;
   }
 
   /// Debug-only: schedules a real notification at an exact instant, bypassing
@@ -378,8 +432,11 @@ class NotificationService {
     return id;
   }
 
-  Future<void> cancelReminder(String ruleId) {
-    return _plugin.cancel(reminderNotificationId(ruleId));
+  /// Cancels every notification pending for [ruleId].
+  Future<void> cancelReminder(String ruleId) async {
+    for (var slot = 0; slot < maxSlotsPerRule; slot++) {
+      await _plugin.cancel(reminderNotificationId(ruleId, slot: slot));
+    }
   }
 
   /// Cancels everything and re-schedules from [reminders].
@@ -389,22 +446,40 @@ class NotificationService {
   /// happened. Rebuilding the whole set from current state is cheap and makes
   /// the app self-healing rather than quietly stopping reminding anyone.
   ///
+  /// Only the [maxPendingReminders] soonest notifications are kept; since a
+  /// rule's notifications are in date order, a rule loses its latest ones
+  /// first, never one from the middle.
+  ///
   /// [odometerNudgeDate] is re-scheduled in the same pass, since [cancelAll]
   /// would otherwise drop it too.
-  Future<void> rescheduleAll(
+  ///
+  /// Returns what was actually scheduled, by rule id.
+  Future<Map<String, List<ReminderNotification>>> rescheduleAll(
     Iterable<ScheduledReminder> reminders, {
     DateTime? odometerNudgeDate,
     DateTime? now,
   }) async {
     await _plugin.cancelAll();
 
+    final localNow = now ?? DateTime.now();
+    final upcoming = [
+      for (final reminder in reminders)
+        for (final notification in reminder.notifications.take(maxSlotsPerRule))
+          if (notification.firesAt.isAfter(localNow)) notification,
+    ]..sort((a, b) => a.firesAt.compareTo(b.firesAt));
+    final kept = upcoming.take(maxPendingReminders).toSet();
+
+    final scheduled = <String, List<ReminderNotification>>{};
     for (final reminder in reminders) {
-      await scheduleReminder(
-        ruleId: reminder.ruleId,
-        vehicleId: reminder.vehicleId,
-        vehicleNickname: reminder.vehicleNickname,
-        typeLabel: reminder.typeLabel,
-        dueDate: reminder.dueDate,
+      scheduled[reminder.ruleId] = await scheduleReminder(
+        ScheduledReminder(
+          ruleId: reminder.ruleId,
+          vehicleId: reminder.vehicleId,
+          notifications: [
+            for (final notification in reminder.notifications)
+              if (kept.contains(notification)) notification,
+          ],
+        ),
         now: now,
       );
     }
@@ -412,6 +487,8 @@ class NotificationService {
     if (odometerNudgeDate != null) {
       await scheduleOdometerNudge(odometerNudgeDate, now: now);
     }
+
+    return scheduled;
   }
 
   /// Schedules the odometer check-in prompt for [nextDate] at 09:00 local.
@@ -445,6 +522,14 @@ class NotificationService {
     return _plugin.cancel(AppConstants.odometerNudgeNotificationId);
   }
 
+  /// How many reminder notifications (not the nudge) are pending with the OS.
+  Future<int> pendingReminderCount() async {
+    final pending = await _plugin.pendingNotificationRequests();
+    return pending
+        .where((p) => p.id >= AppConstants.reminderNotificationBase)
+        .length;
+  }
+
   /// Every notification currently scheduled with the OS. See
   /// [NotificationPlugin.pendingNotificationRequests].
   Future<List<PendingNotificationRequest>> pendingNotificationRequests() {
@@ -462,15 +547,23 @@ class NotificationService {
     return _decodePayload(details.notificationResponse?.payload);
   }
 
-  /// The notification id for [ruleId].
+  /// The notification id for [ruleId]'s notification in [slot].
   ///
   /// Rule ids are uuids but notification ids must be 32-bit ints, so the id is
   /// derived from a stable hash. [String.hashCode] is deliberately avoided:
   /// it is not guaranteed stable across runs, which would strand notifications
-  /// scheduled under a previous id.
-  static int reminderNotificationId(String ruleId) {
-    return AppConstants.reminderNotificationBase + _stableHash(ruleId);
+  /// scheduled under a previous id. Each slot gets its own million-wide band,
+  /// so slots never collide; slot 0 is the id builds before 1.0.10 used.
+  static int reminderNotificationId(String ruleId, {int slot = 0}) {
+    assert(slot >= 0 && slot < maxSlotsPerRule);
+    return AppConstants.reminderNotificationBase +
+        slot * 1000000 +
+        _stableHash(ruleId);
   }
+
+  /// The local wall-clock moment a notification for [date] fires at.
+  static DateTime fireTimeFor(DateTime date) =>
+      DateTime(date.year, date.month, date.day, notificationHour);
 
   /// FNV-1a, folded into a range that leaves room above the base without
   /// overflowing a 32-bit notification id.

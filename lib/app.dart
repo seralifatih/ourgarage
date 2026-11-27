@@ -138,6 +138,14 @@ class _OurGarageAppState extends ConsumerState<OurGarageApp>
       return;
     }
 
+    // An opened reminder resets its unopened streak, so it doesn't go quiet.
+    final ruleId = tap.ruleId;
+    if (ruleId != null) {
+      unawaited(
+        ref.read(reminderNotificationSchedulerProvider).recordOpened(ruleId),
+      );
+    }
+
     final vehicleId = tap.vehicleId;
     if (vehicleId == null) return;
     appRouter.go(AppRoutes.vehicleDetail(vehicleId));

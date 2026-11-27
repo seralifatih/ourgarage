@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app_routes.dart';
+import '../../core/theme.dart';
 import '../../core/widgets/readable_width.dart';
 import '../../core/widgets/load_error_view.dart';
 import '../../data/models/service_type.dart';
@@ -126,6 +127,64 @@ class _RemindersList extends ConsumerWidget {
   }
 }
 
+/// Whether [ruleId]'s notifications went quiet for the cycle due on the
+/// given date, after several in a row went unopened.
+final reminderNotificationsQuietProvider = FutureProvider.autoDispose
+    .family<bool, (String, DateTime)>((ref, key) {
+      final (ruleId, dueDate) = key;
+      return ref
+          .watch(reminderNotificationLedgerProvider)
+          .isMuted(ruleId, dueDate: dueDate);
+    });
+
+/// "Notifications paused" with a way to turn them back on, shown only for a
+/// rule that went quiet.
+class _QuietNotice extends ConsumerWidget {
+  const _QuietNotice({required this.ruleId, required this.row});
+
+  final String ruleId;
+  final VehicleRuleRow row;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dueDate = row.status.dueDate;
+    if (dueDate == null) return const SizedBox.shrink();
+
+    final key = (ruleId, dueDate);
+    final quiet = ref.watch(reminderNotificationsQuietProvider(key));
+    if (quiet.value != true) return const SizedBox.shrink();
+
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            'Notifications paused',
+            style: AppTextStyles.listSubtitle.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        TextButton(
+          // Compact, so the three-line tile doesn't grow a full-size button.
+          style: TextButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          ),
+          onPressed: () async {
+            await ref
+                .read(reminderNotificationSchedulerProvider)
+                .resumeNotifications(ruleId);
+            ref.invalidate(reminderNotificationsQuietProvider(key));
+          },
+          child: const Text('Turn back on'),
+        ),
+      ],
+    );
+  }
+}
+
 class _ReminderRuleTile extends ConsumerWidget {
   const _ReminderRuleTile({
     required this.vehicleId,
@@ -166,6 +225,7 @@ class _ReminderRuleTile extends ConsumerWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
+          if (rule.isActive) _QuietNotice(ruleId: rule.id, row: row),
         ],
       ),
       isThreeLine: true,

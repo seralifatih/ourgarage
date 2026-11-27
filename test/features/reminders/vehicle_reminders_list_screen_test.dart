@@ -2,18 +2,45 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ourgarage/data/local/database.dart';
 import 'package:ourgarage/data/models/service_type.dart';
 import 'package:ourgarage/data/repositories/database_holder.dart';
+import 'package:ourgarage/features/reminders/reminder_notification_ledger.dart';
+import 'package:ourgarage/features/reminders/reminder_notification_scheduler.dart';
 import 'package:ourgarage/features/reminders/vehicle_reminders_list_screen.dart';
 
 import '../../support/fake_notification_plugin.dart';
 
 const _vehicleId = 'v1';
 
-Future<void> _pumpScreen(WidgetTester tester) async {
+/// A ledger whose rules are quiet until resumed.
+class _QuietLedger extends ReminderNotificationLedger {
+  _QuietLedger(this.quietRuleIds);
+
+  final Set<String> quietRuleIds;
+  final resumed = <String>[];
+
+  @override
+  Future<bool> isMuted(
+    String ruleId, {
+    required DateTime dueDate,
+    DateTime? now,
+  }) async => quietRuleIds.contains(ruleId);
+
+  @override
+  Future<void> resume(String ruleId) async {
+    resumed.add(ruleId);
+    quietRuleIds.remove(ruleId);
+  }
+}
+
+Future<void> _pumpScreen(
+  WidgetTester tester, {
+  List<Override> overrides = const [],
+}) async {
   final router = GoRouter(
     initialLocation: '/reminders',
     routes: [
@@ -38,7 +65,7 @@ Future<void> _pumpScreen(WidgetTester tester) async {
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [fakeNotificationServiceOverride()],
+      overrides: [fakeNotificationServiceOverride(), ...overrides],
       child: MaterialApp.router(routerConfig: router),
     ),
   );
@@ -249,5 +276,48 @@ void main() {
     expect(find.text('add reminder $_vehicleId'), findsOneWidget);
 
     await _drainPendingTimers(tester);
+  });
+
+  group('notifications gone quiet', () {
+    testWidgets('a quiet rule says so and can be turned back on', (
+      tester,
+    ) async {
+      await insertVehicle();
+      await insertRule(id: 'r1', intervalMonths: 6);
+      final ledger = _QuietLedger({'r1'});
+      await _pumpScreen(
+        tester,
+        overrides: [
+          reminderNotificationLedgerProvider.overrideWithValue(ledger),
+        ],
+      );
+
+      expect(find.text('Notifications paused'), findsOneWidget);
+
+      await tester.tap(find.text('Turn back on'));
+      await _settle(tester);
+
+      expect(ledger.resumed, ['r1']);
+      expect(find.text('Notifications paused'), findsNothing);
+
+      await _drainPendingTimers(tester);
+    });
+
+    testWidgets('rules still notifying show nothing extra', (tester) async {
+      await insertVehicle();
+      await insertRule(id: 'r1', intervalMonths: 6);
+      await _pumpScreen(
+        tester,
+        overrides: [
+          reminderNotificationLedgerProvider.overrideWithValue(
+            _QuietLedger({}),
+          ),
+        ],
+      );
+
+      expect(find.text('Notifications paused'), findsNothing);
+
+      await _drainPendingTimers(tester);
+    });
   });
 }

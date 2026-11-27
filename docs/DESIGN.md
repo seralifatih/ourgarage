@@ -122,7 +122,7 @@ Fixed scale, `AppSpacing` in `lib/core/theme.dart`:
 - **Human.** Write like a friend who knows cars: "How far have you driven?",
   "Odometer may be out of date", "Tap to log it."
 - **Name the car.** Use the vehicle's nickname, not "your vehicle":
-  "Blue Civic: Oil change due".
+  "Blue Civic: Oil change due today".
 - **Specific.** Say what, which car, and how far or how long: "320 mi to oil
   change", not "Service due".
 - Reminder names are shown as the user sees them (`ServiceType.label` or their
