@@ -509,13 +509,13 @@ begin
     raise exception 'Alice joined household B but sees % of its vehicles', visible;
   end if;
 
-  -- Single use.
-  begin
-    perform public.accept_household_invite('BOB-INVITE-1');
-    raise exception 'An invite was accepted twice';
-  exception
-    when unique_violation then null;
-  end;
+  -- A retry by the same member is answered again rather than refused
+  -- (20261127000100_accept_invite_idempotent.sql); single use against anyone
+  -- else is covered in accept_invite_retry_test.sql.
+  if public.accept_household_invite('BOB-INVITE-1')
+       <> '22222222-0000-0000-0000-00000000000b' then
+    raise exception 'Retrying an accepted invite did not return the household';
+  end if;
 
   -- And a code that does not exist is not a way in either.
   begin

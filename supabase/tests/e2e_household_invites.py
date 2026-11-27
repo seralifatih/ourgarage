@@ -9,7 +9,8 @@ Creates two users (og-e2e-<run tag>-{owner,member}@example.com) and checks:
   * the owner creates a household (rpc/create_household) and an invite; a
     member cannot create invites
   * the member joins with the code (rpc/accept_household_invite); the code is
-    single-use; a revoked or expired code is refused with the right status
+    single-use, though the same member retrying gets the household again (a
+    lost response); a revoked or expired code is refused with the right status
   * both see the roster with display names (rpc/household_roster); the member
     sees the owner's vehicle
   * the owner removes the member (rpc/remove_household_member): access ends;
@@ -166,8 +167,13 @@ def main():
     status, joined = rpc('accept_household_invite', member_jwt, {'invite_code': code})
     check('member joins with the code', status == 200 and joined == household, (status, joined))
 
-    status, body = rpc('accept_household_invite', member_jwt, {'invite_code': code})
-    check('the code is single-use (409)', status == 409, (status, body))
+    status, again = rpc('accept_household_invite', member_jwt, {'invite_code': code})
+    check('the same member retrying gets the household again',
+          status == 200 and again == household, (status, again))
+
+    status, body = rpc('accept_household_invite', owner_jwt, {'invite_code': code})
+    check('the code is single-use for anyone else (409)', status == 409, (status, body))
+    first_code = code
 
     _, seen = as_user('GET', f'vehicles?id=eq.{car}&select=id', member_jwt)
     check('after joining, the member sees the vehicle', seen == [{'id': car}], seen)
@@ -209,6 +215,9 @@ def main():
     _, seen = as_user('GET', f'vehicles?id=eq.{car}&select=id', member_jwt)
     check('a removed member loses access', seen == [], seen)
     check('a removed member cannot read the roster', roster(member_jwt, household) == [])
+    status, body = rpc('accept_household_invite', member_jwt, {'invite_code': first_code})
+    check('a removed member cannot rejoin on their old code (409)',
+          status == 409, (status, body))
 
     print('leaving')
     _, code, _ = new_invite(owner_jwt, household)
