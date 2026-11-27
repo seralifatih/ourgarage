@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:go_router/go_router.dart';
 import 'package:ourgarage/data/local/database.dart';
 import 'package:ourgarage/data/repositories/database_holder.dart';
@@ -246,10 +249,46 @@ void main() {
   });
 
   group('network failure', () {
-    testWidgets('a network error is shown and the field stays usable', (
+    for (final (name, error) in [
+      ('airplane mode', const SocketException('Failed host lookup')),
+      (
+        'a dropped connection',
+        http.ClientException('Connection closed before full header'),
+      ),
+    ]) {
+      testWidgets('$name says the device is offline', (tester) async {
+        await _pumpScreen(
+          tester,
+          auth: await _signedInAuth(),
+          household: _ThrowingHouseholdBackend(error),
+        );
+
+        await _enterCodeAndJoin(tester, 'MK7NPQ');
+
+        expect(
+          find.text("You're offline. Check your connection and try again."),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Something went wrong. Please try again.'),
+          findsNothing,
+        );
+        // Not stuck: the button is enabled again for a retry.
+        expect(
+          tester
+              .widget<FilledButton>(find.widgetWithText(FilledButton, 'Join'))
+              .onPressed,
+          isNotNull,
+        );
+
+        await _drainPendingTimers(tester);
+      });
+    }
+
+    testWidgets('an unexpected error is shown and the field stays usable', (
       tester,
     ) async {
-      final household = _ThrowingHouseholdBackend();
+      final household = _ThrowingHouseholdBackend(StateError('boom'));
       await _pumpScreen(
         tester,
         auth: await _signedInAuth(),
@@ -377,6 +416,75 @@ void main() {
       await _drainPendingTimers(tester);
     });
 
+    Future<void> joinAndShareOffline(
+      WidgetTester tester,
+      FakeHouseholdBackend household,
+      FakeRemoteGarage remote,
+    ) async {
+      await seedLocalVehicle('v1');
+      await _pumpScreen(
+        tester,
+        auth: await _signedInAuth(),
+        household: household,
+        remote: remote,
+      );
+      await _enterCodeAndJoin(tester, 'MK7NPQ');
+      await tester.tap(find.text('Share with household'));
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      });
+      await _settle(tester);
+    }
+
+    testWidgets(
+      'offline during the upload after joining offers Try again or Not now',
+      (tester) async {
+        final household = FakeHouseholdBackend()
+          ..seedInvite(householdId: _householdId, code: 'MK7NPQ');
+        final remote = FakeRemoteGarage()..offline = true;
+
+        await joinAndShareOffline(tester, household, remote);
+
+        // The join itself went through: the failure is about the upload.
+        expect(find.text('Upload failed'), findsOneWidget);
+        expect(find.textContaining("You're offline"), findsOneWidget);
+        expect(find.text('Try again'), findsOneWidget);
+        expect(household.members[_householdId], isNotEmpty);
+
+        await tester.tap(find.text('Not now'));
+        await _settle(tester);
+
+        expect(find.text('vehicle list'), findsOneWidget);
+        expect(find.textContaining('still on this phone only'), findsOneWidget);
+        expect((await db.vehicleDao.getVehicle('v1'))?.householdId, isNull);
+
+        await _drainPendingTimers(tester);
+      },
+    );
+
+    testWidgets('Try again after reconnecting shares the garage', (
+      tester,
+    ) async {
+      final household = FakeHouseholdBackend()
+        ..seedInvite(householdId: _householdId, code: 'MK7NPQ');
+      final remote = FakeRemoteGarage()..offline = true;
+
+      await joinAndShareOffline(tester, household, remote);
+      expect(find.text('Upload failed'), findsOneWidget);
+
+      remote.offline = false;
+      await tester.tap(find.text('Try again'));
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      });
+      await _settle(tester);
+
+      expect(find.textContaining('1 vehicle shared'), findsOneWidget);
+      expect(remote.vehicles['v1']?['household_id'], _householdId);
+
+      await _drainPendingTimers(tester);
+    });
+
     testWidgets(
       'choosing to keep local uploads nothing and deletes nothing',
       (tester) async {
@@ -457,10 +565,14 @@ void main() {
   });
 }
 
-/// A [HouseholdBackend] whose every call fails, for the network-error case.
+/// A [HouseholdBackend] whose invite redemption fails with [error].
 class _ThrowingHouseholdBackend extends FakeHouseholdBackend {
+  _ThrowingHouseholdBackend(this.error);
+
+  final Object error;
+
   @override
   Future<String> acceptInvite(String code) async {
-    throw StateError('Connection refused');
+    throw error;
   }
 }

@@ -18,28 +18,46 @@ void main() {
   late AppDatabase db;
   late FakeHouseholdBackend backend;
   late FakeRemoteGarage remote;
+  late HouseholdMigrationService migration;
   late JoinHouseholdService join;
 
   setUp(() {
     db = AppDatabase.forTesting(NativeDatabase.memory());
     backend = FakeHouseholdBackend();
     remote = FakeRemoteGarage();
+    migration = HouseholdMigrationService(
+      vehicleDao: db.vehicleDao,
+      serviceRecordDao: db.serviceRecordDao,
+      reminderRuleDao: db.reminderRuleDao,
+      remote: remote,
+    );
 
     join = JoinHouseholdService(
       households: HouseholdService(backend),
       vehicleDao: db.vehicleDao,
       syncQueue: db.syncQueueDao,
-      migration: HouseholdMigrationService(
-        vehicleDao: db.vehicleDao,
-        serviceRecordDao: db.serviceRecordDao,
-        reminderRuleDao: db.reminderRuleDao,
-        remote: remote,
-      ),
       sync: SyncService(db: db, remote: remote),
     );
   });
 
   tearDown(() => db.close());
+
+  /// Joins with the seeded code, then runs the upload the way the join
+  /// screen does when the joiner chose to share.
+  Future<JoinOutcome> joinAndUpload(LocalGarageChoice choice) async {
+    final outcome = await join.join(
+      code: 'MK7NPQ',
+      userId: _userId,
+      choice: choice,
+    );
+    if (outcome.wantsUpload) {
+      await migration.migrate(
+        householdId: outcome.householdId,
+        userId: _userId,
+      );
+    }
+    return outcome;
+  }
 
   Future<void> seedLocalVehicle(String id) async {
     await db.vehicleDao.insertVehicle(
@@ -192,7 +210,7 @@ void main() {
       expect(await join.unsharedVehicleCount(), 2);
     });
 
-    test('choosing upload shares them with the household', () async {
+    test('choosing upload joins first, leaving the upload to the caller', () async {
       await seedLocalVehicle('v1');
       backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
 
@@ -202,8 +220,21 @@ void main() {
         choice: LocalGarageChoice.upload,
       );
 
-      expect(outcome.uploaded, isTrue);
+      expect(outcome.wantsUpload, isTrue);
       expect(outcome.localVehicleCount, 1);
+      expect(remote.vehicles, isEmpty, reason: 'the join itself uploads nothing');
+      expect(
+        (await db.vehicleDao.getAllVehicles()).single.householdId,
+        isNull,
+      );
+    });
+
+    test('the upload after joining shares them with the household', () async {
+      await seedLocalVehicle('v1');
+      backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
+
+      await joinAndUpload(LocalGarageChoice.upload);
+
       expect(remote.vehicles, hasLength(1));
       expect(remote.vehicles['v1']?['household_id'], _householdId);
       // History goes with the vehicle, not just the vehicle itself.
@@ -223,7 +254,7 @@ void main() {
         choice: LocalGarageChoice.keepLocal,
       );
 
-      expect(outcome.uploaded, isFalse);
+      expect(outcome.wantsUpload, isFalse);
       expect(remote.vehicles, isEmpty);
 
       final local = await db.vehicleDao.getAllVehicles();
@@ -264,14 +295,53 @@ void main() {
       await seedLocalVehicle('v1');
       backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
 
-      await join.join(
-        code: 'MK7NPQ',
-        userId: _userId,
-        choice: LocalGarageChoice.upload,
-      );
+      await joinAndUpload(LocalGarageChoice.upload);
 
       expect(remote.vehicles['v1']?['household_id'], _householdId);
     });
+
+    test(
+      'an upload failure after joining leaves them a member, and the upload '
+      'can be retried without the code',
+      () async {
+        await seedLocalVehicle('v1');
+        backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
+
+        final outcome = await join.join(
+          code: 'MK7NPQ',
+          userId: _userId,
+          choice: LocalGarageChoice.upload,
+        );
+
+        remote.offline = true;
+        await expectLater(
+          migration.migrate(householdId: outcome.householdId, userId: _userId),
+          throwsA(
+            isA<MigrationFailure>().having(
+              (f) => f.message,
+              'message',
+              contains('offline'),
+            ),
+          ),
+        );
+        expect(
+          backend.members[_householdId]!.map((m) => m.userId),
+          contains(_userId),
+        );
+        expect(
+          (await db.vehicleDao.getAllVehicles()).single.householdId,
+          isNull,
+          reason: 'still local-only on this phone',
+        );
+
+        remote.offline = false;
+        await migration.migrate(
+          householdId: outcome.householdId,
+          userId: _userId,
+        );
+        expect(remote.vehicles['v1']?['household_id'], _householdId);
+      },
+    );
 
     test('an empty local garage needs no decision', () async {
       backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
@@ -283,7 +353,7 @@ void main() {
       );
 
       expect(outcome.localVehicleCount, 0);
-      expect(outcome.uploaded, isFalse, reason: 'nothing to upload');
+      expect(outcome.wantsUpload, isFalse, reason: 'nothing to upload');
     });
 
     test('a failed join leaves the local garage untouched', () async {
@@ -356,14 +426,15 @@ void main() {
         'deleted_at': null,
       });
 
-      await join.join(
-        code: 'MK7NPQ',
-        userId: _userId,
-        choice: LocalGarageChoice.upload,
-      );
+      await joinAndUpload(LocalGarageChoice.upload);
 
       final local = await db.vehicleDao.getAllVehicles();
       expect(local.map((v) => v.id), containsAll(['mine', 'theirs']));
+      expect(
+        remote.vehicles['theirs']?['created_by'],
+        isNull,
+        reason: 'another member\'s vehicle is not re-uploaded as the joiner\'s',
+      );
     });
   });
 
@@ -407,11 +478,7 @@ void main() {
       // The data belongs to the garage, not the person who left.
       backend.seedInvite(householdId: _householdId, code: 'MK7NPQ');
       await seedLocalVehicle('v1');
-      await join.join(
-        code: 'MK7NPQ',
-        userId: _userId,
-        choice: LocalGarageChoice.upload,
-      );
+      await joinAndUpload(LocalGarageChoice.upload);
 
       await HouseholdService(
         backend,

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app_routes.dart';
+import '../../../core/network_error.dart';
 import '../../../data/sync/sync_providers.dart';
 import '../../../services/auth_service_provider.dart';
 import '../../../services/review_prompt_service.dart';
@@ -13,6 +14,7 @@ import '../household_service.dart';
 import '../invite_code.dart';
 import '../join_household_service.dart';
 import 'household_account_sheet.dart';
+import 'household_migration_dialog.dart';
 
 /// Live-normalises what the user types against [InviteCode]: uppercased, the
 /// same lookalike repairs [InviteCode.normalise] applies on submit, and capped
@@ -99,6 +101,17 @@ class _JoinHouseholdScreenState extends ConsumerState<JoinHouseholdScreen> {
           .read(joinHouseholdServiceProvider)
           .join(code: code, userId: userId, choice: choice);
 
+      // Joined. The code is spent, so nothing below may surface as a join
+      // error: the upload has its own dialog with Try again and Not now.
+      var uploaded = false;
+      if (outcome.wantsUpload && mounted) {
+        uploaded = await HouseholdMigrationDialog.run(
+          context,
+          householdId: outcome.householdId,
+          userId: userId,
+        );
+      }
+
       // Asks on the next launch, not while the join is still settling.
       unawaited(reviewPrompt.maybeRequestReview(ReviewTrigger.householdJoined));
       if (!mounted) return;
@@ -106,7 +119,9 @@ class _JoinHouseholdScreenState extends ConsumerState<JoinHouseholdScreen> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text(_successMessage(outcome))),
+          SnackBar(
+            content: Text(_successMessage(outcome, uploaded: uploaded)),
+          ),
         );
       router.go(AppRoutes.vehicleList);
     } on JoinException catch (error) {
@@ -116,12 +131,18 @@ class _JoinHouseholdScreenState extends ConsumerState<JoinHouseholdScreen> {
         _busy = false;
         _error = error.message;
       });
-    } on Object {
+    } on Object catch (error) {
       reviewPrompt.markBadMoment();
+      debugPrint('Join failed: $error');
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = 'Something went wrong. Please try again.';
+        // Offline is the common case here (the code was often shared
+        // somewhere with signal and typed in somewhere without), and the one
+        // the user can fix, so it gets its own words.
+        _error = isNetworkError(error)
+            ? offlineMessage
+            : 'Something went wrong. Please try again.';
       });
     }
   }
@@ -154,11 +175,15 @@ class _JoinHouseholdScreenState extends ConsumerState<JoinHouseholdScreen> {
     );
   }
 
-  String _successMessage(JoinOutcome outcome) {
-    if (!outcome.uploaded) return 'You’ve joined the household';
+  String _successMessage(JoinOutcome outcome, {required bool uploaded}) {
     final n = outcome.localVehicleCount;
-    return 'You’ve joined the household — $n ${n == 1 ? 'vehicle' : 'vehicles'} '
-        'shared';
+    final vehicles = n == 1 ? 'vehicle' : 'vehicles';
+    if (uploaded) return 'You’ve joined the household — $n $vehicles shared';
+    if (outcome.wantsUpload) {
+      return 'You’ve joined the household. Your $n $vehicles '
+          '${n == 1 ? 'is' : 'are'} still on this phone only.';
+    }
+    return 'You’ve joined the household';
   }
 
   @override

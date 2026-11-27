@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +46,22 @@ void main() {
       expect(find.textContaining('Could not sign in'), findsNothing);
     },
   );
+
+  testWidgets('signing in offline says so', (tester) async {
+    await _pumpSheet(
+      tester,
+      () async => throw const SocketException('Failed host lookup'),
+    );
+
+    await tester.tap(find.byType(SignInWithAppleButton));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text("You're offline. Check your connection and try again."),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Could not sign in'), findsNothing);
+  });
 
   testWidgets('an unexpected sign-in failure keeps the generic message', (
     tester,

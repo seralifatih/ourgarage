@@ -36,7 +36,6 @@ final joinHouseholdServiceProvider = Provider<JoinHouseholdService>((ref) {
     households: ref.watch(householdServiceProvider),
     vehicleDao: DatabaseHolder.instance.vehicleDao,
     syncQueue: DatabaseHolder.instance.syncQueueDao,
-    migration: ref.watch(householdMigrationProvider),
     sync: ref.watch(syncServiceProvider),
   );
 });

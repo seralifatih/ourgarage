@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:ourgarage/features/household/household_migration_provider.dart';
 import 'package:ourgarage/services/remote_garage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -24,7 +26,7 @@ class FakeRemoteGarage implements RemoteGarage {
   /// When true, every call throws — the device is offline.
   bool offline = false;
 
-  int deleteHouseholdDataCount = 0;
+  int deleteVehiclesCount = 0;
 
   /// What `households.is_premium` says, per household.
   final householdPremium = <String, bool>{};
@@ -37,7 +39,8 @@ class FakeRemoteGarage implements RemoteGarage {
 
   void _maybeFail(String call) {
     if (offline) {
-      throw StateError('Offline: $call');
+      // What the HTTP stack really throws in airplane mode.
+      throw SocketException('Offline: $call');
     }
     if (failOn != call) return;
     failOn = null;
@@ -127,14 +130,11 @@ class FakeRemoteGarage implements RemoteGarage {
   }
 
   @override
-  Future<void> deleteHouseholdData(String householdId) async {
-    deleteHouseholdDataCount++;
-    _maybeFail('deleteHouseholdData');
+  Future<void> deleteVehicles(List<String> vehicleIds) async {
+    deleteVehiclesCount++;
+    _maybeFail('deleteVehicles');
 
-    final doomed = vehicles.values
-        .where((v) => v['household_id'] == householdId)
-        .map((v) => v['id'] as String)
-        .toSet();
+    final doomed = vehicleIds.toSet();
 
     serviceRecords.removeWhere((_, r) => doomed.contains(r['vehicle_id']));
     reminderRules.removeWhere((_, r) => doomed.contains(r['vehicle_id']));

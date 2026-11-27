@@ -1,7 +1,6 @@
 import '../../data/local/daos/sync_queue_dao.dart';
 import '../../data/local/daos/vehicle_dao.dart';
 import '../../data/sync/sync_service.dart';
-import 'household_migration_service.dart';
 import 'household_service.dart';
 
 /// What the joiner wants done with the garage already on their phone.
@@ -18,7 +17,7 @@ class JoinOutcome {
   const JoinOutcome({
     required this.householdId,
     required this.localVehicleCount,
-    required this.uploaded,
+    required this.wantsUpload,
   });
 
   final String householdId;
@@ -26,8 +25,10 @@ class JoinOutcome {
   /// How many vehicles were already on this device when they joined.
   final int localVehicleCount;
 
-  /// Whether those vehicles were uploaded into the household.
-  final bool uploaded;
+  /// Whether the joiner chose to share those vehicles. The upload itself is
+  /// the caller's next step (`HouseholdMigrationDialog.run`), separate from
+  /// the join so that it can fail and be retried without the invite code.
+  final bool wantsUpload;
 }
 
 /// Joining an existing household by code.
@@ -43,18 +44,15 @@ class JoinHouseholdService {
     required HouseholdService households,
     required VehicleDao vehicleDao,
     required SyncQueueDao syncQueue,
-    required HouseholdMigrationService migration,
     required SyncService sync,
   }) : _households = households,
        _vehicleDao = vehicleDao,
        _syncQueue = syncQueue,
-       _migration = migration,
        _sync = sync;
 
   final HouseholdService _households;
   final VehicleDao _vehicleDao;
   final SyncQueueDao _syncQueue;
-  final HouseholdMigrationService _migration;
   final SyncService _sync;
 
   /// Vehicles on this device that are not yet part of any household.
@@ -66,7 +64,12 @@ class JoinHouseholdService {
     return vehicles.where((v) => v.householdId == null).length;
   }
 
-  /// Redeems [code] and settles what happens to the local garage.
+  /// Redeems [code] and reports what the joiner wants done with their garage.
+  ///
+  /// Only redeeming the code can fail. Once it returns, the user is a member
+  /// and the code is spent, so nothing after it may surface as a join error:
+  /// the premium claim and the pull below never throw, and the upload, which
+  /// can fail, is left to the caller as its own retryable step.
   ///
   /// [choice] is only consulted when there is something to decide; a joiner
   /// with an empty garage is never asked.
@@ -77,7 +80,8 @@ class JoinHouseholdService {
   }) async {
     final localCount = await unsharedVehicleCount();
 
-    // Throws JoinException, which the UI turns into a specific message.
+    // Throws JoinException, which the UI turns into a specific message, or a
+    // raw network error when offline. The only step here that can fail.
     final householdId = await _households.joinWithCode(code);
 
     // Anything queued before joining describes a row that belongs to nobody's
@@ -86,15 +90,6 @@ class JoinHouseholdService {
     // unreachable and, worse, overwrite a just-uploaded row's household_id
     // back to null. The queue is dropped and rebuilt from the decision below.
     await _syncQueue.clear();
-
-    var uploaded = false;
-    if (localCount > 0 && choice == LocalGarageChoice.upload) {
-      // Same one-time upload the household creator runs, and it rolls back on
-      // failure — so a failed upload leaves the local garage untouched rather
-      // than half-shared.
-      await _migration.migrate(householdId: householdId, userId: userId);
-      uploaded = true;
-    }
 
     // A joiner who already bought premium extends it to the household they
     // joined. Before the sync, so the pull below caches the result.
@@ -107,7 +102,7 @@ class JoinHouseholdService {
     return JoinOutcome(
       householdId: householdId,
       localVehicleCount: localCount,
-      uploaded: uploaded,
+      wantsUpload: localCount > 0 && choice == LocalGarageChoice.upload,
     );
   }
 }

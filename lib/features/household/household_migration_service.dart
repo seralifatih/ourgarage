@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../data/local/daos/reminder_rule_dao.dart';
 import '../../data/local/daos/service_record_dao.dart';
 import '../../data/local/daos/vehicle_dao.dart';
+import '../../core/network_error.dart';
 import '../../data/local/database.dart';
 import '../../services/remote_garage.dart';
 
@@ -77,19 +78,22 @@ class MigrationResult {
       vehicles == 0 && serviceRecords == 0 && reminderRules == 0;
 }
 
-/// Uploads the local garage into a freshly created household, once.
+/// Uploads the local-only garage into a household, once.
 ///
-/// Runs immediately after the household is created, while a blocking progress
-/// dialog is up. The user must never be left with a half-migrated garage, so
+/// Runs right after the household is created, or after joining one, while a
+/// blocking progress dialog is up. Only vehicles with no household yet go up:
+/// a joiner's device also holds the household's own vehicles once it has
+/// synced, and those belong to other members. The user must never be left with a half-migrated garage, so
 /// the whole thing behaves as one logical unit:
 ///
 ///  * **Ordering.** Vehicles first, then service records and reminder rules,
 ///    both of which carry a foreign key to a vehicle. Uploading a child before
 ///    its parent is a guaranteed constraint violation.
 ///  * **Rollback.** PostgREST has no cross-request transaction, so atomicity
-///    is achieved by compensation: any failure deletes everything already
-///    uploaded for this household, leaving the cloud as empty as it was before
-///    the attempt. (A Postgres RPC doing all three inserts inside one real
+///    is achieved by compensation: any failure deletes the vehicles this run
+///    sent, and their children, leaving the cloud as it was before the
+///    attempt. Only those: when joining, the household already holds other
+///    members' garages. (A Postgres RPC doing all three inserts inside one real
 ///    transaction would be stronger — see the note in the class docs of
 ///    [RemoteGarage] — but this keeps the write path plain PostgREST.)
 ///  * **Local data is never touched until the remote side is complete.** The
@@ -116,7 +120,8 @@ class HouseholdMigrationService {
   final ReminderRuleDao _reminderRuleDao;
   final RemoteGarage _remote;
 
-  /// Uploads everything local into [householdId], attributed to [userId].
+  /// Uploads every local-only vehicle, with its history and reminders, into
+  /// [householdId], attributed to [userId].
   ///
   /// Throws [MigrationFailure] if anything went wrong; the cloud will have
   /// been cleaned up and the local database left alone.
@@ -133,7 +138,10 @@ class HouseholdMigrationService {
 
     report(MigrationPhase.preparing);
 
-    final vehicles = await _vehicleDao.getAllVehicles();
+    final vehicles = [
+      for (final v in await _vehicleDao.getAllVehicles())
+        if (v.householdId == null) v,
+    ];
     final vehicleIds = {for (final v in vehicles) v.id};
 
     // Children whose vehicle isn't going up would violate the remote foreign
@@ -186,7 +194,7 @@ class HouseholdMigrationService {
     } on Object catch (error) {
       // Returns Never: it always throws, either the original failure or a
       // rollback-failed variant of it.
-      await _rollback(householdId, error);
+      await _rollback(vehicleIds.toList(), error);
     }
 
     // Only now, with every remote write landed, does the local database learn
@@ -205,11 +213,22 @@ class HouseholdMigrationService {
   }
 
   /// Undoes a partial upload, then reports the original failure.
-  Future<Never> _rollback(String householdId, Object cause) async {
+  Future<Never> _rollback(List<String> vehicleIds, Object cause) async {
+    // Offline, the cleanup can't reach the server either. Saying "could not
+    // be cleaned up" would be true but alarming; what the user can act on is
+    // the connection, and retrying converges because every write is an upsert.
+    const offline = MigrationFailure(
+      "You're offline, so your garage wasn't shared yet. Nothing on this "
+      'phone was changed. Check your connection and try again.',
+    );
+
     try {
-      await _remote.deleteHouseholdData(householdId);
+      await _remote.deleteVehicles(vehicleIds);
     } on Object catch (rollbackError) {
       debugPrint('Migration rollback failed: $rollbackError');
+      if (isNetworkError(cause)) {
+        throw MigrationFailure(offline.message, rollbackFailed: true);
+      }
       throw MigrationFailure(
         'Your garage could not be uploaded, and the partial upload could not '
         'be cleaned up. Nothing on this phone was changed — trying again will '
@@ -219,6 +238,7 @@ class HouseholdMigrationService {
     }
 
     debugPrint('Migration failed, rolled back: $cause');
+    if (isNetworkError(cause)) throw offline;
     throw const MigrationFailure(
       'Your garage could not be uploaded. Nothing on this phone was changed.',
     );

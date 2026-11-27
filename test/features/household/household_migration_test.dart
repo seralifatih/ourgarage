@@ -156,6 +156,21 @@ void main() {
     });
   });
 
+  test('only local-only vehicles are uploaded', () async {
+    // A vehicle already in a household belongs to it (on a joiner's device,
+    // one pulled from another member) and must not be re-sent as theirs.
+    final pulled = (await db.vehicleDao.getAllVehicles()).first;
+    await db.vehicleDao.assignHousehold([pulled.id], _householdId);
+
+    final result = await service.migrate(
+      householdId: _householdId,
+      userId: _userId,
+    );
+
+    expect(result.vehicles, _vehicleCount - 1);
+    expect(remote.vehicles.containsKey(pulled.id), isFalse);
+  });
+
   group('failure and rollback', () {
     test('a failed history upload removes the vehicles already sent', () async {
       remote.failOn = 'upsertServiceRecords';
@@ -170,7 +185,45 @@ void main() {
         isTrue,
         reason: 'a half-migrated garage is the thing this must never leave',
       );
-      expect(remote.deleteHouseholdDataCount, 1);
+      expect(remote.deleteVehiclesCount, 1);
+    });
+
+    test('rollback deletes only what this upload sent', () async {
+      // Joining an existing household: another member's garage is already
+      // there and must survive the joiner's failed upload.
+      remote.seedRemote('vehicle', {
+        'id': 'their-vehicle',
+        'household_id': _householdId,
+        'nickname': 'Shared Estate',
+      });
+      remote.seedRemote('serviceRecord', {
+        'id': 'their-record',
+        'vehicle_id': 'their-vehicle',
+      });
+      remote.failOn = 'upsertServiceRecords';
+
+      await expectLater(
+        service.migrate(householdId: _householdId, userId: _userId),
+        throwsA(isA<MigrationFailure>()),
+      );
+
+      expect(remote.vehicles.keys, ['their-vehicle']);
+      expect(remote.serviceRecords.keys, ['their-record']);
+    });
+
+    test('offline, the failure says so', () async {
+      remote.offline = true;
+
+      await expectLater(
+        service.migrate(householdId: _householdId, userId: _userId),
+        throwsA(
+          isA<MigrationFailure>().having(
+            (f) => f.message,
+            'message',
+            contains("You're offline"),
+          ),
+        ),
+      );
     });
 
     test('a failed reminder upload rolls back vehicles and history', () async {
@@ -324,7 +377,7 @@ class _RollbackAlsoFails implements RemoteGarage {
   }) => _inner.fetchChangedSince(householdId: householdId, since: since);
 
   @override
-  Future<void> deleteHouseholdData(String householdId) async {
+  Future<void> deleteVehicles(List<String> vehicleIds) async {
     throw StateError('Rollback failed');
   }
 }

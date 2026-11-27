@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../../../core/network_error.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/auth_service_provider.dart';
 
@@ -130,11 +131,16 @@ class _HouseholdAccountSheetState<T>
         _signingIn = false;
         _error = error.message;
       });
-    } on Object {
+    } on Object catch (error) {
+      debugPrint('Sign-in failed: $error');
       if (!mounted) return;
       setState(() {
         _signingIn = false;
-        _error = 'Could not sign in. Please try again.';
+        // Signing in is the first network call in both the share and join
+        // flows, so this is where airplane mode usually surfaces.
+        _error = isNetworkError(error)
+            ? offlineMessage
+            : 'Could not sign in. Please try again.';
       });
     }
   }

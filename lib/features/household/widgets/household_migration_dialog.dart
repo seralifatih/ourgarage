@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/network_error.dart';
 import '../household_migration_provider.dart';
 import '../household_migration_service.dart';
 
@@ -77,12 +78,13 @@ class _HouseholdMigrationDialogState
       if (mounted) Navigator.of(context).pop(true);
     } on MigrationFailure catch (failure) {
       if (mounted) setState(() => _error = failure.message);
-    } on Object {
+    } on Object catch (error) {
       if (mounted) {
         setState(() {
-          _error =
-              'Your garage could not be uploaded. Nothing on this phone was '
-              'changed.';
+          _error = isNetworkError(error)
+              ? offlineMessage
+              : 'Your garage could not be uploaded. Nothing on this phone '
+                    'was changed.';
         });
       }
     }

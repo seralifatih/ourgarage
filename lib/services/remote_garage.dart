@@ -28,13 +28,15 @@ abstract interface class RemoteGarage {
     required DateTime? since,
   });
 
-  /// Removes every row belonging to [householdId].
+  /// Removes the vehicles with [vehicleIds] and their children.
   ///
-  /// The compensating action for a failed upload. Children go first:
-  /// service_records and reminder_rules reference vehicles with
-  /// `on delete restrict`, so deleting vehicles first would be rejected by the
-  /// database and leave the rollback half-done.
-  Future<void> deleteHouseholdData(String householdId);
+  /// The compensating action for a failed upload, so it deletes only what
+  /// that upload sent. Never the whole household: someone joining an existing
+  /// household shares it with members whose garage must survive the joiner's
+  /// failed upload. Children go first: service_records and reminder_rules
+  /// reference vehicles with `on delete restrict`, so deleting vehicles first
+  /// would be rejected by the database and leave the rollback half-done.
+  Future<void> deleteVehicles(List<String> vehicleIds);
 
   /// Whether [householdId] has premium right now: `households.is_premium`,
   /// honouring `premium_expires_at`. Written only server-side (the RevenueCat
@@ -126,30 +128,20 @@ class SupabaseRemoteGarage implements RemoteGarage {
   }
 
   @override
-  Future<void> deleteHouseholdData(String householdId) async {
+  Future<void> deleteVehicles(List<String> vehicleIds) async {
+    if (vehicleIds.isEmpty) return;
+
     // The children carry no household_id of their own, so they are reached
     // through their vehicle — the same shape as the RLS policies use.
-    final vehicleRows = await _client
-        .from('vehicles')
-        .select('id')
-        .eq('household_id', householdId);
-
-    final vehicleIds = [
-      for (final row in vehicleRows as List) (row as Map)['id'] as String,
-    ];
-
-    if (vehicleIds.isNotEmpty) {
-      await _client
-          .from('service_records')
-          .delete()
-          .inFilter('vehicle_id', vehicleIds);
-      await _client
-          .from('reminder_rules')
-          .delete()
-          .inFilter('vehicle_id', vehicleIds);
-    }
-
-    await _client.from('vehicles').delete().eq('household_id', householdId);
+    await _client
+        .from('service_records')
+        .delete()
+        .inFilter('vehicle_id', vehicleIds);
+    await _client
+        .from('reminder_rules')
+        .delete()
+        .inFilter('vehicle_id', vehicleIds);
+    await _client.from('vehicles').delete().inFilter('id', vehicleIds);
   }
 }
 
