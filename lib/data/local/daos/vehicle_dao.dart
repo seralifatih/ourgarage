@@ -94,6 +94,61 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
     });
   }
 
+  /// Records an odometer reading of [value] at [now].
+  ///
+  /// A reading below the stored one is a confirmed typo fix (the UI asks
+  /// first). Odometers only go up, so any live rule whose last-done reading
+  /// sits above the corrected value was based on the typo, typically a
+  /// service logged with the mistyped reading pre-filled. It is clamped to the
+  /// corrected reading; otherwise its distance interval would count from a
+  /// number the car hasn't reached and never come due. Inactive rules are
+  /// included so they are right when switched back on. Service records are
+  /// history and are left alone. A reading at or above the stored one never
+  /// touches rules.
+  Future<bool> updateOdometer(String id, int value, DateTime now) {
+    return transaction(() async {
+      final existing = await getVehicle(id);
+      if (existing == null) return false;
+
+      await (update(vehicles)..where((v) => v.id.equals(id))).write(
+        VehiclesCompanion(
+          odometer: Value(value),
+          odometerUpdatedAt: Value(now),
+          updatedAt: Value(now),
+        ),
+      );
+      await attachedDatabase.enqueueVehicle(id, SyncOperation.upsert, now);
+
+      if (value >= existing.odometer) return true;
+
+      final stranded =
+          await (select(reminderRules)..where(
+                (r) =>
+                    r.vehicleId.equals(id) &
+                    r.deletedAt.isNull() &
+                    r.lastDoneOdometer.isBiggerThanValue(value),
+              ))
+              .get();
+      for (final rule in stranded) {
+        await (update(
+          reminderRules,
+        )..where((r) => r.id.equals(rule.id))).write(
+          ReminderRulesCompanion(
+            lastDoneOdometer: Value(value),
+            updatedAt: Value(now),
+          ),
+        );
+        // Same transaction as the vehicle, so peers get both or neither.
+        await attachedDatabase.enqueueReminderRule(
+          rule.id,
+          SyncOperation.upsert,
+          now,
+        );
+      }
+      return true;
+    });
+  }
+
   /// Number of vehicles that count against the free-tier limit.
   Future<int> countActiveVehicles() async {
     final count = vehicles.id.count();

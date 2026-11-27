@@ -6,7 +6,7 @@ import '../../../data/local/database.dart';
 import '../../../data/repositories/providers.dart';
 import '../../reminders/odometer_nudge_provider.dart';
 import '../../reminders/reminder_notification_scheduler.dart';
-import 'odometer_format.dart';
+import 'odometer_correction_dialog.dart';
 
 /// Bottom sheet for recording a fresh odometer reading.
 class OdometerUpdateSheet extends ConsumerStatefulWidget {
@@ -135,11 +135,16 @@ class _OdometerUpdateSheetState extends ConsumerState<OdometerUpdateSheet> {
         widget.vehicle.odometer;
     if (!mounted) return;
 
-    // Odometers don't run backwards, so a lower value is either a typo now or
-    // the correction of an earlier one. Without this path an over-entered
-    // reading (1285000 for 128500) could never be undone, and every distance
-    // reminder would stay wrong for good.
-    if (value < current && !await _confirmCorrection(value, current)) {
+    // A lower value is a typo or the fix for one; see
+    // [confirmOdometerCorrection].
+    if (value < current &&
+        !await confirmOdometerCorrection(context, [
+          OdometerCorrection(
+            value: value,
+            current: current,
+            unit: widget.vehicle.odometerUnit,
+          ),
+        ])) {
       return;
     }
     if (!mounted) return;
@@ -174,34 +179,5 @@ class _OdometerUpdateSheetState extends ConsumerState<OdometerUpdateSheet> {
     } catch (error, stack) {
       debugPrint('Rescheduling after odometer update failed: $error\n$stack');
     }
-  }
-
-  /// Asks before saving a reading lower than the current one.
-  Future<bool> _confirmCorrection(int value, int current) async {
-    final unit = widget.vehicle.odometerUnit;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Correct a typo?'),
-        content: Text(
-          '${formatOdometer(value)} $unit is lower than the current reading, '
-          '${formatOdometer(current)} $unit.\n\n'
-          'Odometers only go up, so only do this to fix a reading that was '
-          'entered wrong. Reminders are recalculated from the corrected '
-          'value.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Correct reading'),
-          ),
-        ],
-      ),
-    );
-    return confirmed ?? false;
   }
 }

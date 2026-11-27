@@ -8,8 +8,12 @@ import '../../core/widgets/readable_width.dart';
 import '../../core/widgets/load_error_view.dart';
 import '../../core/theme.dart';
 import '../../data/local/database.dart';
+import '../../data/repositories/providers.dart';
 import '../../data/repositories/stream_providers.dart';
+import '../vehicles/widgets/odometer_correction_dialog.dart';
 import 'odometer_nudge_provider.dart';
+import 'odometer_nudge_service.dart';
+import 'reminder_notification_scheduler.dart';
 import 'widgets/due_now_alert_sheet.dart';
 
 /// Where the odometer nudge lands: every vehicle, one field each, one Save.
@@ -57,10 +61,16 @@ class _UpdateOdometersForm extends ConsumerStatefulWidget {
 
 class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
   final _formKey = GlobalKey<FormState>();
-  late final Map<String, TextEditingController> _controllers = {
-    for (final vehicle in widget.vehicles)
-      vehicle.id: TextEditingController(text: vehicle.odometer.toString()),
-  };
+  final _controllers = <String, TextEditingController>{};
+
+  /// The field for [vehicle], created on first use so a vehicle that arrives
+  /// while the screen is open (a sync, or one added elsewhere) gets one too.
+  TextEditingController _controllerFor(Vehicle vehicle) {
+    return _controllers.putIfAbsent(
+      vehicle.id,
+      () => TextEditingController(text: vehicle.odometer.toString()),
+    );
+  }
 
   bool _saving = false;
 
@@ -95,7 +105,7 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
           const SizedBox(height: 20),
           for (final vehicle in widget.vehicles) ...[
             TextFormField(
-              controller: _controllers[vehicle.id],
+              controller: _controllerFor(vehicle),
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
@@ -103,7 +113,7 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
                 suffixText: vehicle.odometerUnit,
                 border: const OutlineInputBorder(),
               ),
-              validator: (raw) => _validate(raw, vehicle),
+              validator: _validate,
             ),
             const SizedBox(height: 12),
           ],
@@ -123,38 +133,100 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
     );
   }
 
-  String? _validate(String? raw, Vehicle vehicle) {
+  String? _validate(String? raw) {
     final value = raw?.trim() ?? '';
     if (value.isEmpty) return 'Enter a reading';
-
-    final odometer = int.tryParse(value);
-    if (odometer == null) return 'Enter a number';
-
-    // Odometers don't run backwards. Catching a typo here matters more than
-    // usual: these readings drive when distance reminders come due.
-    if (odometer < vehicle.odometer) {
-      return 'Cannot be lower than ${vehicle.odometer}';
-    }
+    if (int.tryParse(value) == null) return 'Enter a number';
+    // A lower reading is not an error here, as in the single-vehicle sheet:
+    // it is how a mistyped reading gets fixed. [_save] asks first.
     return null;
   }
 
   Future<void> _save() async {
+    if (_saving) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
+    // Every provider is read before the first await.
+    final vehicleRepository = ref.read(vehicleRepositoryProvider);
+    final nudge = ref.read(odometerNudgeServiceProvider);
+    final scheduler = ref.read(reminderNotificationSchedulerProvider);
+    final messenger = ScaffoldMessenger.of(context);
+
+    // Set before the first await, so a second tap can't start a second save.
     setState(() => _saving = true);
+
+    void failed(String message, Object error, StackTrace stack) {
+      debugPrint('Odometer update failed: $error\n$stack');
+      if (!mounted) return;
+      setState(() => _saving = false);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
 
     // Only changed values are written, so an untouched vehicle keeps its
     // existing odometerUpdatedAt rather than looking freshly confirmed.
     final readings = <String, int>{};
-    for (final vehicle in widget.vehicles) {
-      final entered = int.tryParse(_controllers[vehicle.id]!.text.trim());
-      if (entered == null || entered == vehicle.odometer) continue;
-      readings[vehicle.id] = entered;
+    final corrections = <OdometerCorrection>[];
+    try {
+      for (final vehicle in widget.vehicles) {
+        final entered = int.tryParse(_controllerFor(vehicle).text.trim());
+        if (entered == null || entered == vehicle.odometer) continue;
+        readings[vehicle.id] = entered;
+
+        // Compared against the stored reading, not the one this screen
+        // opened with: a sync or a service record may have moved it since.
+        final current =
+            (await vehicleRepository.getVehicle(vehicle.id))?.odometer ??
+            vehicle.odometer;
+        if (entered < current) {
+          corrections.add(
+            OdometerCorrection(
+              value: entered,
+              current: current,
+              unit: vehicle.odometerUnit,
+              nickname: vehicle.nickname,
+            ),
+          );
+        }
+      }
+    } catch (error, stack) {
+      failed("Couldn't save the readings. Please try again.", error, stack);
+      return;
+    }
+    if (!mounted) return;
+
+    // One question for every lowered reading; a no saves nothing, so the
+    // user can fix the field and save again.
+    if (corrections.isNotEmpty &&
+        !await confirmOdometerCorrection(context, corrections)) {
+      if (mounted) setState(() => _saving = false);
+      return;
+    }
+    if (!mounted) return;
+
+    final List<DueAfterUpdate> due;
+    try {
+      due = await nudge.saveReadings(readings);
+    } catch (error, stack) {
+      // Readings are written one vehicle at a time, so some may have landed.
+      failed(
+        "Couldn't save every reading. Check them and try again.",
+        error,
+        stack,
+      );
+      return;
     }
 
-    final due = await ref
-        .read(odometerNudgeServiceProvider)
-        .saveReadings(readings);
+    // On-screen statuses follow the vehicle stream by themselves; scheduled
+    // notifications don't, so they are rebuilt from the new readings. The
+    // readings are already saved, so a failure here is only logged: the next
+    // app resume rebuilds the schedule anyway.
+    try {
+      await scheduler.rescheduleAll();
+    } catch (error, stack) {
+      debugPrint('Rescheduling after odometer update failed: $error\n$stack');
+    }
 
     if (!mounted) return;
 

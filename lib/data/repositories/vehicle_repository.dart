@@ -92,16 +92,12 @@ class VehicleRepository {
   }
 
   /// Records a new odometer reading.
+  ///
+  /// A lower reading is a confirmed typo fix: reminder rules counting from a
+  /// higher last-done reading are clamped to it (see
+  /// [VehicleDao.updateOdometer]).
   Future<bool> updateOdometer(String id, int value) {
-    final now = _now();
-    return _dao.updateVehicle(
-      id,
-      VehiclesCompanion(
-        odometer: Value(value),
-        odometerUpdatedAt: Value(now),
-        updatedAt: Value(now),
-      ),
-    );
+    return _dao.updateOdometer(id, value, _now());
   }
 
   /// Soft-deletes the vehicle and cascades the tombstone to its service records

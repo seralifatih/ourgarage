@@ -11,7 +11,10 @@ import 'package:ourgarage/features/reminders/update_odometers_screen.dart';
 
 import '../../support/fake_notification_plugin.dart';
 
-Future<void> _pumpScreen(WidgetTester tester) async {
+Future<void> _pumpScreen(
+  WidgetTester tester, {
+  FakeNotificationPlugin? plugin,
+}) async {
   final router = GoRouter(
     initialLocation: '/update-odometers',
     routes: [
@@ -33,7 +36,7 @@ Future<void> _pumpScreen(WidgetTester tester) async {
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [fakeNotificationServiceOverride()],
+      overrides: [fakeNotificationServiceOverride(plugin)],
       child: MaterialApp.router(routerConfig: router),
     ),
   );
@@ -187,26 +190,167 @@ void main() {
     await _drainPendingTimers(tester);
   });
 
-  testWidgets('rejects a reading lower than the current one', (tester) async {
-    await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 10000);
-    await _pumpScreen(tester);
+  group('a reading lower than the current one', () {
+    Future<int> storedOdometer(String id) async {
+      final vehicle = await (db.select(
+        db.vehicles,
+      )..where((v) => v.id.equals(id))).getSingle();
+      return vehicle.odometer;
+    }
 
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Blue Civic'),
-      '9000',
-    );
-    await tester.pump();
+    testWidgets('is not a field error: it asks to correct a typo', (
+      tester,
+    ) async {
+      await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 128500);
+      await _pumpScreen(tester);
 
-    expect(find.text('Cannot be lower than 10000'), findsOneWidget);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Blue Civic'),
+        '12850',
+      );
+      await tester.pump();
+      expect(find.textContaining('Cannot be lower'), findsNothing);
 
-    await _tapSave(tester);
+      await _tapSave(tester);
 
-    final vehicle = await (db.select(
-      db.vehicles,
-    )..where((v) => v.id.equals('v1'))).getSingle();
-    expect(vehicle.odometer, 10000, reason: 'the invalid save was blocked');
+      expect(find.text('Correct a typo?'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Blue Civic: 12,850 km is lower than the current reading, '
+          '128,500 km.',
+        ),
+        findsOneWidget,
+      );
 
-    await _drainPendingTimers(tester);
+      await _drainPendingTimers(tester);
+    });
+
+    testWidgets('Cancel saves nothing and stays on the screen', (
+      tester,
+    ) async {
+      await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 128500);
+      await insertVehicle(id: 'v2', nickname: 'Old Truck', odometer: 90000);
+      await _pumpScreen(tester);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Blue Civic'),
+        '12850',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Old Truck'),
+        '95000',
+      );
+      await tester.pump();
+      await _tapSave(tester);
+
+      final dialog = find.byType(AlertDialog);
+      expect(
+        find.descendant(of: dialog, matching: find.textContaining('Old Truck')),
+        findsNothing,
+        reason: 'only lowered readings need confirming',
+      );
+
+      await tester.tap(find.text('Cancel'));
+      await _settle(tester);
+
+      expect(await storedOdometer('v1'), 128500);
+      expect(
+        await storedOdometer('v2'),
+        90000,
+        reason: 'a no saves nothing, so the user can fix the field first',
+      );
+      expect(find.text('Update odometers'), findsOneWidget);
+
+      await _drainPendingTimers(tester);
+    });
+
+    testWidgets('confirming saves it and recalculates reminders', (
+      tester,
+    ) async {
+      final plugin = FakeNotificationPlugin();
+      await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 128500);
+      // Logged with the mistyped reading still on the vehicle.
+      await insertDistanceRule(
+        id: 'r1',
+        vehicleId: 'v1',
+        intervalDistance: 10000,
+        lastDoneOdometer: 128500,
+      );
+      await _pumpScreen(tester, plugin: plugin);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Blue Civic'),
+        '12850',
+      );
+      await tester.pump();
+      await _tapSave(tester);
+
+      expect(
+        find.textContaining("Service history isn't changed."),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Correct reading'));
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      });
+      await _settle(tester);
+
+      expect(await storedOdometer('v1'), 12850);
+      final rule = await (db.select(
+        db.reminderRules,
+      )..where((r) => r.id.equals('r1'))).getSingle();
+      expect(
+        rule.lastDoneOdometer,
+        12850,
+        reason: 'a rule that counted from the typo counts from the fix',
+      );
+      expect(
+        plugin.cancelAllCount,
+        greaterThan(0),
+        reason: 'the notification schedule is rebuilt from the new reading',
+      );
+      expect(find.text('garage list'), findsOneWidget);
+
+      await _drainPendingTimers(tester);
+    });
+
+    testWidgets('several at once are listed in one question', (tester) async {
+      await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 128500);
+      await insertVehicle(id: 'v2', nickname: 'Old Truck', odometer: 90000);
+      await _pumpScreen(tester);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Blue Civic'),
+        '12850',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Old Truck'),
+        '9000',
+      );
+      await tester.pump();
+      await _tapSave(tester);
+
+      expect(find.text('Correct these readings?'), findsOneWidget);
+      expect(
+        find.textContaining('Blue Civic: 12,850 km (now 128,500 km)'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Old Truck: 9,000 km (now 90,000 km)'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Correct readings'));
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      });
+      await _settle(tester);
+
+      expect(await storedOdometer('v1'), 12850);
+      expect(await storedOdometer('v2'), 9000);
+
+      await _drainPendingTimers(tester);
+    });
   });
 
   testWidgets('alerts about a rule the new reading made due', (tester) async {
