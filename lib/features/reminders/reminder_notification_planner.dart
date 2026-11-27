@@ -60,12 +60,14 @@ abstract final class ReminderNotificationCopy {
 /// Decides which notifications a reminder rule gets, and when.
 ///
 /// A time-based rule notifies a week before it is due, on the day, then weekly
-/// while overdue. After [maxUnopened] of those in a row go unopened, the next
+/// while overdue. Only the overdue ones count towards going quiet: after
+/// [maxUnopened] of them in a row go unopened (about a month late), the next
 /// one says "We'll go quiet on this one" and nothing more is planned until the
-/// user opens one or turns the rule's notifications back on.
+/// user turns the rule's notifications back on. Opening the app at all resets
+/// the count (see `ReminderNotificationLedger.recordAppOpened`).
 abstract final class ReminderNotificationPlanner {
-  /// Unopened notifications in a row before the rule goes quiet.
-  static const int maxUnopened = 3;
+  /// Unopened overdue notifications in a row before the rule goes quiet.
+  static const int maxUnopened = 4;
 
   /// Days before the due date that the "due soon" notification fires.
   static const int dueSoonLeadDays = ReminderStatus.dueNowDays;
@@ -75,8 +77,8 @@ abstract final class ReminderNotificationPlanner {
 
   /// The notifications still to come for a rule due on [dueDate].
   ///
-  /// [unopenedStreak] counts notifications already delivered and not opened;
-  /// [muted] means the "going quiet" one has already gone out.
+  /// [unopenedStreak] counts overdue notifications already delivered and not
+  /// opened; [muted] means the "going quiet" one has already gone out.
   static List<ReminderNotification> plan({
     required String vehicleNickname,
     required String typeLabel,
@@ -92,14 +94,17 @@ abstract final class ReminderNotificationPlanner {
     final due = DateTime(dueDate.year, dueDate.month, dueDate.day);
     final budget = (maxUnopened - unopenedStreak).clamp(0, maxUnopened);
     final planned = <ReminderNotification>[];
+    var overduePlanned = 0;
 
     // Candidate dates in order; the overdue series is open-ended, so walk it
-    // until the budget plus the going-quiet slot is filled.
-    for (var index = 0; planned.length <= budget; index++) {
+    // until the overdue budget plus the going-quiet slot is filled. Due-soon
+    // and due-today never use up the budget.
+    for (var index = 0; ; index++) {
       final (kind, date) = _slot(due, index);
       if (!NotificationService.fireTimeFor(date).isAfter(now)) continue;
 
-      if (planned.length == budget) {
+      final isOverdue = kind == ReminderNotificationKind.overdue;
+      if (isOverdue && overduePlanned == budget) {
         planned.add(
           ReminderNotification(
             kind: ReminderNotificationKind.goingQuiet,
@@ -145,6 +150,7 @@ abstract final class ReminderNotificationPlanner {
           ),
         ),
       );
+      if (isOverdue) overduePlanned++;
     }
 
     return planned;

@@ -163,6 +163,20 @@ class ReminderNotificationScheduler {
     await rescheduleForRule(ruleId);
   }
 
+  /// Records that the app was opened, which resets every rule's unopened
+  /// streak. Call before [rescheduleAll] on launch and on resume, so the
+  /// plans it builds start from the reset.
+  Future<void> recordAppOpened() {
+    final notifications = _ref.read(notificationServiceProvider);
+    final ledger = _ref.read(reminderNotificationLedgerProvider);
+    return _serialized(() async {
+      await ledger.recordAppOpened(
+        now: DateTime.now(),
+        countDelivered: await _canDeliver(notifications),
+      );
+    });
+  }
+
   /// Turns notifications back on for a rule that went quiet.
   Future<void> resumeNotifications(String ruleId) async {
     final ledger = _ref.read(reminderNotificationLedgerProvider);

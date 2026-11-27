@@ -26,8 +26,9 @@ class ReminderNotificationState {
 /// and whether the user opened them.
 ///
 /// Local notifications report no delivery, so delivery is inferred: a
-/// notification that was scheduled and whose time has passed went out. One
-/// opened through a tap resets the streak; anything else counts as unopened.
+/// notification that was scheduled and whose time has passed went out. Only
+/// overdue ones count towards the streak. Opening the app in any way resets
+/// every rule's streak ([recordAppOpened]), as does tapping a notification.
 ///
 /// State belongs to one due-date cycle. Logging a service moves the due date,
 /// which starts the rule over — a reminder that went quiet before the last oil
@@ -101,6 +102,7 @@ class ReminderNotificationLedger {
           _Pending(
             firesAt: notification.firesAt,
             quiet: notification.kind == ReminderNotificationKind.goingQuiet,
+            counts: notification.kind == ReminderNotificationKind.overdue,
           ),
       ];
       await _write(prefs, ruleId, entry);
@@ -119,6 +121,31 @@ class ReminderNotificationLedger {
         ..consumeDelivered(now)
         ..streak = 0;
       await _write(prefs, ruleId, entry);
+    });
+  }
+
+  /// Records that the user opened the app, by any route: every rule's
+  /// streak starts over.
+  ///
+  /// What already went out is settled first, so a quiet notification that
+  /// has fired still mutes its rule, and nothing delivered before this open
+  /// can be counted after it. With [countDelivered] false (notifications are
+  /// switched off), passed ones are dropped instead.
+  Future<void> recordAppOpened({
+    required DateTime now,
+    bool countDelivered = true,
+  }) {
+    return _guarded<void>(null, (prefs) async {
+      for (final key in prefs.getKeys().toList()) {
+        if (!key.startsWith(_keyPrefix)) continue;
+        final ruleId = key.substring(_keyPrefix.length);
+        final entry = _read(prefs, ruleId);
+        if (entry == null) continue;
+        entry
+          ..consumeDelivered(now, count: countDelivered)
+          ..streak = 0;
+        await _write(prefs, ruleId, entry);
+      }
     });
   }
 
@@ -229,7 +256,7 @@ class _Entry {
     for (final notification in count ? delivered : const <_Pending>[]) {
       if (notification.quiet) {
         muted = true;
-      } else {
+      } else if (notification.counts) {
         streak++;
       }
     }
@@ -245,11 +272,17 @@ class _Entry {
 }
 
 class _Pending {
-  const _Pending({required this.firesAt, required this.quiet});
+  const _Pending({
+    required this.firesAt,
+    required this.quiet,
+    required this.counts,
+  });
 
   factory _Pending.fromJson(Map<String, dynamic> json) => _Pending(
     firesAt: DateTime.parse(json['firesAt'] as String),
     quiet: json['quiet'] as bool,
+    // Absent in entries written before only overdue ones counted.
+    counts: json['counts'] as bool? ?? !(json['quiet'] as bool),
   );
 
   /// Local wall-clock time, stored without a zone like the [DateTime] it came
@@ -257,8 +290,12 @@ class _Pending {
   final DateTime firesAt;
   final bool quiet;
 
+  /// Whether going out unopened adds to the streak (overdue ones only).
+  final bool counts;
+
   Map<String, dynamic> toJson() => {
     'firesAt': firesAt.toIso8601String(),
     'quiet': quiet,
+    'counts': counts,
   };
 }

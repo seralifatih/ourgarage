@@ -121,7 +121,12 @@ class _OurGarageAppState extends ConsumerState<OurGarageApp>
 
   /// Rebuilds every scheduled notification, reminders and nudge alike.
   Future<void> _rescheduleAll() async {
-    await ref.read(reminderNotificationSchedulerProvider).rescheduleAll();
+    final scheduler = ref.read(reminderNotificationSchedulerProvider);
+    // Launch and resume are the moments the app is opened: any open, not
+    // just a notification tap, means the user is still around, so no rule
+    // should drift towards going quiet.
+    await scheduler.recordAppOpened();
+    await scheduler.rescheduleAll();
     // The nudge is planned separately: whether it should exist at all depends
     // on live state (does any vehicle have a distance rule, and is its reading
     // already fresh?) rather than on a fixed schedule.

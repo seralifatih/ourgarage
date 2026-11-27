@@ -234,6 +234,24 @@ void main() {
       );
     });
 
+    test(
+      'fits a full plan: every slot up to the last has its own id',
+      () async {
+        await schedule(
+          ruleId: 'rule-1',
+          notifications: [
+            for (var i = 0; i < NotificationService.maxSlotsPerRule; i++)
+              note(DateTime(2026, 9, 3 + 7 * i)),
+          ],
+        );
+
+        expect(plugin.scheduled.map((s) => s.id), [
+          for (var slot = 0; slot < NotificationService.maxSlotsPerRule; slot++)
+            NotificationService.reminderNotificationId('rule-1', slot: slot),
+        ]);
+      },
+    );
+
     test('carries the vehicle and rule in the payload', () async {
       await schedule(ruleId: 'rule-1', vehicleId: 'vehicle-1');
 

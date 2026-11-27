@@ -347,10 +347,10 @@ class NotificationService {
   /// Opens the system Settings page where notifications are switched on.
   Future<bool> openSettings() => _plugin.openNotificationSettings();
 
-  /// Most notifications one rule ever has pending: up to
-  /// `ReminderNotificationPlanner.maxUnopened` reminders plus the "going
+  /// Most notifications one rule ever has pending: due soon, due today,
+  /// `ReminderNotificationPlanner.maxUnopened` overdue ones and the "going
   /// quiet" one.
-  static const int maxSlotsPerRule = 4;
+  static const int maxSlotsPerRule = 7;
 
   /// How many reminder notifications may be pending at once.
   ///

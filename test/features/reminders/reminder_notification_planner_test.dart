@@ -90,12 +90,15 @@ void main() {
   });
 
   group('plan', () {
-    test('a week before, on the day, a week after, then going quiet', () {
+    test('a week before, on the day, four overdue weeks, then going quiet', () {
       final plan = _plan(dueDate: DateTime(2026, 9, 10));
 
       expect(plan.map((n) => n.kind), [
         ReminderNotificationKind.dueSoon,
         ReminderNotificationKind.dueToday,
+        ReminderNotificationKind.overdue,
+        ReminderNotificationKind.overdue,
+        ReminderNotificationKind.overdue,
         ReminderNotificationKind.overdue,
         ReminderNotificationKind.goingQuiet,
       ]);
@@ -104,14 +107,24 @@ void main() {
         DateTime(2026, 9, 10),
         DateTime(2026, 9, 17),
         DateTime(2026, 9, 24),
+        DateTime(2026, 10, 1),
+        DateTime(2026, 10, 8),
+        DateTime(2026, 10, 15),
       ]);
       expect(plan.map((n) => n.title), [
         'Blue Civic: Oil change in 7 days',
         'Blue Civic: Oil change due today',
         'Blue Civic: Oil change overdue by 7 days',
+        'Blue Civic: Oil change overdue by 14 days',
+        'Blue Civic: Oil change overdue by 21 days',
+        'Blue Civic: Oil change overdue by 28 days',
         'Blue Civic: Oil change',
       ]);
       expect(plan.last.body, ReminderNotificationCopy.goingQuietBody);
+      expect(
+        plan.length,
+        lessThanOrEqualTo(NotificationService.maxSlotsPerRule),
+      );
     });
 
     test('skips slots already past and keeps counting overdue weeks', () {
@@ -125,37 +138,37 @@ void main() {
         DateTime(2026, 6, 29),
         DateTime(2026, 7, 6),
         DateTime(2026, 7, 13),
+        DateTime(2026, 7, 20),
       ]);
-      expect(plan.map((n) => n.title).take(3), [
+      expect(plan.map((n) => n.title).take(4), [
         'Blue Civic: Oil change overdue by 21 days',
         'Blue Civic: Oil change overdue by 28 days',
         'Blue Civic: Oil change overdue by 35 days',
+        'Blue Civic: Oil change overdue by 42 days',
       ]);
       expect(plan.last.kind, ReminderNotificationKind.goingQuiet);
     });
 
-    test('an unopened streak shortens the run before going quiet', () {
-      final plan = _plan(
-        dueDate: DateTime(2026, 6, 10),
-        now: DateTime(2026, 6, 10, 10),
-        streak: 2,
-      );
+    test('a streak shortens only the overdue run, never due soon or today', () {
+      final plan = _plan(dueDate: DateTime(2026, 9, 10), streak: 3);
 
       expect(plan.map((n) => n.kind), [
+        ReminderNotificationKind.dueSoon,
+        ReminderNotificationKind.dueToday,
         ReminderNotificationKind.overdue,
         ReminderNotificationKind.goingQuiet,
       ]);
     });
 
-    test('after three unopened, the very next one is the quiet one', () {
+    test('after four unopened overdue, the very next one is the quiet one', () {
       final plan = _plan(
         dueDate: DateTime(2026, 6, 10),
-        now: DateTime(2026, 6, 17, 10),
-        streak: 3,
+        now: DateTime(2026, 7, 8, 10),
+        streak: 4,
       );
 
       expect(plan.single.kind, ReminderNotificationKind.goingQuiet);
-      expect(plan.single.date, DateTime(2026, 6, 24));
+      expect(plan.single.date, DateTime(2026, 7, 15));
     });
 
     test('a muted rule gets nothing', () {
@@ -165,7 +178,7 @@ void main() {
     test('carries the distance into every reminder body', () {
       final plan = _plan(distanceRemaining: 320);
 
-      for (final notification in plan.take(3)) {
+      for (final notification in plan.take(6)) {
         expect(notification.body, startsWith('320 mi to go'));
       }
     });
