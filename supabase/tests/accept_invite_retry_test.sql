@@ -62,6 +62,28 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
+-- The retry still works after the code has expired (accepted wins over
+-- expired, so a slow retry isn't told the code ran out)
+-- ---------------------------------------------------------------------------
+
+reset role;
+update public.household_invites
+set expires_at = now() - interval '1 day'
+where id = '0e000000-0000-0000-0000-0000000000b0';
+
+set local request.jwt.claims = '{"sub":"0e000000-0000-0000-0000-000000000002","role":"authenticated"}';
+set local role authenticated;
+
+do $$
+begin
+  if public.accept_household_invite('RETRY-TEST-1')
+       is distinct from '0e000000-0000-0000-0000-0000000000a0'::uuid then
+    raise exception 'A retry after expiry was refused';
+  end if;
+end;
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Anyone else still finds the code spent
 -- ---------------------------------------------------------------------------
 
