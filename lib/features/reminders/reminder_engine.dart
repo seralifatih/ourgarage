@@ -179,7 +179,7 @@ abstract final class ReminderEngine {
 
     for (final rule in rules) {
       final status = compute(rule: rule, vehicle: vehicle, now: now);
-      if (best == null || _isMoreUrgent(status, best)) {
+      if (best == null || isMoreUrgent(status, best)) {
         best = status;
       }
     }
@@ -220,7 +220,9 @@ abstract final class ReminderEngine {
     return ReminderUrgency.upToDate;
   }
 
-  static bool _isMoreUrgent(ReminderStatus candidate, ReminderStatus best) {
+  /// Whether [candidate] is more pressing than [best]: a worse urgency
+  /// bucket, or the same bucket and closer to its threshold.
+  static bool isMoreUrgent(ReminderStatus candidate, ReminderStatus best) {
     if (candidate.urgency != best.urgency) {
       return candidate.urgency.index < best.urgency.index;
     }

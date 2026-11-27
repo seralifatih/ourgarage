@@ -70,6 +70,14 @@ class AppTextStyles {
     letterSpacing: 0.5,
   );
 
+  /// The one line a card leads with, e.g. "320 mi to oil change".
+  static const TextStyle headline = TextStyle(
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    height: 1.25,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
   static const TextStyle metricLarge = TextStyle(
     fontSize: 40,
     fontWeight: FontWeight.w700,

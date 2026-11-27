@@ -32,7 +32,8 @@ Reminder state has its own three colour tokens: `StatusTone` and
 | `StatusTone.dueSoon` | Due within 30 days or 500 units | `#FFEBC2` / `#6B4E00` | `#4A3609` / `#F5C86B` |
 | `StatusTone.overdue` | Overdue, or due within 7 days / 200 units | `#FFDAD6` / `#8C1D18` | `#5C1F1C` / `#FFB4AB` |
 
-Urgency maps to a tone with `statusToneFor` (`reminder_status_chip.dart`).
+Urgency maps to a tone with `statusToneFor`
+(`lib/features/reminders/reminder_status_tone.dart`).
 Thresholds live in `ReminderStatus` (`reminder_engine.dart`).
 
 Rules:
@@ -58,14 +59,14 @@ colour status text with `colorScheme.error` / `tertiary` instead of the tokens.
 | Style | Size / weight | Use |
 | --- | --- | --- |
 | `metricLarge` | 40 / w700, tabular figures | The one number a screen is about |
+| `headline` | 22 / w600, tabular figures | The one line a card leads with |
 | `listTitle` | 16 / w600 | Row and card titles |
 | `listSubtitle` | 13 / w400 | Secondary lines, units, hints |
 | `sectionHeader` | 13 / w600, 0.5 letter spacing | Section labels |
 
-Otherwise fall back to `Theme.of(context).textTheme`. The status chip's
-12 / w600 label is the one existing exception. New numbers that change or line
-up (odometers, counts) should use tabular figures; today only `metricLarge`
-does.
+Otherwise fall back to `Theme.of(context).textTheme`. Numbers that change or
+line up (odometers, counts) use tabular figures, as `metricLarge` and
+`headline` do.
 
 ## Icons
 
@@ -90,10 +91,9 @@ Fixed scale, `AppSpacing` in `lib/core/theme.dart`:
 
 - 16 is by far the most common padding (cards, rows, sections), then 12 and
   8. Gaps between related lines `xs`–`sm`, between groups `md`–`xl`.
-- Older code still has off-scale values (2, 3, 6, 10, 14, 20; the chip pads
-  10 × 4). Don't add new ones;
-  move a value onto the scale when you touch it.
-- Corner radii in use: 12 for sheets and containers, 20 for pill badges.
+- Older code still has off-scale values (2, 3, 6, 10, 14, 20). Don't add new
+  ones; move a value onto the scale when you touch it.
+- Corner radii in use: 12 for sheets and containers, 20 for pill badges (the Premium badge).
 
 ## Numbers, dates and money
 
@@ -125,13 +125,21 @@ Fixed scale, `AppSpacing` in `lib/core/theme.dart`:
   "Blue Civic: Oil change due today".
 - **Specific.** Say what, which car, and how far or how long: "320 mi to oil
   change", not "Service due".
-- Reminder names are shown as the user sees them (`ServiceType.label` or their
-  custom label), so don't change their case.
+- Reminder names: built-in ones (`ServiceType.label`) start lower case
+  mid-sentence ("320 mi to oil change") and capitalised at the start
+  ("Oil change due today"). A custom name is the user's own words: never
+  change its case.
 - Errors say what happened and what to do next, without blame:
   "Could not open link".
 
 ## Layout
 
+- The garage card leads with the most urgent reminder in `headline`, with a
+  status dot (`vehicleCardHeadline` in `vehicle_card.dart`). The odometer
+  is secondary, small, beside the name. Even when everything is up to date
+  the card names the next reminder ("4,800 mi to oil change"); "All up to
+  date" is for a vehicle with no active reminders. Headline text takes a status colour only when the reminder needs
+  attention; up to date stays neutral, with green on the dot alone.
 - One primary action per screen. Destructive actions sit apart and confirm
   first.
 - Content width is capped on iPad with `readablePadding`

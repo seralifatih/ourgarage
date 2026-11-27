@@ -86,7 +86,7 @@ class _VehicleList extends StatelessWidget {
         final entry = entries[index];
         return VehicleCard(
           vehicle: entry.vehicle,
-          status: entry.status,
+          urgent: entry.urgent,
           onTap: () => context.push(AppRoutes.vehicleDetail(entry.vehicle.id)),
           onUpdateOdometer: () => _openOdometerSheet(context, entry.vehicle),
         );

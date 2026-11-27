@@ -28,7 +28,7 @@ class ReminderStatusLabel {
     // Not yet due: describe whichever threshold arrives first. Days and
     // distance aren't directly comparable, so each is measured as a fraction
     // of its own "due soon" window and the nearer one wins.
-    final useDays = _timeIsNearer(days, distance);
+    final useDays = timeIsNearer(days, distance);
 
     if (useDays && days != null) {
       if (days == 0) return 'Due now';
@@ -54,16 +54,10 @@ class ReminderStatusLabel {
     final overdueByDays = days != null && days < 0;
     final overdueByDistance = distance != null && distance < 0;
 
-    // When both have lapsed, lead with whichever is further past due, since
-    // that is the more alarming number and the one driving urgency.
     if (overdueByDays && overdueByDistance) {
-      final daysPast = -days;
-      final distancePast = -distance;
-      final daysShare = daysPast / ReminderStatus.dueSoonDays;
-      final distanceShare = distancePast / ReminderStatus.dueSoonDistance;
-      return daysShare >= distanceShare
-          ? 'Overdue by ${_days(daysPast)}'
-          : 'Overdue by $distancePast $distanceUnit';
+      return overdueLeadsWithDays(days, distance)
+          ? 'Overdue by ${_days(-days)}'
+          : 'Overdue by ${-distance} $distanceUnit';
     }
 
     if (overdueByDays) return 'Overdue by ${_days(-days)}';
@@ -74,13 +68,26 @@ class ReminderStatusLabel {
   }
 
   /// Whether the time interval binds before the distance one.
-  static bool _timeIsNearer(int? days, int? distance) {
+  ///
+  /// Days and distance aren't directly comparable, so each is measured as a
+  /// fraction of its own "due soon" window and the nearer one wins.
+  static bool timeIsNearer(int? days, int? distance) {
     if (days == null) return false;
     if (distance == null) return true;
 
     final daysShare = days / ReminderStatus.dueSoonDays;
     final distanceShare = distance / ReminderStatus.dueSoonDistance;
     return daysShare <= distanceShare;
+  }
+
+  /// When both measures have lapsed, whether days are further past due.
+  ///
+  /// The label leads with whichever is further past, since that is the more
+  /// alarming number and the one driving urgency.
+  static bool overdueLeadsWithDays(int days, int distance) {
+    final daysShare = -days / ReminderStatus.dueSoonDays;
+    final distanceShare = -distance / ReminderStatus.dueSoonDistance;
+    return daysShare >= distanceShare;
   }
 
   static String _days(int count) => count == 1 ? '1 day' : '$count days';
