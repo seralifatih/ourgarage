@@ -63,6 +63,11 @@ Mileage reminders rarely fire on a car like this, because it may never reach the
 - **Battery test:** yearly once the battery is a few years old
 - **Registration and inspection:** by their due dates
 
+<figure class="fig">
+  <img src="/guides/oil-change-whichever-first.svg" width="400" height="262" alt="Chart of oil change timing: with a 7,500-mile or 12-month interval, a commuter reaches the mileage limit at month 7 and a low-mileage car reaches the 12-month limit first" loading="lazy" decoding="async">
+  <figcaption>Example interval of 7,500 miles or 12 months. The same rule gives two very different due dates. Your manual's numbers will differ.</figcaption>
+</figure>
+
 You can keep the mileage interval as a backstop in case the car's use changes, but make sure the time limit is there for each item. An [oil change reminder app](/guides/oil-change-reminder-app/) that tracks both and alerts at whichever comes first can handle this for you.
 
 ### Check monthly

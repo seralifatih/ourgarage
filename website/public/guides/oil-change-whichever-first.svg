@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" width="400" height="262" role="img" aria-labelledby="t"><title id="t">Example: with a 7,500-mile or 12-month oil interval, a commuter is due by miles at month 7 and a low-mileage car is due by time at month 12</title><style>
+.bg{fill:#f3f7f6}.ink{fill:#16201f}.muted{fill:#55625f}.acc{fill:#0b7d72}
+.sl{stroke:#55625f}.si{stroke:#16201f}.sa{stroke:#0b7d72}
+.body{fill:#ffffff;stroke:#55625f}.tire{fill:#2b3533}.tiretext{fill:#e6eeec}.hl{fill:#5fd3c4}
+.metal{fill:#b8c3c0}.pad{fill:#55625f}.plate{fill:#16201f}.cal{fill:#dbe4e2;stroke:#55625f}
+.hole{fill:#f3f7f6}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){
+.bg,.hole{fill:#18211f}.ink{fill:#e6eeec}.muted{fill:#9db0ac}.acc{fill:#5fd3c4}
+.sl{stroke:#9db0ac}.si{stroke:#e6eeec}.sa{stroke:#5fd3c4}
+.body{fill:#0e1413;stroke:#9db0ac}.tire{fill:#3a4643}.metal{fill:#6f7c79}.pad{fill:#9db0ac}
+.plate{fill:#e6eeec}.cal{fill:#2a3634;stroke:#9db0ac}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs><rect class="bg" width="400" height="262" rx="12"/>
+<line class="sl" x1="50" y1="210" x2="372" y2="210" stroke-width="1.2"/>
+<line class="sl" x1="50" y1="40" x2="50" y2="210" stroke-width="1.2"/>
+<text x="50" y="226" text-anchor="middle" font-size="12" class="muted">0</text><text x="130" y="226" text-anchor="middle" font-size="12" class="muted">3</text><text x="210" y="226" text-anchor="middle" font-size="12" class="muted">6</text><text x="290" y="226" text-anchor="middle" font-size="12" class="muted">9</text><text x="370" y="226" text-anchor="middle" font-size="12" class="muted">12</text>
+<text x="211" y="248" text-anchor="middle" font-size="12" class="muted">Months since last oil change</text>
+<text transform="translate(24,125) rotate(-90)" text-anchor="middle" font-size="12" class="muted">Miles driven</text>
+<line class="sl" x1="50" y1="60.0" x2="372" y2="60.0" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="56" y="54.0" font-size="12" class="muted">7,500-mile limit</text>
+<line class="sl" x1="370.0" y1="40" x2="370.0" y2="210" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="366.0" y="34" text-anchor="end" font-size="12" class="muted">12-month limit</text>
+<line class="sa" x1="50" y1="210" x2="236.7" y2="60.0" stroke-width="2.5"/>
+<circle class="acc" cx="236.7" cy="60.0" r="5"/>
+<text x="244.7" y="82.0" font-size="12" font-weight="600" class="ink">Commuter: due by</text>
+<text x="244.7" y="97.0" font-size="12" font-weight="600" class="ink">miles at month 7</text>
+<line class="si" x1="50" y1="210" x2="370.0" y2="150.0" stroke-width="2.5"/>
+<circle class="ink" cx="370.0" cy="150.0" r="5"/>
+<text x="362.0" y="120.0" text-anchor="end" font-size="12" font-weight="600" class="ink">Low-mileage car: due by</text>
+<text x="362.0" y="135.0" text-anchor="end" font-size="12" font-weight="600" class="ink">time at month 12</text></svg>

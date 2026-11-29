@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" width="400" height="262" role="img" aria-labelledby="t"><title id="t">Cross-section of a disc brake: the caliper's piston pushes two brake pads against the rotor</title><style>
+.bg{fill:#f3f7f6}.ink{fill:#16201f}.muted{fill:#55625f}.acc{fill:#0b7d72}
+.sl{stroke:#55625f}.si{stroke:#16201f}.sa{stroke:#0b7d72}
+.body{fill:#ffffff;stroke:#55625f}.tire{fill:#2b3533}.tiretext{fill:#e6eeec}.hl{fill:#5fd3c4}
+.metal{fill:#b8c3c0}.pad{fill:#55625f}.plate{fill:#16201f}.cal{fill:#dbe4e2;stroke:#55625f}
+.hole{fill:#f3f7f6}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){
+.bg,.hole{fill:#18211f}.ink{fill:#e6eeec}.muted{fill:#9db0ac}.acc{fill:#5fd3c4}
+.sl{stroke:#9db0ac}.si{stroke:#e6eeec}.sa{stroke:#5fd3c4}
+.body{fill:#0e1413;stroke:#9db0ac}.tire{fill:#3a4643}.metal{fill:#6f7c79}.pad{fill:#9db0ac}
+.plate{fill:#e6eeec}.cal{fill:#2a3634;stroke:#9db0ac}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs><rect class="bg" width="400" height="262" rx="12"/>
+<text x="200" y="24" text-anchor="middle" font-size="13" class="muted">Disc brake, cut through the caliper</text>
+<path class="cal" stroke-width="1.5" d="M118,44 H282 V170 H244 V66 H156 V170 H118 Z"/>
+<rect class="metal" x="189" y="78" width="22" height="170" rx="2"/>
+<rect class="plate" x="160" y="92" width="5" height="70"/><rect class="pad" x="165" y="92" width="22" height="70" rx="2"/>
+<rect class="plate" x="235" y="92" width="5" height="70"/><rect class="pad" x="213" y="92" width="22" height="70" rx="2"/>
+<rect class="hole sa" x="126" y="104" width="22" height="46" rx="3" stroke-width="2"/>
+<line class="sa" x1="137" y1="127" x2="158" y2="127" stroke-width="2.2" marker-end="url(#ah)"/>
+<line class="sa" x1="36" y1="127" x2="118" y2="127" stroke-width="3"/>
+<text x="36" y="117" font-size="12" class="muted">Brake fluid</text><text x="36" y="145" font-size="12" class="muted">from the hose</text>
+<line class="sl" x1="282" y1="56" x2="298" y2="56" stroke-width="1"/><text x="302" y="60" font-size="13" class="ink">Caliper</text>
+<line class="sl" x1="232" y1="152" x2="298" y2="186" stroke-width="1"/><text x="302" y="190" font-size="13" class="ink">Brake pads</text>
+<line class="sl" x1="211" y1="230" x2="298" y2="230" stroke-width="1"/><text x="302" y="234" font-size="13" class="ink">Rotor (disc)</text>
+<line class="sl" x1="130" y1="150" x2="104" y2="186" stroke-width="1"/><text x="104" y="202" text-anchor="end" font-size="13" class="ink">Piston</text></svg>

@@ -1,7 +1,14 @@
 ---
 title: "Free Car Maintenance Log Template (Printable PDF)"
+meta_title: "Free Car Maintenance Log Template (Printable PDF)"
 description: "Download a free printable car maintenance log: a service record with date, odometer, work and cost columns, plus a page to track what's due next."
 publish_date: 2026-11-24
+updated_date: 2026-11-29
+tldr:
+  - "A free car maintenance log template: a three-page printable PDF, no sign-up."
+  - "Pages 1 and 2 log each service: date, odometer, work, parts, shop and cost."
+  - "Page 3 tracks what's due next by date and mileage, from your owner's manual."
+  - "Fill in a row the same day as the service, and keep the log with your receipts."
 keywords: ["car maintenance log template", "printable car maintenance log", "vehicle maintenance log pdf", "car service record template"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "printable-car-maintenance-checklist"]
 cta_topic: "everything in your log"
@@ -25,9 +32,9 @@ A maintenance log does two jobs. It tells you when the next service is due, and 
 
 [[cta]]
 
-## What's on each page
+## What's on each page of the log?
 
-**Page 1: vehicle details and service log.** At the top, write the vehicle's name, year, make and model, plate, VIN and the oil type from your owner's manual. Writing the oil type down saves looking it up every time you buy oil or check a shop's invoice. Below that is the log itself, with 18 rows.
+**Page 1: vehicle details and service log.** At the top, write the vehicle's name, year, make and model, plate, VIN and the oil type from your owner's manual. Writing the oil type down saves looking it up every time you buy oil or check a shop's invoice; [how often to change your oil](/guides/how-often-to-change-oil/) explains where to find it. Below that is the log itself, with 18 rows.
 
 **Page 2: more log rows.** Another 23 rows, so the log lasts. For a car serviced a few times a year, two pages cover several years. Print more copies of page 2 when you need them.
 
@@ -37,7 +44,7 @@ A maintenance log does two jobs. It tells you when the next service is due, and 
 - When it was last done, by date and by odometer reading
 - When it's next due, by date and by mileage
 
-## How to fill it in
+## How do you fill in a maintenance log?
 
 ### The service log
 
@@ -81,4 +88,8 @@ There's also a [printable car maintenance checklist](/guides/printable-car-maint
 
 Paper is reliable, but it can't tap you on the shoulder. The most common failure isn't a missing row; it's that nobody checks page 3 until the car is already overdue. It's also stuck in one place: if two people drive the car, only the one holding the folder knows what's been done.
 
-That's where an app helps. You set each interval once, log services from your phone at the shop, and get a notification when something is due by date or mileage. A good setup is to use an app day to day and keep this PDF for a printed record to hand over when you sell.
+That's where an app helps. You set each interval once, log services from your phone at the shop, and get a notification when something is due by date or mileage. Our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers the options. A good setup is to use an app day to day and keep this PDF for a printed record to hand over when you sell.
+
+## The bottom line
+
+Download the PDF, print one copy per car, and spend fifteen minutes on page 3 with your owner's manual: intervals in, last-done dates from your receipts. Then fill in a row on page 1 every time the car is serviced, the same day, and update page 3 to match. Check page 3 against your odometer once a month. If you find you never look at it, that's the sign to move the reminders into an app and keep the paper log as your printed history.

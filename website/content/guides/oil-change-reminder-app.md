@@ -1,7 +1,14 @@
 ---
 title: "Oil Change Reminder App: How to Set One Up That Works"
+meta_title: "Oil Change Reminder App: Set One Up That Works"
 description: "What an oil change reminder app needs to remind you on time (date and mileage, odometer updates) and how to set one up in a few minutes."
 publish_date: 2026-11-27
+updated_date: 2026-11-29
+tldr:
+  - "An oil change reminder app should track both limits, miles and months, and alert you at whichever comes first."
+  - "You need three things: your manual's interval, the date and mileage of your last change, and a current odometer reading."
+  - "A calendar handles only the time limit, and a windshield sticker only the miles."
+  - "Update the odometer every few weeks, or a mileage reminder never fires."
 keywords: ["oil change reminder app", "oil change reminder", "app to remind me to change oil", "oil change tracker"]
 related: ["how-often-to-change-oil", "best-app-to-track-car-maintenance", "low-mileage-car-maintenance"]
 cta_topic: "oil changes"
@@ -20,7 +27,7 @@ Plenty of apps can remind you about an oil change. Most of the reminders that fa
 
 [[cta]]
 
-## What an oil change reminder needs to do
+## What does an oil change reminder need to do?
 
 ### Track both limits
 
@@ -38,13 +45,13 @@ Good apps solve this by asking you for the odometer reading every so often. A qu
 
 ### Start from the real last change
 
-The next due point is calculated from when the oil was last changed: date and mileage. Take both from the shop invoice or your log. If you can't find them, the windshield sticker often has the date and mileage of the last change. If you truly don't know, get the oil changed and start fresh from that day.
+The next due point is calculated from when the oil was last changed: date and mileage. Take both from the shop invoice or your [maintenance log](/guides/car-maintenance-log-template/). If you can't find them, the windshield sticker often has the date and mileage of the last change. If you truly don't know, get the oil changed and start fresh from that day.
 
 ### Reach the right person
 
-If two people drive the car, the reminder should reach whoever is going to deal with it. A reminder on one person's phone doesn't help if the other person drives the car most.
+If two people drive the car, the reminder should reach whoever is going to deal with it. A reminder on one person's phone doesn't help if the other person drives the car most. See [sharing car maintenance with family](/guides/share-car-maintenance-with-family/).
 
-## Setting it up, step by step
+## How do you set up an oil change reminder?
 
 These steps work in most maintenance apps. We'll use OurGarage as the example since we know it best.
 
@@ -57,6 +64,11 @@ These steps work in most maintenance apps. We'll use OurGarage as the example si
 7. **When the oil is changed,** log the service with the date and mileage. The reminder restarts from there.
 
 In OurGarage you get a notification the morning a reminder falls due, and anyone in your household with the app sees the same reminder.
+
+<figure class="fig fig-shot">
+  <img src="/shots/02_reminders.webp" width="440" height="957" alt="OurGarage reminders screen: oil change every 5,000 mi due in 320 mi, inspection every 12 months, tire rotation every 6 months or 7,500 mi" loading="lazy" decoding="async">
+  <figcaption>Reminders in OurGarage, shown with sample data. The tire rotation uses both a time and a mileage limit.</figcaption>
+</figure>
 
 ## Phone calendar vs. a maintenance app
 
@@ -75,7 +87,7 @@ If you drive very little, a repeating calendar event every 6 or 12 months covers
 
 Once you've got the oil change reminder working, the same setup handles other items. Add them while you have the owner's manual open:
 
-- Tire rotation (by mileage, often in step with oil changes)
+- [Tire rotation](/guides/how-often-to-rotate-tires/) (by mileage, often in step with oil changes)
 - Engine and cabin air filters
 - Brake fluid (often by time)
 - Wiper blades (by time)
@@ -86,3 +98,7 @@ If you're still choosing an app, our [comparison of car maintenance apps](/guide
 ## If a reminder fires and you can't get to it right away
 
 Book the oil change for the next few days. A short overrun now and then is far less of a concern than making a habit of it. Check the oil level in the meantime, since an engine that uses some oil will be at its lowest just before a change.
+
+## The bottom line
+
+Whatever app you use, the setup is the same: both limits from your manual, the real date and mileage of your last change, and an odometer reading you keep current. If you drive very little, a repeating calendar event covers you. If you drive more, or share the car, use a reminder that tracks mileage too, and make sure it reaches whoever books the service.

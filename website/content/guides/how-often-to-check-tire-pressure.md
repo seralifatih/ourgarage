@@ -1,7 +1,14 @@
 ---
 title: "How Often Should You Check Your Tire Pressure?"
+meta_title: "How Often to Check Tire Pressure (and How to Do It)"
 description: "Check tire pressure at least once a month and before long trips, with the tires cold. Here's where to find the right number and how to do it right."
 publish_date: 2026-11-20
+updated_date: 2026-11-29
+tldr:
+  - "Check tire pressure at least once a month and before long trips, with the tires cold."
+  - "Use the pressure on the driver's door-jamb placard, not the number on the tire sidewall."
+  - "Pressure drops about 1 psi for every 10°F, so the first cold morning often sets off the warning light."
+  - "The TPMS light only warns at 25% low; it doesn't replace a monthly check."
 keywords: ["how often to check tire pressure", "correct tire pressure", "tire pressure in cold weather", "TPMS light"]
 related: ["how-often-to-rotate-tires", "road-trip-car-checklist"]
 cta_topic: "tire pressure checks"
@@ -22,15 +29,15 @@ Tires lose air slowly, even when nothing is wrong with them, and cold weather lo
 
 [[cta]]
 
-## Why it matters
+## Why does tire pressure matter?
 
 Pressure is the one tire setting you control, and it affects almost everything the tire does:
 
 - **Safety.** Underinflated tires flex more and build up heat, which raises the risk of a failure. They also make braking and handling less predictable.
-- **Tire life.** Underinflation wears the outer edges faster; overinflation wears the center. Either way the tires wear out early, and [rotating them](/guides/how-often-to-rotate-tires/) can't fully even it out.
+- **Tire life.** Underinflation wears the outer edges faster; overinflation wears the center. Either way the tires wear out early, and [rotating them](/guides/how-often-to-rotate-tires/) can't fully even it out. See [how long tires last](/guides/how-long-do-tires-last/) for the other things that shorten tire life.
 - **Fuel economy.** Low tires roll with more resistance, so the engine works harder.
 
-## Finding the right pressure
+## What pressure should your tires be?
 
 Your car's recommended pressure is printed on a placard, usually on the driver's door jamb. Some cars put it inside the fuel door or the glovebox. The owner's manual lists it too.
 
@@ -73,8 +80,12 @@ All tires lose a little pressure over time. If one tire needs air much more ofte
 
 Monthly is easy to say and easy to forget, because nothing about the car reminds you until the warning light comes on, and by then the tire is already well low. The habit that sticks for most people is a fixed trigger:
 
-- **A monthly reminder**, for example on the first weekend of the month
+- **A monthly reminder**, for example on the first weekend of the month, alongside the other checks on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/)
 - **A pre-trip check**, as part of a [road trip checklist](/guides/road-trip-car-checklist/)
 - **The first cold morning of the season**, when pressures drop the most
 
-If more than one person drives the car, agree on who does it. Otherwise everyone assumes someone else checked.
+If more than one person drives the car, agree on who does it. Otherwise everyone assumes someone else checked; see [sharing car maintenance with family](/guides/share-car-maintenance-with-family/).
+
+## The bottom line
+
+Buy a tire gauge if you don't have one, and keep it in the car. Pick a fixed day each month, check all four tires and the spare before driving, and fill to the door-jamb placard. Check again before any long trip and on the first cold morning of winter. If one tire keeps needing air, take it to a tire shop instead of topping it up.

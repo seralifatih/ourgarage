@@ -1,7 +1,14 @@
 ---
 title: "How Often Should You Rotate Your Tires?"
+meta_title: "How Often to Rotate Tires: Interval and Patterns"
 description: "Most cars need a tire rotation every 5,000 to 7,500 miles. Here's why it matters, which pattern your car needs, and an easy way to remember it."
 publish_date: 2026-11-18
+updated_date: 2026-11-29
+tldr:
+  - "Rotate tires every 5,000 to 7,500 miles unless your owner's manual says otherwise."
+  - "Rotating at every oil change, or every other one if your oil interval is long, keeps you close."
+  - "The pattern depends on the drivetrain and the tires; directional and staggered tires have limits."
+  - "Keep a dated record: tire treadwear warranties often ask for proof of rotation."
 keywords: ["how often to rotate tires", "tire rotation interval", "tire rotation pattern", "rotate tires every oil change"]
 related: ["how-often-to-check-tire-pressure", "how-often-to-change-oil", "car-maintenance-schedule-by-mileage"]
 cta_topic: "tire rotations"
@@ -22,11 +29,11 @@ Rotation means moving each tire to a different position on the car so they all w
 
 [[cta]]
 
-## Why tires wear unevenly
+## Why do tires wear unevenly?
 
 Each corner of a car works differently. On a front-wheel-drive car, the front tires steer, put the engine's power to the road and do most of the braking, so they wear faster than the rears. On rear-wheel-drive cars the pattern is different but still uneven. Turning, road crown and how the car is loaded add their own wear patterns on top.
 
-Left alone, one pair of tires reaches the end of its life well before the other. Rotating spreads the wear out so the set wears down together. That gets more miles out of the set, and it means you replace all four at once rather than buying in pairs at awkward times.
+Left alone, one pair of tires reaches the end of its life well before the other. Rotating spreads the wear out so the set wears down together; see [how long tires last](/guides/how-long-do-tires-last/) for everything else that decides tire life. That gets more miles out of the set, and it means you replace all four at once rather than buying in pairs at awkward times.
 
 There are two more reasons to keep up with it:
 
@@ -39,7 +46,7 @@ Look in the maintenance schedule of your owner's manual. Rotation is usually lis
 
 If your manual says nothing specific, the 5,000 to 7,500 mile range is the common recommendation from tire makers and shops. Your tire maker's warranty terms may also name an interval. If they differ from the car's manual, follow whichever is shorter so you stay within the warranty.
 
-## Rotation patterns
+## Which rotation pattern does your car need?
 
 The pattern depends on the drivetrain and the tires. Your owner's manual usually shows a diagram. The common ones:
 
@@ -49,6 +56,11 @@ The pattern depends on the drivetrain and the tires. Your owner's manual usually
 | Rearward cross | Rear-wheel drive, many AWD and 4WD | Rears go straight forward; fronts cross to the opposite rear |
 | X pattern | Some FWD and AWD cars | All four cross diagonally |
 | Front to back | Directional tires | Swap front and rear on the same side only |
+
+<figure class="fig">
+  <img src="/guides/tire-rotation-patterns.svg" width="400" height="500" alt="Tire rotation pattern diagrams: forward cross for front-wheel drive, rearward cross for rear-wheel drive, X pattern, and front to back for directional tires" loading="lazy" decoding="async">
+  <figcaption>The four common tire rotation patterns. Your owner's manual shows the one for your car.</figcaption>
+</figure>
 
 Two cases limit your options:
 
@@ -62,7 +74,7 @@ If you have a full-size matching spare, some manuals include it in a five-tire r
 A rotation takes the wheels off, which is a good chance to look at things you otherwise can't see easily. Many shops will, or you can ask them to:
 
 - Check tread depth on each tire and note any uneven wear
-- Look at the brakes while the wheels are off
+- Look at the brakes while the wheels are off, and note the [brake pad](/guides/how-long-do-brake-pads-last/) thickness
 - Set the tire pressures to the values on the placard in your driver's door jamb
 - Torque the lug nuts to the car's specification
 
@@ -85,4 +97,6 @@ What works for most people:
 - **Set a mileage reminder.** Note the odometer reading at the rotation and set a reminder for the next one. Add a time limit too, such as every 6 months, so a low-mileage car still gets looked at.
 - **Write down the date and mileage.** That record is what a tire warranty claim asks for, and it's what a buyer looks for when you sell.
 
-For how rotation fits in with everything else your car needs, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+## The bottom line
+
+Find the rotation interval in your owner's manual; if it doesn't give one, use 5,000 to 7,500 miles. Tie it to your oil change if the intervals line up, and add a 6-month time limit for a car that doesn't drive much. Write the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/) each time, because that's what a tire warranty claim asks for. For how rotation fits in with everything else your car needs, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

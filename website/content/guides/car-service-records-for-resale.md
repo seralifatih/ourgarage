@@ -1,7 +1,14 @@
 ---
 title: "How to Keep Car Service Records That Help You Sell"
+meta_title: "How to Keep Car Service Records That Help You Sell"
 description: "What to record for every service, how to organize receipts, and how to present a car's maintenance history so buyers trust it when you sell or trade in."
 publish_date: 2026-11-22
+updated_date: 2026-11-29
+tldr:
+  - "To keep car service records that help you sell, note the date, odometer reading, work done, parts, who did it and the cost for every service."
+  - "Keep receipts in one folder and a running log in date order; photograph thermal receipts before they fade."
+  - "Vehicle history reports miss DIY work and many independent shops, so your own records fill the gaps."
+  - "When you sell, hand over a one-page summary plus the receipts."
 keywords: ["how to keep car service records", "car maintenance records for resale", "service history", "car maintenance log"]
 related: ["car-maintenance-schedule-by-mileage", "share-car-maintenance-with-family", "how-often-to-change-oil"]
 cta_topic: "your service history"
@@ -20,12 +27,12 @@ Most people do the maintenance and then lose the evidence. The receipts scatter 
 
 [[cta]]
 
-## Why records matter when you sell
+## Why do service records matter when you sell?
 
 A used car buyer is trying to figure out how the car was treated. They can't see inside the engine, so they look for evidence. A clear service history answers their main questions:
 
 - Were oil changes done regularly, or with long gaps?
-- Were the big-ticket milestone items done, such as a timing belt, spark plugs or transmission fluid, if the schedule called for them?
+- Were the big-ticket milestone items done, such as a [timing belt](/guides/serpentine-and-timing-belt-replacement/), spark plugs or transmission fluid, if the schedule called for them?
 - When were the tires and brakes last replaced?
 - Were recalls taken care of?
 
@@ -33,7 +40,7 @@ A buyer who can see that has fewer unknowns to worry about, which makes the car 
 
 Records matter while you own the car too. If you need to make a warranty claim, the manufacturer may ask you to show the required maintenance was done. The FTC has said a manufacturer can't void your warranty just because you used an independent shop or did the work yourself, but you still need to be able to show the work was done.
 
-## What to record for every service
+## What should you record for every service?
 
 | Field | Example |
 |---|---|
@@ -55,7 +62,14 @@ Pick one system and use it every time.
 
 - **Paper:** an accordion folder or a binder with sleeves, in date order. Keep it in the house, not in the car, so it doesn't get lost if the car is stolen or totaled.
 - **Digital:** photograph each receipt as soon as you get it and save it with the date and mileage in the file name, or attach it to the entry in a maintenance log. Shops that email invoices make this easier; save them to one place.
-- **Both:** a digital log for quick reference and searching, and the paper originals for the buyer. This is the most robust option.
+- **Both:** a digital log for quick reference and searching, and the paper originals for the buyer. This covers both needs, and it's what we'd recommend.
+
+A printable [car maintenance log template](/guides/car-maintenance-log-template/) works for paper; for a digital log, see our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/).
+
+<figure class="fig fig-shot">
+  <img src="/shots/03_history.webp" width="440" height="957" alt="OurGarage car screen with odometer reading and a service history of oil changes, tire rotations, brakes and inspection, each with date, mileage and cost" loading="lazy" decoding="async">
+  <figcaption>A car's service history in OurGarage, shown with sample data: date, mileage and cost for every service.</figcaption>
+</figure>
 
 Thermal-paper receipts fade within a few years. Photograph them early.
 
@@ -95,3 +109,7 @@ If you've kept a digital log, export it or print it for the summary.
 The history only stays complete if every service gets logged, no matter who took the car in. In a household where several people handle the car, records go missing because each person assumes the receipt went somewhere. Agree on one shared log and log each service at the shop, when the details are in front of you. Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to set that up.
 
 For what should be in that history at each mileage, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/). The most common gap in a service history is missed or late [oil changes](/guides/how-often-to-change-oil/), so that's the one to be most consistent about.
+
+## The bottom line
+
+Start today, not when you sell. Gather the receipts you already have into one folder in date order, write a one-line log entry for each, and photograph anything on thermal paper. From now on, log each service the day it happens, with the odometer reading. When it's time to sell, print the log as a one-page summary, put the receipts behind it, and highlight the milestone items.

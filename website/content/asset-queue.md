@@ -1,9 +1,29 @@
 # Image and asset queue
 
-Images guides could use. Nothing here is rendered on the site; a guide gets an
-image only once a real photo or screenshot exists (no stock or AI images that
-pretend to show a real car). Store files in `public/guides/<slug>/` and add them
-with a plain Markdown image and the alt text below.
+Guides use only images we own: diagrams drawn by `scripts/make-diagrams.py`
+(SVG in `public/guides/`, light and dark), and real app screenshots
+(`public/shots/`, regenerated from `screenshots/1206x2622/` by `npm run og`),
+always captioned as sample data. No hotlinked, stock or AI images that pretend
+to show a real car. Add an image as a `<figure class="fig">` block (screenshots:
+`fig fig-shot`) with `alt`, `width`, `height`, `loading="lazy"` and a caption;
+`npm run check` fails an `<img>` without alt, width or height.
+
+## In use
+
+| Image | Guides |
+|---|---|
+| oil-change-whichever-first.svg | how-often-to-change-oil, low-mileage-car-maintenance |
+| tire-rotation-patterns.svg | how-often-to-rotate-tires |
+| tire-dot-date-code.svg | how-long-do-tires-last |
+| tire-tread-depth.svg | how-long-do-tires-last, road-trip-car-checklist |
+| disc-brake-parts.svg | how-long-do-brakes-last, how-long-do-brake-pads-last |
+| shots/01_garage.webp | share-car-maintenance-with-family, track-maintenance-multiple-cars, best-app-to-track-car-maintenance |
+| shots/02_reminders.webp | oil-change-reminder-app |
+| shots/03_history.webp | car-service-records-for-resale, teen-driver-car-maintenance |
+
+## Wanted: real photos
+
+These need a real photo (taken by us). Store them in `public/guides/<slug>/`.
 
 | Guide | Asset | Suggested alt text |
 |---|---|---|
@@ -47,9 +67,8 @@ an update, re-check anything marked here.
 - Tires: UTQG treadwear grade is described as a relative grade assigned by the
   maker (NHTSA's program), with only a relative comparison (600 vs 300), never
   a mileage.
-- Open: the published car-maintenance-schedule-by-mileage still says
-  15,000–30,000 miles for the cabin and engine air filters; the new guides say
-  12,000–30,000. Align it (with an `updated_date`) on its next update.
+- car-maintenance-schedule-by-mileage was aligned on 2026-11-29 (air filters
+  12,000–30,000, copper plugs 20,000–30,000) and now links every interval guide.
 - Engine air filter: range widened to 12,000–30,000 miles, matching the
   cabin filter guide and ranking sources.
 - Brake rotors: "30,000 to 70,000 miles" is given as an often-quoted range,

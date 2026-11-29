@@ -47,6 +47,11 @@ Rubber ages even when a tire isn't being driven. Over time it hardens and can cr
 
 Many vehicle manufacturers recommend replacing tires around six years old regardless of tread, and some tire makers give an upper limit of ten years. Your owner's manual and the tire maker's website say which applies to you.
 
+<figure class="fig">
+  <img src="/guides/tire-dot-date-code.svg" width="400" height="222" alt="Tire DOT code on a sidewall: the last four digits 2419 mean the tire was made in week 24 of 2019" loading="lazy" decoding="async">
+  <figcaption>Reading a tire's age from its DOT code.</figcaption>
+</figure>
+
 To find a tire's age, look for the DOT code on the sidewall. The last four digits are the week and year it was made: "2419" means the 24th week of 2019. Check this when you buy tires too, since a "new" tire may have been in storage for a while.
 
 Age matters most for cars that don't move much, and for spares. Our guide to [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) covers tires that wear out by the calendar long before the odometer.
@@ -56,6 +61,11 @@ Age matters most for cars that don't move much, and for spares. Our guide to [lo
 Most passenger tires sold in the US carry a treadwear grade on the sidewall, part of the Uniform Tire Quality Grading system that NHTSA oversees. It's a comparison, not a mileage: a tire graded 600 should last roughly twice as long in the standard test as one graded 300. Each manufacturer grades its own tires, so the number is most useful for comparing tires within one brand. The treadwear warranty, if the tire has one, is the closer guide to real miles.
 
 ## How do you know tires are worn out?
+
+<figure class="fig">
+  <img src="/guides/tire-tread-depth.svg" width="400" height="224" alt="Tire tread depth comparison: new tread, 4/32 inch where replacement should be planned, and 2/32 inch, the legal minimum in most states" loading="lazy" decoding="async">
+  <figcaption>Tread depth at a glance. Check your state's legal minimum.</figcaption>
+</figure>
 
 - **Tread depth.** The legal minimum in most US states is 2/32 of an inch; check your state's rule. The penny test is a quick check: put a penny into the tread with Lincoln's head upside down and facing you. If you can see the top of his head, the tread is worn to about 2/32 inch or less and the tire should be replaced. Many tire experts suggest replacing tires earlier, around 4/32 inch, if you drive in rain or snow, because grip on wet roads drops as tread wears.
 - **Tread wear bars.** Small raised bars across the tread grooves. When the tread is level with them (at 2/32 inch), the tire is worn out.

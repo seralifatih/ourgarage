@@ -1,7 +1,14 @@
 ---
 title: "How to Share Car Maintenance With Your Family"
+meta_title: "Sharing Car Maintenance With Family: A Simple System"
 description: "When several people drive one car, maintenance slips. How to split the jobs, keep one shared record, and make sure reminders reach everyone."
 publish_date: 2026-11-23
+updated_date: 2026-11-29
+tldr:
+  - "Sharing car maintenance with family works best with one record per car that every driver can see and update."
+  - "Give each car one person who books its services."
+  - "Make sure reminders reach everyone, not just whoever set them up."
+  - "Whoever drives most updates the odometer every few weeks so mileage reminders stay accurate."
 keywords: ["sharing car maintenance with family", "shared car maintenance log", "family car maintenance tracker", "household car maintenance"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "road-trip-car-checklist"]
 cta_topic: "the whole household"
@@ -20,7 +27,7 @@ Car maintenance is easy to manage when one person drives one car. It gets messy 
 
 [[cta]]
 
-## What goes wrong when maintenance isn't shared
+## What goes wrong when maintenance isn't shared?
 
 The problems are predictable:
 
@@ -47,6 +54,8 @@ Ways to do it, from simplest to most automatic:
 | Shared calendar events | Date-based items like registration renewal | Can't handle mileage-based intervals |
 | Maintenance app with household sharing | Several drivers, several cars, or a car far away | Everyone has to install it |
 
+Our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers which apps support sharing.
+
 Whichever you choose, the important part is that there's only one. Two partial records are worse than one complete one, because each person trusts their own.
 
 ## Step 2: Decide who owns what
@@ -72,11 +81,11 @@ Two things make reminders work in a household:
 
 ### Partners sharing two cars
 
-The most common setup. Each car gets an owner, both of you see both cars, and both of you log what you do. When you swap cars for the week, the other person can still see what's coming due.
+The most common setup. Each car gets an owner, both of you see both cars, and both of you log what you do. With three or more cars, see [how to track maintenance for multiple cars](/guides/track-maintenance-multiple-cars/). When you swap cars for the week, the other person can still see what's coming due.
 
 ### A teen driver
 
-A new driver is a good time to teach basic checks: tire pressure, oil level, washer fluid, what the dashboard lights mean. Let them log what they check. It builds the habit, and you can see that it's actually being done.
+A new driver is a good time to teach basic checks: tire pressure, oil level, washer fluid, what the dashboard lights mean. Let them log what they check. It builds the habit, and you can see that it's actually being done. [Car maintenance with a teen driver](/guides/teen-driver-car-maintenance/) has a full who-does-what split.
 
 ### A car at college or far away
 
@@ -95,3 +104,12 @@ If several people will drive on a trip, do the pre-trip checks together or agree
 We built OurGarage for exactly this situation. Each household shares one garage: the same cars, the same service history and the same reminders on everyone's phone. When one person logs an oil change, it shows up for everyone. Once you've shared a car (its menu → Share with household), you invite people with a one-time code from Settings → Household. Sign-in uses Sign in with Apple only, at the moment you choose to share.
 
 The free version covers one car with unlimited records and reminders on one phone. Household sharing and additional cars are part of Premium, and one purchase covers the whole household, so nobody else has to pay. Premium also adds cost totals and export.
+
+<figure class="fig fig-shot">
+  <img src="/shots/01_garage.webp" width="440" height="957" alt="OurGarage garage screen with three household cars, each led by its next reminder: 320 mi to oil change, 5 days to tire rotation, inspection overdue by 31 days" loading="lazy" decoding="async">
+  <figcaption>The garage screen in OurGarage, shown with sample data: each car leads with what's due next.</figcaption>
+</figure>
+
+## The bottom line
+
+Pick the one place your household will keep each car's record, and move what you already know into it. Name an owner for each car. Then set the recurring reminders from each owner's manual and make sure every driver gets them. The first month is the hardest; after that, logging each service at the shop becomes a habit.

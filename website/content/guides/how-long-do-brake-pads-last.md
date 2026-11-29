@@ -44,6 +44,11 @@ The front pads usually do most of the work, so they tend to wear out before the 
 
 ## How do you know brake pads need replacing?
 
+<figure class="fig">
+  <img src="/guides/disc-brake-parts.svg" width="400" height="262" alt="Disc brake cross-section showing the caliper, its piston, the two brake pads and the rotor" loading="lazy" decoding="async">
+  <figcaption>How a disc brake works: brake fluid pushes the caliper's piston, which clamps the pads onto the rotor.</figcaption>
+</figure>
+
 - **Squealing when you brake.** Many pads have a small metal tab that squeals against the rotor when the pad gets thin. It's designed to be annoying so you'll book a check.
 - **Grinding or scraping.** This can mean the pad material is gone and metal is touching metal. Avoid driving the car until it has been inspected: braking may be much weaker than normal, and it can badly damage the rotors. If you must move it, drive slowly and gently to a shop, or have it towed.
 - **A brake warning light.** Some cars have pad wear sensors that turn on a light. Others light up for low brake fluid or a parking brake that's still applied. A red brake light that stays on with the parking brake released can mean a serious brake problem, so check your manual and have it inspected promptly.

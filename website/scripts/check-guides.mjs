@@ -13,6 +13,8 @@ const dir = new URL('../content/guides/', import.meta.url);
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const slugs = new Set(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
 
+const PILLARS = new Set(['car-maintenance-schedule-by-mileage']);
+
 const BANNED = [
   /in today's fast-paced world/i, /let's dive in/i, /\bdive into\b/i, /\bunlock/i, /\bharness/i, /\bdelve/i,
   /\bseamless/i, /\brobust\b/i, /\bpowerful\b/i, /cutting-edge/i, /game-changer/i, /it's important to note/i,
@@ -63,10 +65,16 @@ for (const slug of [...slugs].sort()) {
   const unique = new Set(links);
   if (unique.has(slug)) problems.push('links to itself');
   for (const l of unique) if (!slugs.has(l)) problems.push(`links to missing guide "${l}"`);
-  if (unique.size < 4 || unique.size > 8) problems.push(`${unique.size} distinct internal links (want 4–8)`);
+  // The schedule guide is the hub of the cluster and links to every interval guide.
+  const maxLinks = PILLARS.has(slug) ? 30 : 8;
+  if (unique.size < 4 || unique.size > maxLinks) problems.push(`${unique.size} distinct internal links (want 4–${maxLinks})`);
 
   const h2s = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   if (!h2s.some((h) => h.trim().endsWith('?'))) problems.push('no question-style H2');
+
+  for (const img of body.match(/<img[^>]*>/g) ?? []) {
+    for (const attr of ['alt="', 'width="', 'height="']) if (!img.includes(attr)) problems.push(`image without ${attr.slice(0, -2)}: ${img.slice(0, 60)}`);
+  }
 
   for (const re of BANNED) if (re.test(text)) problems.push(`banned phrase ${re}`);
 

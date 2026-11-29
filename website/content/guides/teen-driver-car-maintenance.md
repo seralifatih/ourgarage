@@ -1,7 +1,13 @@
 ---
 title: "Car Maintenance With a Teen Driver: Who Does What"
+meta_title: "Teen Driver Car Maintenance: Who Does What"
 description: "What a new teen driver should check, what parents should keep handling, and how to share one maintenance record with your teen or spouse."
 publish_date: 2026-11-29
+tldr:
+  - "For teen driver car maintenance, teach the monthly checks they can do themselves and have them log each one."
+  - "Parents keep the schedule and anything safety-critical, like brakes and tires, at first."
+  - "Keep one shared record so both of you see what's done and what's due."
+  - "The same split works for spouses: one owner per car, and everyone logs what they do."
 keywords: ["teen driver car maintenance", "car maintenance for new drivers", "teach teen car maintenance", "sharing a car with spouse maintenance"]
 related: ["how-often-to-check-tire-pressure", "share-car-maintenance-with-family", "printable-car-maintenance-checklist"]
 cta_topic: "the whole family"
@@ -20,14 +26,14 @@ A new driver doesn't yet know what normal looks like for a car. Slow changes lik
 
 [[cta]]
 
-## What a new driver should learn first
+## What should a new driver learn first?
 
 These are the checks worth teaching in the first month. Do them together the first time, then let them do it alone and log it.
 
 ### Tires
 
 - **Pressure:** use a gauge, with the tires cold, and fill to the pressure on the placard in the driver's door jamb, not the number on the tire. Monthly, and before long drives. Our guide on [checking tire pressure](/guides/how-often-to-check-tire-pressure/) walks through it.
-- **Tread:** the penny test. Put a penny in the tread, Lincoln's head down. If the top of his head is visible, the tread is worn out.
+- **Tread:** the penny test. Put a penny in the tread, Lincoln's head down. If the top of his head is visible, the tread is worn out. [How long tires last](/guides/how-long-do-tires-last/) explains tread and tire age.
 - **Damage:** bulges, cuts, nails. A bulge in the sidewall means don't drive on it.
 - **The spare:** where it is, how to get it out, and whether it's inflated. Change a tire together once in the driveway before they need to do it on a road shoulder.
 
@@ -39,7 +45,7 @@ These are the checks worth teaching in the first month. Do them together the fir
 
 ### Lights and wipers
 
-Walk around the car with the lights on. Wipers that streak or chatter need replacing.
+Walk around the car with the lights on. Wipers that streak or chatter need [replacing](/guides/how-often-to-replace-wiper-blades/), an easy first job for a new driver.
 
 ### Dashboard warning lights
 
@@ -51,7 +57,7 @@ Save the roadside assistance number in their phone, make sure registration and i
 
 Our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/) has all the monthly checks on one page with a box per month. It works well taped inside a cabinet door at home.
 
-## Who handles what
+## Who handles what?
 
 A split that works for many families:
 
@@ -61,7 +67,7 @@ A split that works for many families:
 | Updating the odometer reading | Monthly | Reminds if it's stale |
 | Washer fluid, wiper blades | Handles | |
 | Oil changes and scheduled services | Takes the car in once they're ready | Owns the schedule, books it |
-| Tires and brakes | Reports problems | Decides and pays |
+| Tires and [brakes](/guides/how-long-do-brake-pads-last/) | Reports problems | Decides and pays |
 | Warning lights, noises, leaks | Reports immediately | Decides what happens next |
 
 As they gain experience, move more of the right-hand column to the left. The goal is a driver who handles their own car by the time they leave home.
@@ -90,3 +96,12 @@ Our guide to [sharing car maintenance with family](/guides/share-car-maintenance
 ## Doing this in OurGarage
 
 OurGarage was built for shared cars. Everyone in the household shares one garage: the same cars, service history and reminders on each person's iPhone. When your teen logs new wiper blades or your partner logs an oil change, everyone sees it. You invite people with a one-time code. Household sharing is part of Premium, and one purchase covers everyone in the household.
+
+<figure class="fig fig-shot">
+  <img src="/shots/03_history.webp" width="440" height="957" alt="OurGarage car screen with odometer reading and a service history of oil changes, tire rotations, brakes and inspection, each with date, mileage and cost" loading="lazy" decoding="async">
+  <figcaption>A car's service history in OurGarage, shown with sample data: date, mileage and cost for every service.</figcaption>
+</figure>
+
+## The bottom line
+
+Spend one weekend afternoon doing the monthly checks together, including changing a tire in the driveway. Set up one shared record for the car and agree on the split in the table above. Then hand over one more job every few months, until your teen is booking their own oil changes before they leave home.

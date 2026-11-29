@@ -1,7 +1,14 @@
 ---
 title: "How to Track Maintenance for Multiple Cars"
+meta_title: "How to Track Maintenance for Multiple Cars"
 description: "Keeping two, three or more cars on schedule: one system for every vehicle, separate intervals per car, staggered services and a clear owner for each."
 publish_date: 2026-11-28
+updated_date: 2026-11-29
+tldr:
+  - "To track maintenance for multiple cars, keep every car in one system with its own intervals, history and odometer."
+  - "Set up each car's reminders from its own owner's manual."
+  - "Give each car one owner, and stagger services so they don't land in the same month."
+  - "Watch the car that barely moves: its time limits matter most."
 keywords: ["track maintenance multiple cars", "multiple vehicle maintenance tracker", "manage maintenance for two cars"]
 related: ["car-maintenance-log-template", "share-car-maintenance-with-family", "car-maintenance-schedule-by-mileage"]
 cta_topic: "every car in your garage"
@@ -20,13 +27,13 @@ Tracking one car is mostly a matter of remembering. With two or more, memory sto
 
 [[cta]]
 
-## One system, separate records
+## What's the best way to track several cars?
 
 The most common mistake is a different method for each car: one in the shop's app, one on a sticky note, one in someone's head. Pick one system for all of them:
 
 - **Paper:** a binder with a section per car, each with its own log and "what's due next" page. Our [car maintenance log template](/guides/car-maintenance-log-template/) has both; print a copy per car.
 - **Spreadsheet:** one tab per car, plus a summary tab showing what's due next across all of them.
-- **App:** one app that holds every vehicle, with reminders and history kept separately for each.
+- **App:** one app that holds every vehicle, with reminders and history kept separately for each. Our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers which do this.
 
 Within that system, each car needs its own:
 
@@ -50,7 +57,7 @@ For typical ranges to check against, see the [car maintenance schedule by mileag
 
 ## Keep every odometer current
 
-This is where multi-car tracking usually breaks. Mileage-based reminders only work if the system knows each car's mileage. You'll naturally update the car you drive. The second car, the weekend car or the one your teenager drives won't get updated unless you make it a routine.
+This is where multi-car tracking usually breaks. Mileage-based reminders only work if the system knows each car's mileage. You'll naturally update the car you drive. The second car, the weekend car or the one your teenager drives won't get updated unless you make it a routine. (For a new driver's car, see [car maintenance with a teen driver](/guides/teen-driver-car-maintenance/).)
 
 Pick a day each month and update all of them at once. It takes a minute: one number per car. Some apps prompt you to do this.
 
@@ -72,11 +79,11 @@ If all your cars come due in the same month, you get one expensive month and a w
 - Book one car at a time, so there's always one available.
 - Keep seasonal work together where it makes sense, such as swapping to winter tires on all cars the same weekend.
 
-## Watch the low-mileage car
+## What about the car that barely moves?
 
 In a multi-car household, there's often a car that barely moves: a second car, a weekend car, a car kept for a student home from college. It's the one most likely to be neglected, because it never reaches its mileage limit.
 
-Time limits matter most for that car. Oil, brake fluid, coolant, batteries and tires all age even when the car sits. Make sure its reminders include the time interval from the manual, not just the mileage.
+Time limits matter most for that car. Oil, brake fluid, coolant, batteries and tires all age even when the car sits. Make sure its reminders include the time interval from the manual, not just the mileage; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/).
 
 ## A simple monthly routine
 
@@ -91,3 +98,12 @@ Once a month, ten minutes for all your cars:
 ## Doing this in OurGarage
 
 OurGarage keeps every car in one garage with its own reminders, history and odometer, and reminds you to update the odometer when a car has mileage-based reminders. More than one car is part of Premium, and so is household sharing, so everyone who drives the cars sees the same garage. The free version covers one car if you want to try it first.
+
+<figure class="fig fig-shot">
+  <img src="/shots/01_garage.webp" width="440" height="957" alt="OurGarage garage screen with three household cars, each led by its next reminder: 320 mi to oil change, 5 days to tire rotation, inspection overdue by 31 days" loading="lazy" decoding="async">
+  <figcaption>The garage screen in OurGarage, shown with sample data: each car leads with what's due next.</figcaption>
+</figure>
+
+## The bottom line
+
+Choose one system and put every car in it this week, each with intervals from its own manual and the last-done dates you can find. Name an owner for each car. Then put a monthly ten-minute slot in your calendar to update every odometer and look at what's due across all of them. That routine is what keeps the second and third cars from slipping.

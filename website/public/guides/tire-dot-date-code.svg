@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 222" width="400" height="222" role="img" aria-labelledby="t"><title id="t">Tire DOT code on a sidewall. The last four digits, 2419, mean the tire was made in week 24 of 2019</title><style>
+.bg{fill:#f3f7f6}.ink{fill:#16201f}.muted{fill:#55625f}.acc{fill:#0b7d72}
+.sl{stroke:#55625f}.si{stroke:#16201f}.sa{stroke:#0b7d72}
+.body{fill:#ffffff;stroke:#55625f}.tire{fill:#2b3533}.tiretext{fill:#e6eeec}.hl{fill:#5fd3c4}
+.metal{fill:#b8c3c0}.pad{fill:#55625f}.plate{fill:#16201f}.cal{fill:#dbe4e2;stroke:#55625f}
+.hole{fill:#f3f7f6}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){
+.bg,.hole{fill:#18211f}.ink{fill:#e6eeec}.muted{fill:#9db0ac}.acc{fill:#5fd3c4}
+.sl{stroke:#9db0ac}.si{stroke:#e6eeec}.sa{stroke:#5fd3c4}
+.body{fill:#0e1413;stroke:#9db0ac}.tire{fill:#3a4643}.metal{fill:#6f7c79}.pad{fill:#9db0ac}
+.plate{fill:#e6eeec}.cal{fill:#2a3634;stroke:#9db0ac}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs><rect class="bg" width="400" height="222" rx="12"/>
+<text x="200" y="28" text-anchor="middle" font-size="13" class="muted">Tire sidewall</text>
+<rect class="tire" x="12" y="40" width="376" height="64" rx="32"/>
+<text x="40" y="79" font-size="19" class="mono tiretext">DOT U2LL LMLR</text>
+<text x="214" y="79" font-size="22" font-weight="700" text-anchor="middle" class="mono hl">24</text>
+<text x="241" y="79" font-size="22" font-weight="700" text-anchor="middle" class="mono hl">19</text>
+<line class="sl" x1="110" y1="108" x2="110" y2="190" stroke-width="1.5"/>
+<text x="104" y="186" text-anchor="end" font-size="12" class="muted">Maker, plant</text><text x="104" y="200" text-anchor="end" font-size="12" class="muted">and size codes</text>
+<line class="sa" x1="214" y1="108" x2="214" y2="150" stroke-width="2"/>
+<line class="sa" x1="241" y1="108" x2="241" y2="150" stroke-width="2"/>
+<text x="207" y="168" text-anchor="end" font-size="14" font-weight="600" class="ink">Week 24</text>
+<text x="248" y="168" font-size="14" font-weight="600" class="ink">of 2019</text>
+<text x="300" y="196" text-anchor="middle" font-size="12" class="muted">Last four digits:</text><text x="300" y="210" text-anchor="middle" font-size="12" class="muted">when it was made</text></svg>

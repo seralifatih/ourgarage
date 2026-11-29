@@ -20,6 +20,7 @@ BUILD_DATE=2026-12-01 npm run build   # build as it will look on that day
 npm run schedule -- 2026-11-20   # re-date unpublished guides one per day from that date
 npm run check                    # SEO/on-page rules for unpublished guides (--all for every guide)
 npm run og                       # regenerate icons, OG image and screenshots in public/
+python scripts/make-diagrams.py  # regenerate the guide diagrams in public/guides/
 ```
 
 ## Writing a guide
@@ -48,7 +49,8 @@ faq:                                     # optional; rendered on page + FAQPage 
 Body rules (see `content/keywords.md`): answer first in a `<p class="answer">`,
 then a line containing only `[[cta]]` (the build fails without it), 4–8 inline
 links to `/guides/<slug>/`, general ranges only, and "check your owner's manual".
-`npm run check` tests unpublished guides against these rules.
+`npm run check` tests unpublished guides against these rules (`--all` for every
+guide). Images: see `content/asset-queue.md`.
 
 ## Config
 

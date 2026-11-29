@@ -1,8 +1,14 @@
 ---
 title: "How Often Should You Change Your Oil?"
+meta_title: "How Often Should You Change Your Oil? Miles and Months"
 description: "Most modern cars need an oil change every 5,000 to 10,000 miles or 6 to 12 months. Here's how to find your car's real interval and when to go sooner."
 publish_date: 2026-11-17
-updated_date: 2026-11-18
+updated_date: 2026-11-29
+tldr:
+  - "Most modern cars need an oil change every 5,000 to 10,000 miles or 6 to 12 months, whichever comes first."
+  - "Your owner's manual has the real interval; short trips, towing and extreme heat or cold usually put you on its shorter severe schedule."
+  - "The 3,000-mile rule is outdated for most cars built in the last couple of decades."
+  - "Drive little? The time limit still applies, so set a date-based reminder."
 keywords: ["how often to change oil", "oil change interval", "oil change every 3000 miles", "oil change time or mileage", "how often to change synthetic oil", "oil filter change"]
 related: ["car-maintenance-schedule-by-mileage", "how-often-to-rotate-tires", "car-service-records-for-resale"]
 cta_topic: "oil changes"
@@ -23,7 +29,7 @@ The old rule of an oil change every 3,000 miles comes from engines and oils that
 
 [[cta]]
 
-## Where your real interval comes from
+## How do you find your car's oil change interval?
 
 Your car's manufacturer tested the engine with a specific oil and set an interval based on that testing. That interval is printed in the maintenance schedule of the owner's manual, usually as two numbers: a mileage and a time limit. If you don't have the paper manual, most manufacturers publish owner's manuals on their websites, and many put the schedule in the car's infotainment system or app.
 
@@ -33,7 +39,7 @@ A few things to look for when you read it:
 - **The oil spec.** The manual names a viscosity, such as 0W-20 or 5W-30, and often an industry or manufacturer approval. The interval assumes you use oil that meets it.
 - **"Whichever comes first."** The mileage and the time limit both count. Reaching either one means it's due.
 
-## Normal vs. severe driving
+## Are you on the severe schedule?
 
 The word "severe" makes it sound like a schedule for off-roaders and race cars. It isn't. Manuals typically put you on the severe schedule if a lot of your driving looks like this:
 
@@ -45,11 +51,16 @@ The word "severe" makes it sound like a schedule for off-roaders and race cars. 
 
 Plenty of ordinary commutes fit that list. If yours does, use the shorter interval. Short trips are the one people miss most often: an engine that never gets fully hot can't burn off the moisture and fuel that collect in the oil, so the oil wears out faster than the odometer suggests.
 
-## Why the time limit matters
+## Why does the time limit matter?
 
 Oil breaks down with age, not just with miles. Moisture and combustion byproducts build up in it even when the car mostly sits. That's why a car driven 3,000 miles a year still needs an oil change, usually once or twice a year depending on what the manual says.
 
-This is the limit people forget. If you drive little, nothing about the car reminds you; the odometer never gets near the number on the sticker. A date-based reminder is the simplest fix.
+This is the limit people forget. If you drive little, nothing about the car reminds you; the odometer never gets near the number on the sticker. A date-based reminder is the simplest fix, and [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) covers the other items that age by the calendar.
+
+<figure class="fig">
+  <img src="/guides/oil-change-whichever-first.svg" width="400" height="262" alt="Chart of oil change timing: with a 7,500-mile or 12-month interval, a commuter reaches the mileage limit at month 7 and a low-mileage car reaches the 12-month limit first" loading="lazy" decoding="async">
+  <figcaption>Example interval of 7,500 miles or 12 months. The same rule gives two very different due dates. Your manual's numbers will differ.</figcaption>
+</figure>
 
 ## Oil life monitors
 
@@ -90,15 +101,19 @@ The weak link is usually remembering the first two. A windshield sticker falls o
 
 A simple system:
 
-1. **Log it when it happens.** Write down the date, the mileage, what was done (oil and filter, and the oil type) and where. Do it at the shop or in your driveway, before you forget.
-2. **Set a reminder for both limits.** For example, every 7,500 miles or 12 months, using your manual's numbers.
+1. **Log it when it happens.** Write down the date, the mileage, what was done (oil and filter, and the oil type) and where, in a [car maintenance log](/guides/car-maintenance-log-template/) or an app. Do it at the shop or in your driveway, before you forget.
+2. **Set a reminder for both limits.** For example, every 7,500 miles or 12 months, using your manual's numbers. Our guide to setting up an [oil change reminder app](/guides/oil-change-reminder-app/) walks through it.
 3. **Keep the odometer current.** A mileage reminder only works if it knows roughly how far you've driven, so update the mileage every few weeks.
 4. **Keep the receipts.** They prove the work was done on schedule, which matters for warranty claims and when you sell the car. See our guide to [keeping service records for resale](/guides/car-service-records-for-resale/).
 
-Oil changes are also a good anchor for other jobs. Many people get their [tires rotated](/guides/how-often-to-rotate-tires/) at every oil change or every other one, and shops often check the air filter at the same visit. For the full picture of what's due when, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Oil changes are also a good anchor for other jobs. Many people get their [tires rotated](/guides/how-often-to-rotate-tires/) at every oil change or every other one, and shops often check the [engine air filter](/guides/how-often-to-change-engine-air-filter/) at the same visit. For the full picture of what's due when, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
 
 ## What happens if you go overdue?
 
 Going a few hundred miles over once won't ruin a healthy engine. The risk builds when it becomes a habit. Old oil protects less, and over time sludge and deposits can form, which raise wear on parts that are expensive to fix. Overdue oil changes are also exactly the kind of gap a used-car buyer or a warranty claim will look for.
 
 If you've gone well past the interval, change the oil soon, check the level now, and put a reminder in place so it doesn't happen again.
+
+## The bottom line
+
+Open the maintenance section of your owner's manual and write down two numbers: the oil interval in miles and in months. Decide honestly whether your driving fits the severe schedule, and use that interval if it does. Then log your last oil change with its date and mileage and set a reminder for whichever limit comes first. Check the dipstick monthly in between.

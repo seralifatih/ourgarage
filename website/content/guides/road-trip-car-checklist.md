@@ -1,7 +1,14 @@
 ---
 title: "What to Check on Your Car Before a Road Trip"
+meta_title: "Road Trip Car Checklist: What to Check Before You Go"
 description: "A pre-road-trip car checklist: tires, oil, fluids, lights, battery and brakes, what to pack, and when to check each so there's time to fix problems."
 publish_date: 2026-11-21
+updated_date: 2026-11-29
+tldr:
+  - "What to check before a road trip: tires, oil, fluids, lights, wipers, battery and brakes."
+  - "Do it about a week ahead so there's time to fix anything you find."
+  - "If your next oil change falls during the trip, get it done before you leave."
+  - "The night before, recheck tire pressure and pack an emergency kit."
 keywords: ["what to check before a road trip", "road trip car checklist", "car inspection before long drive", "pre trip car check"]
 related: ["how-often-to-check-tire-pressure", "how-often-to-change-oil", "share-car-maintenance-with-family"]
 cta_topic: "pre-trip checks"
@@ -20,16 +27,21 @@ Most roadside breakdowns come from things a quick check would have caught: a tir
 
 [[cta]]
 
-## One week before
+## What should you check a week before a road trip?
 
 ### Tires
 
 Tires carry the most risk on a long drive at highway speed, so start here.
 
 - **Pressure.** Check all four with the tires cold and set them to the pressure on the placard in your driver's door jamb. If you'll be carrying a full load of people and luggage, look for a higher "loaded" pressure on the placard or in the owner's manual. Our guide on [how often to check tire pressure](/guides/how-often-to-check-tire-pressure/) covers how to do it accurately.
-- **Tread.** The quick check is the penny test: put a penny into the tread groove with Lincoln's head upside down and facing you. If you can see the top of his head, the tread is at or below 2/32 of an inch, which is the legal minimum in most states, and the tires should be replaced. Check a few spots on each tire, including the inner and outer edges.
+- **Tread.** The quick check is the penny test: put a penny into the tread groove with Lincoln's head upside down and facing you. If you can see the top of his head, the tread is at or below 2/32 of an inch, which is the legal minimum in most states, and the tires should be replaced. Check a few spots on each tire, including the inner and outer edges. [How long tires last](/guides/how-long-do-tires-last/) explains tread and tire age in more detail.
 - **Damage.** Look for bulges, cuts or cracks in the sidewalls, and for nails or screws in the tread.
 - **Spare.** Check its pressure (often higher for temporary spares; it's in the manual) and make sure the jack and lug wrench are in the car. Some newer cars have an inflator kit instead of a spare. Know which you have.
+
+<figure class="fig">
+  <img src="/guides/tire-tread-depth.svg" width="400" height="224" alt="Tire tread depth comparison: new tread, 4/32 inch where replacement should be planned, and 2/32 inch, the legal minimum in most states" loading="lazy" decoding="async">
+  <figcaption>Tread depth at a glance. Check your state's legal minimum.</figcaption>
+</figure>
 
 ### Oil and the next oil change
 
@@ -47,11 +59,11 @@ Your owner's manual shows where each reservoir is.
 
 ### Battery
 
-Find out how old the battery is. Many have a date sticker on top. Batteries commonly last around three to five years, and heat shortens their life. If yours is in that range or older, have it tested before the trip. Many auto parts stores in the US test batteries for free. Also look at the terminals for white or green corrosion.
+Find out how old the battery is. Many have a date sticker on top. Batteries commonly last around three to five years, and heat shortens their life. If yours is in that range or older, have it tested before the trip; see [how long car batteries last](/guides/how-long-do-car-batteries-last/) for the warning signs. Many auto parts stores in the US test batteries for free. Also look at the terminals for white or green corrosion.
 
 ### Lights and wipers
 
-Walk around the car with someone else at the wheel, or use your reflection in a garage door or shop window. Check headlights (low and high beam), turn signals, brake lights, tail lights and hazard lights. Wipers that streak or chatter are due for replacement; you'll want them in a sudden storm.
+Walk around the car with someone else at the wheel, or use your reflection in a garage door or shop window. Check headlights (low and high beam), turn signals, brake lights, tail lights and hazard lights. Wipers that streak or chatter are due for [replacement](/guides/how-often-to-replace-wiper-blades/); you'll want them in a sudden storm.
 
 ### Brakes, steering and anything that feels off
 
@@ -61,7 +73,7 @@ On a normal drive, pay attention to the brakes and steering. Squealing or grindi
 
 Run both. A weak A/C is merely uncomfortable on a short drive and miserable on a long one in summer, and it can take a few days to get a repair appointment.
 
-## The night before
+## What should you do the night before?
 
 - Check tire pressure again, cold, and adjust for the load you're carrying.
 - Make sure registration and proof of insurance are in the car.
@@ -88,3 +100,7 @@ Check your owner's manual for the vehicle's towing and payload limits, and for a
 A long trip can add a lot of miles quickly. Update your odometer reading when you get home so any mileage-based reminders, such as oil changes and tire rotations, move closer to reality. If you noticed anything odd on the road, write it down while you remember the details.
 
 If several people share the car, tell them what you checked and what's coming due. Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to keep everyone on the same page without a group chat full of "did anyone check the tires?"
+
+## The bottom line
+
+Put a reminder in your calendar a week before you leave and run through the checks above, or tick them off on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/), which has a pre-trip section. Book anything you find that week, not the night before. If an oil change will come due during the trip, do it first. The night before, check tire pressure again for the load you're carrying, and you're ready.

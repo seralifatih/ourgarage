@@ -38,6 +38,11 @@ Most cars today have disc brakes at least on the front wheels:
 - **Brake lines and hoses:** carry fluid from the pedal to each caliper.
 - **Brake fluid:** transmits the pedal force. It ages with time; see [how often to change brake fluid](/guides/how-often-to-change-brake-fluid/).
 
+<figure class="fig">
+  <img src="/guides/disc-brake-parts.svg" width="400" height="262" alt="Disc brake cross-section showing the caliper, its piston, the two brake pads and the rotor" loading="lazy" decoding="async">
+  <figcaption>How a disc brake works: brake fluid pushes the caliper's piston, which clamps the pads onto the rotor.</figcaption>
+</figure>
+
 Some cars have drum brakes on the rear wheels, which use shoes inside a drum and generally wear more slowly.
 
 ## How long do brake rotors last?

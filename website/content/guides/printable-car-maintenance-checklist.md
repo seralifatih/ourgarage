@@ -1,7 +1,14 @@
 ---
 title: "Printable Car Maintenance Checklist (Free PDF)"
+meta_title: "Printable Car Maintenance Checklist (Free PDF)"
 description: "A free one-page car maintenance checklist to print: monthly checks with a box for each month, service items, and a pre-trip list. Here's how to use it."
 publish_date: 2026-11-25
+updated_date: 2026-11-29
+tldr:
+  - "A free printable car maintenance checklist: one page, with a box for each month."
+  - "The nine monthly checks take 10 to 15 minutes: tires, oil, coolant, washer fluid, lights, wipers, warning lights and the odometer."
+  - "The middle section records service items as they're done; the bottom is a pre-trip list."
+  - "Service intervals come from your owner's manual, not the checklist."
 keywords: ["printable car maintenance checklist", "car maintenance checklist pdf", "monthly car maintenance checklist", "vehicle checklist printable"]
 related: ["how-often-to-check-tire-pressure", "car-maintenance-log-template", "road-trip-car-checklist"]
 cta_topic: "your monthly checks"
@@ -25,23 +32,23 @@ Most car problems that leave people stranded give some warning first: a tire slo
 
 [[cta]]
 
-## Section 1: Every month
+## What should you check every month?
 
 Do these with the car parked on level ground. Tire pressure and coolant need the car cold, so the morning before you drive works well. For the oil level, follow your manual: many say to check it a few minutes after switching the engine off. The whole list takes 10 to 15 minutes once you're used to it.
 
 1. **Tire pressure, all four plus the spare.** Use your own gauge and the pressure on the placard in the driver's door jamb, not the number on the tire. NHTSA recommends checking at least monthly. Our guide on [how often to check tire pressure](/guides/how-often-to-check-tire-pressure/) explains how to get an accurate reading.
-2. **Tire tread and sidewalls.** Look for uneven wear, bulges, cuts, and nails or screws. Use the penny test: if you can see the top of Lincoln's head when the penny goes into the tread head-first, the tread is worn to about 2/32 of an inch and the tire is due for replacement.
+2. **Tire tread and sidewalls.** Look for uneven wear, bulges, cuts, and nails or screws. Use the penny test: if you can see the top of Lincoln's head when the penny goes into the tread head-first, the tread is worn to about 2/32 of an inch and the tire is due for replacement. [How long tires last](/guides/how-long-do-tires-last/) covers tread depth and tire age.
 3. **Engine oil level.** Pull the dipstick, wipe it, reinsert it fully and read it, following your manual's instructions for when to check. Some cars show the level on the dashboard instead; the manual explains how.
 4. **Coolant level.** Check the overflow reservoir is between the marks. Only with the engine cold, and never open a hot radiator cap.
 5. **Washer fluid.** Top it up.
 6. **All lights and turn signals.** Headlights (low and high), brake lights, tail lights, turn signals and hazards. A reflection in a window or garage door helps if you're alone.
-7. **Wiper blades.** Streaks, chattering or torn rubber mean they're due.
+7. **Wiper blades.** Streaks, chattering or torn rubber mean they're due; see [how often to replace wiper blades](/guides/how-often-to-replace-wiper-blades/).
 8. **Dashboard warning lights.** Start the car and note anything that stays on.
 9. **Update your odometer reading.** Write it down or enter it in your maintenance app. It's how you know whether a mileage-based service is coming up.
 
 If a check turns something up, write it down and deal with it before the next month's check. A coolant level that keeps dropping or a tire that keeps needing air is a symptom, not a refill job.
 
-## Section 2: When due
+## Which service items does the checklist track?
 
 These don't happen every month. Tick the month in which each was done, so the sheet doubles as a simple record for the year:
 
@@ -82,4 +89,8 @@ A checklist only works if you remember to use it. What helps:
 
 ## When a printed sheet isn't enough
 
-A paper checklist is a good habit builder, but it has blind spots. It can't tell you when the oil change is due by mileage, it only lives in one place, and it can't remind anyone. If you find that the sheet works for the monthly checks but services still sneak up on you, move the service intervals into a reminder app and keep the paper for the monthly walk-around.
+A paper checklist is a good habit builder, but it has blind spots. It can't tell you when the oil change is due by mileage, it only lives in one place, and it can't remind anyone. If you find that the sheet works for the monthly checks but services still sneak up on you, move the service intervals into a reminder app and keep the paper for the monthly walk-around. [Setting up an oil change reminder app](/guides/oil-change-reminder-app/) shows how.
+
+## The bottom line
+
+Print the sheet, put it where you'll see it, and choose your monthly day now. Do the nine checks, tick the box, and write down anything that needs attention. Use the middle section as a simple record of services for the year, and the bottom section a week before any long drive. In January, start a new sheet and file the old one with your service records.
