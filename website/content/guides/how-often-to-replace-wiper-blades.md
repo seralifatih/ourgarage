@@ -8,7 +8,7 @@ tldr:
   - "Sun, heat and ice age the rubber even if you rarely use the wipers."
   - "Replace them as soon as they streak, smear, chatter or skip, whatever the date."
   - "Many drivers change them each fall before the wet season; check the rear blade too."
-keywords: ["windshield wipers", "how often to replace wiper blades", "wiper blades", "when to change windshield wipers"]
+keywords: ["windshield wipers", "how often to replace wiper blades", "how often to change wiper blades", "wiper blades", "when to change windshield wipers"]
 related: ["road-trip-car-checklist", "printable-car-maintenance-checklist", "low-mileage-car-maintenance"]
 cta_topic: "wiper blade changes"
 faq:

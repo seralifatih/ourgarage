@@ -8,7 +8,7 @@ tldr:
   - "Heat, short trips and long periods of sitting push a battery toward the short end; hot climates are hardest on them."
   - "Once a battery is three years old, have it load-tested once a year."
   - "Replace it when it fails a test or shows warning signs, not after it leaves you stranded."
-keywords: ["how long do car batteries last", "how long does a car battery last", "when to replace car battery", "car battery life on average"]
+keywords: ["how long do car batteries last", "how long does a car battery last", "how often to replace car battery", "when to replace car battery", "car battery life on average"]
 related: ["road-trip-car-checklist", "low-mileage-car-maintenance", "car-maintenance-schedule-by-mileage"]
 cta_topic: "battery checks"
 faq:
@@ -58,9 +58,9 @@ A simple voltmeter reading at rest is a rough first check: a healthy, fully char
 
 While you're there, look at the terminals. Corrosion can be cleaned off, and the clamps should be tight.
 
-## When should you replace a car battery?
+## How often should you replace a car battery?
 
-Replace the battery when:
+There's no fixed interval, though most batteries need replacing after three to five years. Age alone isn't a reason to swap a battery that still tests well. Replace the battery when:
 
 - it fails a load test, or the test shows it's close to failing,
 - it's old and showing warning signs, or

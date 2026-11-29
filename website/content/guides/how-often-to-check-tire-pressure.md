@@ -80,7 +80,7 @@ All tires lose a little pressure over time. If one tire needs air much more ofte
 
 Monthly is easy to say and easy to forget, because nothing about the car reminds you until the warning light comes on, and by then the tire is already well low. The habit that sticks for most people is a fixed trigger:
 
-- **A monthly reminder**, for example on the first weekend of the month, alongside the other checks on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/)
+- **A monthly reminder**, for example on the first weekend of the month, alongside the other checks on our [car maintenance checklist](/guides/printable-car-maintenance-checklist/)
 - **A pre-trip check**, as part of a [road trip checklist](/guides/road-trip-car-checklist/)
 - **The first cold morning of the season**, when pressures drop the most
 

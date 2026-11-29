@@ -1,18 +1,20 @@
 ---
-title: "Printable Car Maintenance Checklist (Free PDF)"
-meta_title: "Printable Car Maintenance Checklist (Free PDF)"
-description: "A free one-page car maintenance checklist to print: monthly checks with a box for each month, service items, and a pre-trip list. Here's how to use it."
+title: "Car Maintenance Checklist: Free Printable PDF"
+meta_title: "Car Maintenance Checklist: Free Printable PDF"
+description: "A free car maintenance checklist to print: nine monthly checks with a box for each month, service items to tick off, and a pre-trip list."
 publish_date: 2026-11-25
 updated_date: 2026-11-29
 tldr:
-  - "A free printable car maintenance checklist: one page, with a box for each month."
+  - "A free car maintenance checklist to print: one page, with a box for each month."
   - "The nine monthly checks take 10 to 15 minutes: tires, oil, coolant, washer fluid, lights, wipers, warning lights and the odometer."
   - "The middle section records service items as they're done; the bottom is a pre-trip list."
   - "Service intervals come from your owner's manual, not the checklist."
-keywords: ["printable car maintenance checklist", "car maintenance checklist pdf", "monthly car maintenance checklist", "vehicle checklist printable"]
+keywords: ["car maintenance checklist", "printable car maintenance checklist", "car maintenance checklist pdf", "vehicle maintenance checklist", "monthly car maintenance checklist"]
 related: ["how-often-to-check-tire-pressure", "car-maintenance-log-template", "road-trip-car-checklist"]
 cta_topic: "your monthly checks"
 faq:
+  - q: "What should be on a car maintenance checklist?"
+    a: "Three things: quick monthly checks (tires, oil, coolant, washer fluid, lights, wipers and warning lights), the service items your owner's manual schedules, such as oil changes, tire rotations and filters, and a short list to run through before a long trip. The printable checklist on this page has all three."
   - q: "What should I check on my car every month?"
     a: "Tire pressure (including the spare) and tread, engine oil level, coolant level with the engine cold, washer fluid, all lights, wiper blades and any dashboard warning lights. It takes about 10 to 15 minutes."
   - q: "Does the checklist replace my owner's manual schedule?"
@@ -21,7 +23,7 @@ faq:
     a: "The checklist is for quick recurring checks you tick off. The log is a record of services performed, with dates, mileage and costs. Most people benefit from both."
 ---
 
-<p class="answer"><strong>Short answer:</strong> print the free one-page checklist below and keep it somewhere you'll see it, such as on the fridge or inside a kitchen cabinet door. Once a month, do the nine quick checks in the top section and tick that month's box. Tick the service items in the middle section when they're done, using the intervals from your owner's manual, and run through the bottom section before any long trip.</p>
+<p class="answer"><strong>Short answer:</strong> print the free one-page car maintenance checklist below and keep it somewhere you'll see it, such as on the fridge or inside a kitchen cabinet door. Once a month, do the nine quick checks in the top section and tick that month's box. Tick the service items in the middle section when they're done, using the intervals from your owner's manual, and run through the bottom section before any long trip.</p>
 
 <div class="download">
   <div><strong>Car Maintenance Checklist (PDF, 1 page, US Letter)</strong>Monthly checks for 12 months, service items, and a pre-trip list. Free, no sign-up.</div>

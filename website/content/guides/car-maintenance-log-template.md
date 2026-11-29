@@ -1,15 +1,15 @@
 ---
-title: "Free Car Maintenance Log Template (Printable PDF)"
-meta_title: "Free Car Maintenance Log Template (Printable PDF)"
-description: "Download a free printable car maintenance log: a service record with date, odometer, work and cost columns, plus a page to track what's due next."
+title: "Free Vehicle Maintenance Log Template (Printable PDF)"
+meta_title: "Free Vehicle Maintenance Log Template (Printable PDF)"
+description: "A free printable vehicle maintenance log for your car: date, odometer, work and cost columns, plus a page to track what's due next."
 publish_date: 2026-11-24
 updated_date: 2026-11-29
 tldr:
-  - "A free car maintenance log template: a three-page printable PDF, no sign-up."
+  - "A free vehicle maintenance log template: a three-page printable PDF, no sign-up."
   - "Pages 1 and 2 log each service: date, odometer, work, parts, shop and cost."
   - "Page 3 tracks what's due next by date and mileage, from your owner's manual."
   - "Fill in a row the same day as the service, and keep the log with your receipts."
-keywords: ["car maintenance log template", "printable car maintenance log", "vehicle maintenance log pdf", "car service record template"]
+keywords: ["vehicle maintenance log", "car maintenance log", "auto maintenance log", "vehicle maintenance log template", "car maintenance log template", "car service record template"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "printable-car-maintenance-checklist"]
 cta_topic: "everything in your log"
 faq:
@@ -21,7 +21,7 @@ faq:
     a: "In the house with your receipts, not in the car. If the car is stolen or totaled, a log in the glovebox goes with it."
 ---
 
-<p class="answer"><strong>Short answer:</strong> download the free three-page PDF below and print it. Pages 1 and 2 are a service log with columns for date, odometer, service, parts and fluids, shop or DIY, and cost. Page 3 is a "What's due next" table where you copy each interval from your owner's manual and work out when it's next due. Fill in a row every time the car is serviced, the same day.</p>
+<p class="answer"><strong>Short answer:</strong> download the free three-page vehicle maintenance log below and print it. Pages 1 and 2 are a service log with columns for date, odometer, service, parts and fluids, shop or DIY, and cost. Page 3 is a "What's due next" table where you copy each interval from your owner's manual and work out when it's next due. Fill in a row every time the car is serviced, the same day.</p>
 
 <div class="download">
   <div><strong>Car Maintenance Log (PDF, 3 pages, US Letter)</strong>Service log + "What's due next" tracker. Free, no sign-up.</div>

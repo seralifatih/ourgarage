@@ -9,10 +9,12 @@ tldr:
   - "Your owner's manual has the real interval; short trips, towing and extreme heat or cold usually put you on its shorter severe schedule."
   - "The 3,000-mile rule is outdated for most cars built in the last couple of decades."
   - "Drive little? The time limit still applies, so set a date-based reminder."
-keywords: ["how often to change oil", "oil change interval", "oil change every 3000 miles", "oil change time or mileage", "how often to change synthetic oil", "oil filter change"]
+keywords: ["how often to change oil", "how often to change oil in car", "oil change interval", "oil change every 3000 miles", "oil change time or mileage", "how often to change synthetic oil", "oil filter change"]
 related: ["car-maintenance-schedule-by-mileage", "how-often-to-rotate-tires", "car-service-records-for-resale"]
 cta_topic: "oil changes"
 faq:
+  - q: "How long does an oil change take?"
+    a: "At a shop it's usually a short job, and the wait for a bay can take longer than the work itself. Doing it yourself the first time can take longer while you find the drain plug and filter. Either way, write down the date and odometer reading when it's done, so you know when the next one is due."
   - q: "Is the 3,000-mile oil change still necessary?"
     a: "For most cars built in the last couple of decades, no. Most owner's manuals now list a longer interval. Follow the number in your manual, and use the shorter severe-service schedule if your driving fits its description."
   - q: "Do I need to change my oil if I barely drive?"

@@ -1,7 +1,7 @@
 ---
-title: "Car Maintenance Schedule by Mileage: What's Due and When"
-meta_title: "Car Maintenance Schedule by Mileage: What's Due When"
-description: "A plain-English car maintenance schedule by mileage, with common intervals for oil, tires, filters, fluids and belts, and how to set it up for your car."
+title: "Car Maintenance Schedule by Mileage: A Chart of What's Due When"
+meta_title: "Car Maintenance Schedule by Mileage: Chart and Intervals"
+description: "A plain-English car maintenance schedule and chart by mileage: common intervals for oil, tires, filters, fluids and belts, and how to adapt it."
 publish_date: 2026-11-19
 updated_date: 2026-11-29
 tldr:
@@ -9,7 +9,7 @@ tldr:
   - "Air filters come up around 12,000 to 30,000 miles; spark plugs, coolant, transmission fluid and timing belts at bigger milestones."
   - "Almost every item also has a time limit, and whichever comes first counts."
   - "These are general ranges: copy the real numbers from your owner's manual."
-keywords: ["car maintenance schedule by mileage", "car maintenance schedule", "maintenance intervals", "30k 60k 90k service"]
+keywords: ["car maintenance schedule by mileage", "car maintenance schedule", "car maintenance chart", "maintenance intervals", "30k 60k 90k service"]
 related: ["how-often-to-change-oil", "how-often-to-rotate-tires", "car-service-records-for-resale"]
 cta_topic: "your maintenance schedule"
 faq:
@@ -21,13 +21,13 @@ faq:
     a: "No. EVs have no engine oil, spark plugs or timing belt, but they still need tire rotations, cabin air filters, brake fluid, wiper blades and periodic inspections. Check the EV's owner's manual for its own schedule."
 ---
 
-<p class="answer"><strong>Short answer:</strong> most cars need an oil change every 5,000 to 10,000 miles, a tire rotation every 5,000 to 7,500 miles, air filters every 12,000 to 30,000 miles, and fluid and part replacements at larger milestones such as 30,000, 60,000 and 100,000 miles. Every car's schedule is different, so the table below is a starting point. Copy the exact numbers from your owner's manual.</p>
+<p class="answer"><strong>Short answer:</strong> most cars need an oil change every 5,000 to 10,000 miles, a tire rotation every 5,000 to 7,500 miles, air filters every 12,000 to 30,000 miles, and fluid and part replacements at larger milestones such as 30,000, 60,000 and 100,000 miles. Every car's schedule is different, so the chart below is a starting point. Copy the exact numbers from your owner's manual.</p>
 
 A maintenance schedule only works if you know three things: what's due, when it's due, and when it was last done. This guide covers the first two with general ranges. The third is up to you, and it's where most people lose track.
 
 [[cta]]
 
-## What's due at each mileage?
+## Car maintenance chart: what's due at each mileage?
 
 These are general ranges you'll see across many owner's manuals. Your car's numbers may sit anywhere in the range or outside it. Use them to know what to look for in your manual, not as a substitute for it.
 

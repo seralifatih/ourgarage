@@ -55,7 +55,7 @@ Go through the owner's manual together. The essential distinction: a red warning
 
 Save the roadside assistance number in their phone, make sure registration and insurance are in the car, and agree on the rule: if something feels, sounds or smells wrong, they call you before they keep driving.
 
-Our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/) has all the monthly checks on one page with a box per month. It works well taped inside a cabinet door at home.
+Our printable [car maintenance checklist](/guides/printable-car-maintenance-checklist/) has all the monthly checks on one page with a box per month. It works well taped inside a cabinet door at home.
 
 ## Who handles what?
 

@@ -8,7 +8,7 @@ tldr:
   - "Many all-season tires carry treadwear warranties of roughly 40,000 to 80,000 miles; performance and winter tires usually wear faster."
   - "Many vehicle makers say to replace tires at about six years old, and some tire makers give ten years as the upper limit."
   - "Replace them at 2/32 inch of tread at the latest, and consider 4/32 inch if you drive in rain or snow."
-keywords: ["how long do tires last", "how often to replace tires", "tire mileage", "how old is too old for tires"]
+keywords: ["how long do tires last", "how often to replace tires", "how often to replace car tires", "tire mileage", "how old is too old for tires"]
 related: ["how-often-to-rotate-tires", "how-often-to-check-tire-pressure", "low-mileage-car-maintenance"]
 cta_topic: "tire checks"
 faq:

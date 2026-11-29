@@ -8,7 +8,7 @@ tldr:
   - "Dusty, unpaved or construction-heavy roads mean changing it sooner."
   - "Checking takes two minutes: if you can barely see light through the pleats, replace it."
   - "Inspecting it at each oil change makes sense; replacing it at every one is usually more often than needed."
-keywords: ["engine air filter", "how often to change engine air filter", "engine air filter replacement", "how to check engine air filter"]
+keywords: ["engine air filter", "how often to change engine air filter", "how often to change air filter in car", "engine air filter replacement", "how to check engine air filter"]
 related: ["how-often-to-change-cabin-air-filter", "how-often-to-change-oil", "car-maintenance-schedule-by-mileage"]
 cta_topic: "engine air filter changes"
 faq:

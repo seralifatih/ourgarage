@@ -1,6 +1,6 @@
 # OurGarage keyword plan
 
-44 long-tail topics, each with a clear "track it / remind me" intent: the
+Topics with a clear "track it / remind me" intent, ranked with Semrush data (see below): the
 searcher has a recurring task and a reason to want it remembered. One guide per
 day. The slug is final once a guide is published; never change it afterwards.
 
@@ -30,29 +30,64 @@ Intent: **R** = wants a reminder/interval, **T** = wants to track/log,
 Status: `scheduled YYYY-MM-DD` is set by `npm run schedule`, `draft` is
 written but unscheduled, `—` is not written yet.
 
-## Priority queue: next 14 guides
+## Keyword data (Semrush, US, November 2026)
 
-Low-competition, app-intent long tail first. These are searches where the
-person is already looking for a tool, a template or a system, so the CTA is
-the natural next step. Head terms ("car maintenance", "oil change") stay in
-the backlog; we can't outrank manufacturers and big publishers on them yet.
+Volumes are Semrush's monthly US estimates; KD is its 0–100 difficulty. Use
+them to rank topics, never as facts in a guide. Re-check before relying on a
+number more than a few months old.
 
-| Order | Target query | Slug | Hook | Status |
+What the data changed:
+
+- The tool/template guides first targeted long phrases almost nobody types.
+  They now target the head form of the same need, with the long phrase kept
+  as a secondary keyword (slugs unchanged):
+
+  | Guide | Was | Now targets |
+  |---|---|---|
+  | printable-car-maintenance-checklist | printable car maintenance checklist (70) | **car maintenance checklist** (110,000, KD 17) |
+  | car-maintenance-log-template | car maintenance log template (590) | **vehicle maintenance log** (1,600), car maintenance log (1,300), auto maintenance log (1,000) |
+  | best-app-to-track-car-maintenance | best app to track car maintenance (20) | **best car maintenance app** (170, KD 14), car maintenance app (480) |
+  | oil-change-reminder-app | oil change reminder app (30) | **oil change reminder** (590, KD 22) |
+  | car-maintenance-schedule-by-mileage | car maintenance schedule by mileage (170) | + car maintenance schedule (5,400, KD 52), car maintenance chart (3,600) |
+
+- The interval guides are the traffic base: batteries 27,100 (KD 14),
+  tires 22,200, tire rotation 22,200, oil 9,900, brake pads 9,900,
+  transmission fluid 8,100, cabin filter 5,400, brakes 4,400, spark plugs and
+  alternators 3,600 (KD 4–6), brake fluid and engine air filter 2,900.
+- Household/app-intent topics (sharing, multiple cars, teen driver, low
+  mileage) have 20 searches or fewer. Keep them for conversion, but don't
+  write more pages like them unless the data shows demand.
+
+## Priority queue: next guides (from 2026-12-17)
+
+Ordered by volume and difficulty, with a reminder or tracking angle. Guides
+8–14 are published (link table under "Guides 8–14" below).
+
+Future checklist pages (100,000-mile, winter, summer) target their own
+qualified query, never plain "car maintenance checklist", and link to
+printable-car-maintenance-checklist.
+
+| Order | Target query (US volume, KD) | Slug | Angle / watch out for | Status |
 |---|---|---|---|---|
-| 8 | car maintenance log template (printable) | car-maintenance-log-template | Free PDF: `/downloads/car-maintenance-log.pdf` | scheduled 2026-11-24 |
-| 9 | printable car maintenance checklist | printable-car-maintenance-checklist | Free PDF: `/downloads/car-maintenance-checklist.pdf` | scheduled 2026-11-25 |
-| 10 | best app to track car maintenance | best-app-to-track-car-maintenance | Honest comparison incl. OurGarage | scheduled 2026-11-26 |
-| 11 | oil change reminder app | oil-change-reminder-app | Date + mileage setup walkthrough | scheduled 2026-11-27 |
-| 12 | how to track maintenance for multiple cars | track-maintenance-multiple-cars | One system for 2+ cars | scheduled 2026-11-28 |
-| 13 | sharing car maintenance with a teen driver / spouse | teen-driver-car-maintenance | Who does what; teaching the checks | scheduled 2026-11-29 |
-| 14 | maintenance for a low-mileage / rarely driven car | low-mileage-car-maintenance | Time limits matter more than miles | scheduled 2026-11-30 |
-| 15 | what to do if a car sat for months | car-sat-for-months | Restart checklist | next to draft |
-| 16 | when was my last oil change (how to find out) | when-was-my-last-oil-change | Rebuild the date from receipts/sticker/shop | — |
-| 17 | car maintenance spreadsheet vs app | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | — |
-| 18 | car registration renewal reminder | registration-inspection-reminders | Date-only reminders | — |
-| 19 | car maintenance cost tracker | track-car-maintenance-costs | What to log, yearly totals | — |
-| 20 | managing an elderly parent's car maintenance | manage-parents-car-maintenance | Remote oversight via shared record | — |
-| 21 | lost service records: rebuild a car's maintenance history | rebuild-car-service-history | Shops, dealers, history reports | — |
+| 31 | how often should a car be serviced (~5,000 across variants, KD 3–15) | how-often-should-a-car-be-serviced | Service types and frequency; links to the schedule hub, must not repeat its chart | — |
+| 32 | how often should you wash your car (2,400, KD 10; + wax 720) | how-often-to-wash-car | Climate, salt, parking; wax as an H2 | — |
+| 33 | how often to get a wheel alignment (880 + 260, KD 10–17) | how-often-wheel-alignment | Signs, after new tires/hits | — |
+| 34 | how often should you start your car (880, KD 17) | how-often-to-start-your-car | Absorbs "car sat for months" as an H2 restart checklist | — |
+| 35 | car maintenance cost (880, KD 8) | car-maintenance-cost | Only sourced figures (e.g. AAA's published driving-cost study); absorbs "cost tracker" | — |
+| 36 | 100000 mile maintenance (590, KD 3) | 100000-mile-maintenance | Checklist; links to every interval guide it mentions | — |
+| 37 | how to check tire tread depth (480, KD 13) | how-to-check-tire-tread-depth | How-to only; the "when to replace" answer stays in how-long-do-tires-last | — |
+| 38 | oil life monitor (390, KD 19) | oil-life-monitor-explained | Link to how-often-to-change-oil, which keeps the interval answer | — |
+| 39 | lease car maintenance (1,300, KD 22) | lease-car-maintenance | What the lease requires, keeping records for return | — |
+| 40 | electric car maintenance (1,600, KD 24) | electric-car-maintenance | Hybrid (880, KD 20) as an H2 | — |
+| 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | — |
+| 42 | does changing your own oil void warranty (260, KD 33) | diy-maintenance-warranty | FTC source | — |
+
+Low or no measurable demand (Semrush shows 20 or fewer, or no data): when was
+my last oil change, registration renewal reminder, managing a parent's car,
+rebuilding lost service records, car storage checklist. Write these only as
+H2s or FAQs inside related guides. Dropped: check recalls by VIN (KD 78, owned
+by NHTSA and manufacturers). Per-make schedules (Honda, Toyota) have volume
+but break the no-per-make-numbers rule.
 
 Spouse queries ("share car maintenance with spouse/partner") are served by
 the existing family guide (#7) plus a section in #13, so they don't get a
@@ -94,14 +129,14 @@ Synthetic oil intervals and the oil filter are covered inside how-often-to-chang
 | # | Topic / target query | Slug | Intent | Status |
 |---|---|---|---|---|
 | 1 | how often to change oil | how-often-to-change-oil | R | scheduled (guide 1) |
-| 2 | oil change every 6 months or by mileage (whichever comes first) | oil-change-time-vs-mileage | R | — |
-| 3 | how long can you go past an oil change | overdue-oil-change | R | — |
-| 4 | severe vs normal maintenance schedule: which one applies to me | severe-vs-normal-maintenance-schedule | R | — |
-| 5 | how often to check engine oil level | how-often-to-check-oil-level | R | — |
+| 2 | oil change every 6 months or by mileage (whichever comes first) | oil-change-time-vs-mileage | R | covered by how-often-to-change-oil |
+| 3 | how long can you go past an oil change | overdue-oil-change | R | low demand (20/mo): FAQ in how-often-to-change-oil |
+| 4 | severe vs normal maintenance schedule: which one applies to me | severe-vs-normal-maintenance-schedule | R | covered by how-often-to-change-oil (H2) |
+| 5 | how often to check engine oil level | how-often-to-check-oil-level | R | covered by how-often-to-change-oil (H2) |
 | 6 | how often to change brake fluid | how-often-to-change-brake-fluid | R | scheduled 2026-12-07 |
 | 7 | how often to change coolant | how-often-to-change-coolant | R | scheduled 2026-12-11 |
 | 8 | how often to change transmission fluid | how-often-to-change-transmission-fluid | R | scheduled 2026-12-06 |
-| 9 | oil life monitor vs fixed interval | oil-life-monitor-explained | R | — |
+| 9 | oil life monitor vs fixed interval | oil-life-monitor-explained | R | queue #38 |
 
 ### Cluster 2: Tires
 
@@ -109,55 +144,55 @@ Synthetic oil intervals and the oil filter are covered inside how-often-to-chang
 |---|---|---|---|---|
 | 10 | how often to rotate tires (tire rotation interval) | how-often-to-rotate-tires | R | scheduled (guide 2) |
 | 11 | how often to check tire pressure | how-often-to-check-tire-pressure | R | scheduled (guide 4) |
-| 12 | how to check tire tread depth (penny test) | how-to-check-tire-tread-depth | C | — |
+| 12 | how to check tire tread depth (penny test) | how-to-check-tire-tread-depth | C | queue #37 |
 | 13 | when to replace tires by age and tread | when-to-replace-tires | R | covered by how-long-do-tires-last (2026-12-03) |
-| 14 | how often to get a wheel alignment | how-often-wheel-alignment | R | — |
-| 15 | seasonal tire changeover: when to switch to winter tires | when-to-switch-winter-tires | R | — |
+| 14 | how often to get a wheel alignment | how-often-wheel-alignment | R | queue #33 |
+| 15 | seasonal tire changeover: when to switch to winter tires | when-to-switch-winter-tires | R | 140/mo, KD 8: later |
 
 ### Cluster 3: Schedules and planning
 
 | # | Topic / target query | Slug | Intent | Status |
 |---|---|---|---|---|
 | 16 | car maintenance schedule by mileage | car-maintenance-schedule-by-mileage | R | scheduled (guide 3) |
-| 17 | what is a 30k / 60k / 90k mile service | 30-60-90-mile-service | R | — |
-| 18 | 100,000 mile maintenance checklist | 100000-mile-maintenance | C | — |
-| 19 | monthly car maintenance checklist | monthly-car-maintenance-checklist | C | — |
-| 20 | car maintenance for low-mileage drivers | low-mileage-car-maintenance | R | queue #14 |
+| 17 | what is a 30k / 60k / 90k mile service | 30-60-90-mile-service | R | covered by car-maintenance-schedule-by-mileage |
+| 18 | 100,000 mile maintenance checklist | 100000-mile-maintenance | C | queue #36 |
+| 19 | monthly car maintenance checklist | monthly-car-maintenance-checklist | C | covered by printable-car-maintenance-checklist |
+| 20 | car maintenance for low-mileage drivers | low-mileage-car-maintenance | R | scheduled 2026-11-30 |
 | 21 | how often to replace engine and cabin air filters | how-often-to-replace-air-filters | R | covered by cabin (2026-12-04) + engine (2026-12-08) air filter guides |
 | 22 | how often to replace wiper blades | how-often-to-replace-wiper-blades | R | scheduled 2026-12-10 |
 | 23 | how long does a car battery last and when to test it | car-battery-life-and-testing | R | covered by how-long-do-car-batteries-last (2026-12-01) |
 | 24 | how often to replace brake pads (and the signs) | when-to-replace-brake-pads | R | covered by how-long-do-brake-pads-last (2026-12-02) |
 | 25 | timing belt replacement interval (and how to tell if you have a chain) | timing-belt-replacement-interval | R | covered by serpentine-and-timing-belt-replacement (2026-12-14) |
-| 26 | annual car maintenance budget: how to plan for it | car-maintenance-budget | T | — |
+| 26 | annual car maintenance budget: how to plan for it | car-maintenance-budget | T | merged into queue #35 car-maintenance-cost |
 
 ### Cluster 4: Seasons and trips
 
 | # | Topic / target query | Slug | Intent | Status |
 |---|---|---|---|---|
 | 27 | what to check before a road trip | road-trip-car-checklist | C | scheduled (guide 5) |
-| 28 | winter car maintenance checklist | winter-car-maintenance-checklist | C | — |
+| 28 | winter car maintenance checklist | winter-car-maintenance-checklist | C | low demand (50/mo) |
 | 29 | summer car maintenance checklist | summer-car-maintenance-checklist | C | — |
-| 30 | car maintenance before storing a car | car-storage-checklist | C | — |
+| 30 | car maintenance before storing a car | car-storage-checklist | C | no data: H2 in queue #34 |
 
 ### Cluster 5: Records and paperwork
 
 | # | Topic / target query | Slug | Intent | Status |
 |---|---|---|---|---|
 | 31 | how to keep a car service record for resale | car-service-records-for-resale | T | scheduled (guide 6) |
-| 32 | does doing your own oil change void the warranty | diy-maintenance-warranty | T | — |
-| 33 | how to track car maintenance costs | track-car-maintenance-costs | T | queue #19 |
-| 34 | how to check for open recalls by VIN | check-car-recalls-by-vin | R | — |
-| 35 | car registration and inspection renewal reminders | registration-inspection-reminders | R | queue #18 |
-| 36 | lost service records: how to rebuild a car's maintenance history | rebuild-car-service-history | T | queue #21 |
+| 32 | does doing your own oil change void the warranty | diy-maintenance-warranty | T | queue #42 |
+| 33 | how to track car maintenance costs | track-car-maintenance-costs | T | merged into queue #35 |
+| 34 | how to check for open recalls by VIN | check-car-recalls-by-vin | R | dropped (KD 78) |
+| 35 | car registration and inspection renewal reminders | registration-inspection-reminders | R | no data: FAQ only |
+| 36 | lost service records: how to rebuild a car's maintenance history | rebuild-car-service-history | T | no data: H2 in car-service-records-for-resale later |
 
 ### Cluster 6: Household and sharing
 
 | # | Topic / target query | Slug | Intent | Status |
 |---|---|---|---|---|
 | 37 | sharing car maintenance with family | share-car-maintenance-with-family | S | scheduled (guide 7) |
-| 38 | keeping track of maintenance for multiple cars | track-maintenance-multiple-cars | T/S | queue #12 |
-| 39 | maintaining a teen driver's car: what they should know | teen-driver-car-maintenance | S | queue #13 |
-| 40 | managing an elderly parent's car maintenance remotely | manage-parents-car-maintenance | S | queue #20 |
+| 38 | keeping track of maintenance for multiple cars | track-maintenance-multiple-cars | T/S | published |
+| 39 | maintaining a teen driver's car: what they should know | teen-driver-car-maintenance | S | published |
+| 40 | managing an elderly parent's car maintenance remotely | manage-parents-car-maintenance | S | low demand: section in family guide later |
 
 ## Internal-link map
 

@@ -1,7 +1,7 @@
 ---
-title: "Oil Change Reminder App: How to Set One Up That Works"
-meta_title: "Oil Change Reminder App: Set One Up That Works"
-description: "What an oil change reminder app needs to remind you on time (date and mileage, odometer updates) and how to set one up in a few minutes."
+title: "Oil Change Reminder: How to Set One Up That Works"
+meta_title: "Oil Change Reminder: How to Set One Up That Works"
+description: "What an oil change reminder needs to go off on time (date and mileage, a current odometer) and how to set one up in an app in a few minutes."
 publish_date: 2026-11-27
 updated_date: 2026-11-29
 tldr:
@@ -9,7 +9,7 @@ tldr:
   - "You need three things: your manual's interval, the date and mileage of your last change, and a current odometer reading."
   - "A calendar handles only the time limit, and a windshield sticker only the miles."
   - "Update the odometer every few weeks, or a mileage reminder never fires."
-keywords: ["oil change reminder app", "oil change reminder", "app to remind me to change oil", "oil change tracker"]
+keywords: ["oil change reminder", "oil change reminder app", "app to remind me to change oil", "oil change tracker"]
 related: ["how-often-to-change-oil", "best-app-to-track-car-maintenance", "low-mileage-car-maintenance"]
 cta_topic: "oil changes"
 faq:
