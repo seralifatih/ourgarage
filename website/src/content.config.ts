@@ -6,6 +6,10 @@ const guides = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/guides' }),
   schema: z.object({
     title: z.string().max(70),
+    /** Optional <title> override, used as-is (no " | OurGarage" suffix). Keeps the SERP title short while the H1 stays descriptive. */
+    meta_title: z.string().max(60).optional(),
+    /** Optional 2–4 takeaways shown in an "In short" box above the answer. */
+    tldr: z.array(z.string()).min(2).max(4).optional(),
     description: z.string().min(70).max(160),
     publish_date: z.coerce.date(),
     updated_date: z.coerce.date().optional(),

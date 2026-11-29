@@ -11,8 +11,18 @@ day. The slug is final once a guide is published; never change it afterwards.
   interval". No per-make or per-model numbers until we can verify them.
 - Name sources in plain language (owner's manual, the tire placard, NHTSA, the
   FTC). Never invent a statistic. If we can't support a number, leave it out.
-- 2–3 inline links to related guides, a `[[cta]]` marker right after the key
-  answer, and the end CTA (added automatically).
+- 4–8 inline links to related guides (anchor = the target guide's main
+  keyword or a natural variant, never a guide competing for the same query),
+  a `[[cta]]` marker right after the key answer, and the end CTA (added
+  automatically).
+- Frontmatter: `meta_title` (≤60 chars, the SERP title), `description`
+  (≤155), `tldr` (2–4 bullets), and FAQs from real questions.
+- Main keyword in the H1 and the first 100 words; at least one question-style
+  H2; end with a "The bottom line" section that says what to do, not a recap.
+- Banned: unlock, harness, delve, seamless, robust, powerful, cutting-edge,
+  game-changer, "let's dive in", "it's important to note", "whether you're
+  a…", em dashes. `npm run check` tests all of this on unpublished guides.
+- Images only from real photos/screenshots; ideas go in `asset-queue.md`.
 
 Intent: **R** = wants a reminder/interval, **T** = wants to track/log,
 **C** = checklist, **S** = sharing/household.

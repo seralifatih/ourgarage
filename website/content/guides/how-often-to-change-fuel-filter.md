@@ -1,7 +1,13 @@
 ---
 title: "How Often to Change a Fuel Filter"
+meta_title: "How Often to Change a Fuel Filter (Gas and Diesel)"
 description: "Many modern cars have a 'lifetime' fuel filter inside the tank, while older cars and diesels have serviceable ones. How to find out which yours has."
 publish_date: 2026-12-15
+tldr:
+  - "Many modern gasoline cars have a fuel filter inside the tank with no scheduled replacement."
+  - "Older cars with a separate in-line filter often had intervals somewhere around 20,000 to 30,000 miles; your owner's manual has the real number."
+  - "Diesels usually have shorter filter intervals and a water separator that needs draining."
+  - "Hesitation, hard starts and stalling can mean a clogged filter, but a weak fuel pump causes the same symptoms."
 keywords: ["fuel filter", "how often to change fuel filter", "fuel filter replacement", "diesel fuel filter"]
 related: ["car-maintenance-schedule-by-mileage", "low-mileage-car-maintenance", "car-service-records-for-resale"]
 cta_topic: "fuel filter changes"
@@ -24,7 +30,7 @@ A fuel filter is something some people pay for unnecessarily, and something some
 
 The fuel filter catches dirt, rust and debris in the fuel before it reaches the injectors, which have very fine openings. A clogged filter restricts fuel flow, which can starve the engine under load.
 
-## Lifetime in-tank filters
+## Does your car have a lifetime fuel filter?
 
 On many modern gasoline cars, the filter is part of the fuel pump module inside the tank. Manufacturers often don't list a replacement interval for it, because it's intended to last a long time, often as long as the pump. If it does clog, it's usually replaced together with the pump.
 
@@ -32,7 +38,7 @@ If your manual's maintenance schedule doesn't list a fuel filter, that's usually
 
 ## Serviceable filters
 
-Some cars have a separate filter in the fuel line, often under the car or in the engine bay. Older owner's manuals commonly listed replacing it at a set mileage. If your car has one, the interval is in the manual. Gasoline fuel lines can hold pressure and fuel is flammable, so most owners leave filter changes to a shop.
+Some cars have a separate filter in the fuel line, often under the car or in the engine bay. Older owner's manuals commonly listed replacing it at a set mileage, often somewhere around 20,000 to 30,000 miles. If your car has one, the interval is in the manual. Don't confuse it with the [engine air filter](/guides/how-often-to-change-engine-air-filter/), which cleans the air the engine breathes and has its own, usually shorter, interval. Gasoline fuel lines can hold pressure and fuel is flammable, so most owners leave filter changes to a shop.
 
 ## Diesel fuel filters
 
@@ -64,7 +70,7 @@ If the warning comes back soon after draining, a lot of water may have gotten in
 - **Stalling**, especially under load.
 - **A check engine light** with a fuel pressure or lean-mixture code.
 
-These overlap with other faults, especially a weak fuel pump, a pressure regulator problem or dirty injectors. Have the cause diagnosed rather than replacing parts on a guess.
+These overlap with other faults, especially a weak fuel pump, a pressure regulator problem, dirty injectors or worn [spark plugs](/guides/how-often-to-change-spark-plugs/). Have the cause diagnosed rather than replacing parts on a guess.
 
 ## Old fuel and stored cars
 
@@ -80,4 +86,8 @@ On cars with an in-tank filter, the fuel pump and filter are usually one assembl
 
 ## Keeping track
 
-If your car has a serviceable filter, record the date and mileage each time it's changed, since it's a part that's out of sight and easy to forget. On a diesel, record the water drains too. These are the kind of details a later buyer, especially of a diesel, looks for; see [keeping service records for resale](/guides/car-service-records-for-resale/). For the rest of the schedule, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+If your car has a serviceable filter, record the date and mileage each time it's changed in your [car maintenance log](/guides/car-maintenance-log-template/), since it's a part that's out of sight and easy to forget. On a diesel, record the water drains too. These are the kind of details a later buyer, especially of a diesel, looks for; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+
+## The bottom line
+
+Check whether your manual's maintenance schedule lists a fuel filter at all. If it doesn't, you likely have an in-tank filter and nothing to do until there's a fuel delivery problem; decline a "fuel filter service" unless the shop can show you the filter. If it does, follow that interval. On a diesel, follow both the filter and the water-drain intervals, and never ignore the water-in-fuel light. For the rest of the schedule, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

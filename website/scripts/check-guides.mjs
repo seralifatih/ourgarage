@@ -1,0 +1,84 @@
+// Checks guides against the on-page rules in content/keywords.md.
+//
+//   npm run check            unpublished guides only (publish_date after today, UTC)
+//   npm run check -- --all   every guide
+//
+// Exits 1 if any guide fails. Rules that live guides predate (TL;DR, meta
+// title, 4–8 links) are only enforced on unpublished guides unless --all.
+import { readdirSync, readFileSync } from 'node:fs';
+
+const all = process.argv.includes('--all');
+const dir = new URL('../content/guides/', import.meta.url);
+// Same override as site.ts, so `BUILD_DATE=… npm run check` matches that build.
+const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+const slugs = new Set(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
+
+const BANNED = [
+  /in today's fast-paced world/i, /let's dive in/i, /\bdive into\b/i, /\bunlock/i, /\bharness/i, /\bdelve/i,
+  /\bseamless/i, /\brobust\b/i, /\bpowerful\b/i, /cutting-edge/i, /game-changer/i, /it's important to note/i,
+  /whether you're a/i, /\bembark/i, /\belevate/i, /\bnavigate the\b/i, /\bin conclusion\b/i, /—/,
+];
+
+// A one-line scalar field; [ \t] so an empty value can't swallow the next line.
+const field = (fm, name) => fm.match(new RegExp(`^${name}:[ \\t]*["']?(.*?)["']?[ \\t]*\\r?$`, 'm'))?.[1] || undefined;
+
+let failed = 0;
+for (const slug of [...slugs].sort()) {
+  const text = readFileSync(new URL(`${slug}.md`, dir), 'utf8');
+  const [, fm = '', body = ''] = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/) ?? [];
+  const date = field(fm, 'publish_date');
+  if (!date) {
+    console.log(`FAIL ?           ${slug}\n       - no publish_date`);
+    failed++;
+    continue;
+  }
+  if (!all && !(date > today)) continue;
+
+  const problems = [];
+  const title = field(fm, 'title') ?? '';
+  const meta = field(fm, 'meta_title');
+  const desc = field(fm, 'description') ?? '';
+  if (!meta) problems.push('no meta_title');
+  else if (meta.length > 60) problems.push(`meta_title is ${meta.length} chars (max 60)`);
+  if (desc.length > 155) problems.push(`description is ${desc.length} chars (max 155)`);
+  if (!/^tldr:/m.test(fm)) problems.push('no tldr');
+  if (!/^faq:/m.test(fm)) problems.push('no faq');
+
+  if (!/^<p class="answer">/m.test(body)) problems.push('no <p class="answer"> block');
+  if (!/^\[\[cta\]\]\s*$/m.test(body)) problems.push('no [[cta]] line');
+
+  // First keyword, inline ["a", …] or block "- a".
+  const kw = (fm.match(/^keywords:[ \t]*(?:\[[ \t]*|\r?\n[ \t]+-[ \t]*)["']?([^"'\r\n,\]]+)/m)?.[1] ?? '').trim().toLowerCase();
+  if (!kw) problems.push('no keywords');
+  const first100 = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).slice(0, 100).join(' ').toLowerCase();
+  // tldr as a block list or inline ["…", "…"].
+  const tldr = (fm.match(/^tldr:[ \t]*(\[.*\]|\r?\n(?:[ \t]+-.*\r?\n?)+)/m)?.[1] ?? '').toLowerCase();
+  // Every content word of the main keyword appears near the top (word order and hyphens may differ).
+  const words100 = new Set(`${tldr} ${first100}`.split(/[^a-z0-9']+/));
+  const STOP = new Set(['how', 'long', 'often', 'do', 'does', 'to', 'a', 'the', 'is', 'of', 'for', 'should', 'you', 'i', 'my']);
+  const missing = kw.split(/[^a-z0-9']+/).filter((w) => w && !STOP.has(w) && !words100.has(w));
+  if (missing.length) problems.push(`main keyword "${kw}" not in TL;DR or first 100 words (missing: ${missing.join(', ')})`);
+
+  const links = [...body.matchAll(/\]\(\/guides\/([a-z0-9-]+)\/[^)]*\)/g)].map((m) => m[1]);
+  const unique = new Set(links);
+  if (unique.has(slug)) problems.push('links to itself');
+  for (const l of unique) if (!slugs.has(l)) problems.push(`links to missing guide "${l}"`);
+  if (unique.size < 4 || unique.size > 8) problems.push(`${unique.size} distinct internal links (want 4–8)`);
+
+  const h2s = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  if (!h2s.some((h) => h.trim().endsWith('?'))) problems.push('no question-style H2');
+
+  for (const re of BANNED) if (re.test(text)) problems.push(`banned phrase ${re}`);
+
+  const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (title.length > 70) problems.push(`title is ${title.length} chars`);
+
+  const status = problems.length ? 'FAIL' : 'ok  ';
+  console.log(`${status} ${date}  ${slug}  (${words} words, ${unique.size} links)`);
+  for (const p of problems) console.log(`       - ${p}`);
+  if (problems.length) failed++;
+}
+if (failed) {
+  console.error(`\n${failed} guide(s) need fixes.`);
+  process.exit(1);
+}

@@ -1,7 +1,13 @@
 ---
 title: "Maintenance for a Low-Mileage or Rarely Driven Car"
+meta_title: "Low-Mileage Car Maintenance: What Still Needs Doing"
 description: "Cars that barely move still need service. Why time limits matter more than mileage, and what to check on a car driven only a few thousand miles a year."
 publish_date: 2026-11-30
+tldr:
+  - "Low mileage isn't low maintenance: oil, brake fluid, coolant, the battery and tires all age with time."
+  - "Follow the time limits in your owner's manual and set reminders by date, not mileage."
+  - "A car used mostly for short trips is often on the severe schedule, which shortens the oil interval."
+  - "When you drive it, drive long enough to fully warm up, and use a battery maintainer if it sits for weeks."
 keywords: ["low mileage car maintenance", "maintenance for car not driven much", "oil change low mileage", "rarely driven car maintenance"]
 related: ["how-often-to-change-oil", "oil-change-reminder-app", "car-maintenance-schedule-by-mileage"]
 cta_topic: "time-based service"
@@ -12,15 +18,19 @@ faq:
     a: "Regular drives long enough to fully warm up the engine are better than frequent short trips. If the car will sit for weeks at a time, a battery maintainer keeps the battery charged."
   - q: "Is it enough to start the car and let it idle once a week?"
     a: "Usually not. A few minutes of idling uses battery power to start the engine but doesn't run long enough to recharge it or to fully warm the oil and exhaust. A proper drive, or a battery maintainer if the car must sit, does more good."
+  - q: "Can tires get flat spots if a car sits?"
+    a: "Yes. A car left in one place for months can develop flat spots where the tires rest. They often go away after a few miles of driving, but a tire that has sat underinflated for a long time may not recover. Keep the tires at the placard pressure and move the car now and then."
+  - q: "Is a used car with very low miles a good buy?"
+    a: "It can be, if the records show it was serviced on time. Ask for dated receipts for oil changes and fluid services, check the tire age, and have it inspected. Low miles with no time-based service can hide aged fluids, a tired battery and old rubber."
 ---
 
-<p class="answer"><strong>Short answer:</strong> a car that's barely driven still needs regular service, because oil, brake fluid, coolant, batteries and tires all age with time, not just miles. Follow the <em>time</em> limits in your owner's manual (for oil, commonly 6 or 12 months), even if the car is nowhere near the mileage limit. Use date-based reminders rather than mileage ones, check the battery and tire pressure monthly, and drive the car long enough to fully warm up when you do.</p>
+<p class="answer"><strong>Short answer:</strong> low-mileage car maintenance is about time, not miles. A car that's barely driven still needs regular service, because oil, brake fluid, coolant, batteries and tires all age with time, not just miles. Follow the <em>time</em> limits in your owner's manual (for oil, commonly 6 or 12 months), even if the car is nowhere near the mileage limit. Use date-based reminders rather than mileage ones, check the battery and tire pressure monthly, and drive the car long enough to fully warm up when you do.</p>
 
 Low-mileage cars sound easy to look after. In practice they're the ones that get neglected, because the usual cue, the odometer approaching a number on a sticker, never arrives.
 
 [[cta]]
 
-## Why low mileage doesn't mean low maintenance
+## Does a low-mileage car still need maintenance?
 
 Most service intervals have two limits: miles and time, whichever comes first. A high-mileage driver hits the mileage limit first and never thinks about time. A low-mileage driver hits the time limit first, and if they only track miles, they miss it.
 
@@ -32,6 +42,7 @@ Things that age with time:
 - **Batteries** discharge slowly when the car sits, and a battery that's repeatedly run low wears out sooner.
 - **Tires** lose air and age whether or not they're driven.
 - **Wiper blades** and other rubber parts harden with age and sun.
+- **The exhaust** collects water on short trips that never get it fully hot, which can speed up rust from the inside.
 
 ## Is your car on the severe schedule?
 
@@ -52,11 +63,11 @@ Mileage reminders rarely fire on a car like this, because it may never reach the
 - **Battery test:** yearly once the battery is a few years old
 - **Registration and inspection:** by their due dates
 
-You can keep the mileage interval as a backstop in case the car's use changes, but make sure the time limit is there for each item. An [oil change reminder app](/guides/oil-change-reminder-app/) that tracks both and alerts at whichever comes first handles this automatically.
+You can keep the mileage interval as a backstop in case the car's use changes, but make sure the time limit is there for each item. An [oil change reminder app](/guides/oil-change-reminder-app/) that tracks both and alerts at whichever comes first can handle this for you.
 
 ### Check monthly
 
-- **Tire pressure,** cold, set to the door-jamb placard. A car that sits loses pressure like any other.
+- **Tire pressure,** cold, set to the door-jamb placard. A car that sits loses pressure like any other; see [how often to check tire pressure](/guides/how-often-to-check-tire-pressure/).
 - **The battery,** if the car is slow to start or sits for weeks.
 - **Under the car,** for fresh drips or leaks on the ground where it's parked.
 - **Signs of animals,** especially if the car is parked outside or in a barn. Rodents nest in engine bays and chew wiring.
@@ -67,7 +78,7 @@ When you do drive the car, go far enough that the engine reaches full operating 
 
 ### Look after the battery
 
-If the car regularly sits for more than a couple of weeks, a battery maintainer (a smart charger that keeps the battery topped up) is inexpensive insurance. Some modern cars draw a small current even when off, which can drain a battery in weeks.
+If the car regularly sits for more than a couple of weeks, a battery maintainer (a smart charger that keeps the battery topped up) is inexpensive insurance. Some modern cars draw a small current even when off, which can drain a battery in weeks. [How long car batteries last](/guides/how-long-do-car-batteries-last/) covers testing and the warning signs.
 
 ### Watch tire age, not just tread
 
@@ -79,6 +90,8 @@ Gasoline deteriorates over months. If the car sits for long stretches, keep the 
 
 ## Keep logging even with few miles
 
-Low-mileage cars are attractive to buyers, but a buyer will want to see that the car was serviced on time even though it wasn't driven much. Log each service with the date and odometer reading, including oil changes done at the time limit with only a few hundred miles on the oil. That record is the difference between "low miles" and "low miles, well kept."
+Low-mileage cars are attractive to buyers, but a buyer will want to see that the car was serviced on time even though it wasn't driven much. Log each service with the date and odometer reading, including oil changes done at the time limit with only a few hundred miles on the oil. That record is the difference between "low miles" and "low miles, well kept." See [keeping service records for resale](/guides/car-service-records-for-resale/) for what buyers look for.
 
-For the full list of what's due and when, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/), and follow its time limits rather than its mileage figures.
+## The bottom line
+
+If your car covers only a few thousand miles a year, stop waiting for the odometer. Switch every reminder to a date, starting with oil and brake fluid, and add a monthly look at the tires and battery. If it will sit for more than a couple of weeks at a time, buy a battery maintainer. For the full list of what's due, use the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) and follow its time limits rather than its mileage figures.

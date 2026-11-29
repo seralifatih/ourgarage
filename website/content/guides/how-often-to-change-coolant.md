@@ -1,7 +1,13 @@
 ---
 title: "How Often to Change Coolant (Antifreeze)"
+meta_title: "How Often to Change Coolant (Antifreeze) by Type"
 description: "Coolant intervals range from about 30,000 miles for older types to 100,000 miles or more for long-life coolant. How to find yours and check it safely."
 publish_date: 2026-12-11
+tldr:
+  - "Older conventional coolant was often changed about every 30,000 miles or two years."
+  - "Many modern long-life coolants are rated for 100,000 miles or more, or several years; your owner's manual gives both limits."
+  - "Use the coolant type your manual specifies, by specification, not by color, and don't mix types."
+  - "Never open the radiator or reservoir cap on a hot engine."
 keywords: ["coolant", "how often to change coolant", "antifreeze", "coolant flush interval"]
 related: ["car-maintenance-schedule-by-mileage", "road-trip-car-checklist", "low-mileage-car-maintenance"]
 cta_topic: "coolant changes"
@@ -33,7 +39,7 @@ A liquid-cooled engine pumps coolant through passages around the cylinders, then
 
 Over time the additives that prevent corrosion wear out. The coolant can look fine while no longer protecting the system, which is why it's changed on a schedule.
 
-## How often to change it
+## How often should you change coolant?
 
 The interval depends on the coolant type the manufacturer fills at the factory.
 
@@ -44,7 +50,7 @@ The interval depends on the coolant type the manufacturer fills at the factory.
 
 These are general patterns, not rules. Many long-life coolants have a longer first interval and shorter ones after that. Your manual has the numbers, and many cars also have a label near the radiator or reservoir.
 
-## Coolant types and colors
+## Does coolant color matter?
 
 Coolants use different chemistries, and they're not all compatible. Color isn't a reliable guide: makers use different dyes, and the same color can mean different chemistry from brand to brand.
 
@@ -65,7 +71,7 @@ Checking it monthly is easy, and it's one of the checks on our [road trip checkl
 
 - **The temperature gauge running higher** than usual, or a warning light.
 - **Steam** from under the hood.
-- **A sweet smell**, inside or outside the car.
+- **A sweet smell**, inside or outside the car. Inside, with a film on the windshield, it can mean a heater core leak; see [how often to change a cabin air filter](/guides/how-often-to-change-cabin-air-filter/) for how to tell it from a dirty filter.
 - **Puddles or drips**, often green, orange, pink or blue, under the front of the car.
 - **A level that keeps dropping.**
 - **Weak heat** from the heater in winter.
@@ -76,7 +82,7 @@ If the engine starts to overheat, pull over safely and turn it off. Driving an o
 
 Coolant is only one part of the system. A few other parts wear out with age and are worth knowing:
 
-- **Water pump.** It circulates the coolant. Signs of trouble include leaks near the front of the engine, a whining noise, or overheating. On many engines it's driven by the timing belt and replaced along with it.
+- **Water pump.** It circulates the coolant. Signs of trouble include leaks near the front of the engine, a whining noise, or overheating. On many engines it's driven by the timing belt and replaced along with it; see [serpentine and timing belt replacement](/guides/serpentine-and-timing-belt-replacement/).
 - **Thermostat.** It controls engine temperature. A stuck thermostat can cause overheating, or an engine that takes a long time to warm up and a weak heater.
 - **Radiator and hoses.** Hoses can crack, soften or swell with age. Squeeze them gently when the engine is cold: they should feel firm, not brittle or mushy.
 - **Radiator cap.** It holds the system's pressure, and a worn seal can let coolant boil off.
@@ -85,4 +91,8 @@ Coolant is only one part of the system. A few other parts wear out with age and 
 
 A coolant service drains the old coolant, sometimes flushes the system, and refills it with the right type and mix. Air pockets must be bled out, a step that varies by car. Many owners leave it to a shop, and coolant must be disposed of properly. It's toxic to people and animals and can taste sweet, so wipe up spills and keep it away from pets and children.
 
-Record the date, the mileage and the coolant used. Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/). For where it fits among everything else, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Record the date, the mileage and the coolant used in your [car maintenance log](/guides/car-maintenance-log-template/). Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/).
+
+## The bottom line
+
+Look up two things in your owner's manual: the coolant type and its interval, in miles and years. Compare them with your records. If you're past either limit, or don't know what's in the system, have a shop drain and refill it with the right type rather than topping up with whatever is on the shelf. Between changes, check the level monthly with the engine cold. For where it fits among everything else, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

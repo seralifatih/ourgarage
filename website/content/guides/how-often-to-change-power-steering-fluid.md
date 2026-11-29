@@ -1,7 +1,13 @@
 ---
 title: "How Often to Change Power Steering Fluid"
-description: "Many cars have no fixed power steering fluid interval, and many newer ones use electric steering with no fluid at all. How to check yours and what to watch for."
+meta_title: "How Often to Change Power Steering Fluid (If Ever)"
+description: "Many cars have no fixed power steering fluid interval, and many newer ones use electric steering with no fluid. How to check yours and what to watch for."
 publish_date: 2026-12-16
+tldr:
+  - "Many owner's manuals list no fixed power steering fluid change, only level checks."
+  - "Many newer cars have electric power steering with no fluid at all."
+  - "On hydraulic systems, check the level with your other fluids and use only the type your manual specifies."
+  - "A level that keeps dropping means a leak, and whining when you turn can mean low fluid."
 keywords: ["power steering fluid", "how often to change power steering fluid", "power steering fluid check", "power steering fluid type"]
 related: ["car-maintenance-schedule-by-mileage", "serpentine-and-timing-belt-replacement", "printable-car-maintenance-checklist"]
 cta_topic: "power steering fluid checks"
@@ -20,7 +26,7 @@ Power steering fluid is one of the quieter items on a car. It rarely needs atten
 
 [[cta]]
 
-## Hydraulic or electric?
+## Does your car have power steering fluid?
 
 There are two kinds of power steering:
 
@@ -29,13 +35,13 @@ There are two kinds of power steering:
 
 Many newer cars use electric steering. Your owner's manual will tell you which you have: if it describes a power steering fluid reservoir and how to check it, you have hydraulic steering. Some systems are electro-hydraulic, using an electric pump with fluid, and they also need fluid checks.
 
-## How often to change it
+## How often should you change power steering fluid?
 
 For hydraulic systems, intervals vary by manufacturer:
 
 - **Many manuals list no change interval**, only inspection of the level and the hoses.
 - **Some give a mileage or time interval.**
-- **Some mechanics suggest a change** when the fluid is dark, smells burnt or is contaminated, even without a scheduled interval.
+- **Some mechanics suggest a change** when the fluid is dark, smells burnt or is contaminated, even without a scheduled interval. Rules of thumb in the range of 40,000 to 80,000 miles get quoted too, but they're not from your manufacturer.
 
 Follow your manual first. If it gives no interval and the fluid looks clean, there's usually no reason to change it.
 
@@ -44,7 +50,7 @@ Follow your manual first. If it gives no interval and the fluid looks clean, the
 1. **Find the reservoir.** It's usually a small plastic tank near the belt end of the engine, often with a steering-wheel symbol on the cap. The manual shows where.
 2. **Check whether the manual says hot or cold.** Many reservoirs have separate HOT and COLD marks, and some caps have a small dipstick.
 3. **Read the level** against the right mark.
-4. **Top up only with the specified fluid.** Some cars use a dedicated power steering fluid, some older ones use automatic transmission fluid (only if the manual specifies it), and some need a specific manufacturer fluid. The wrong type can damage seals.
+4. **Top up only with the specified fluid.** Some cars use a dedicated power steering fluid, some older ones use [automatic transmission fluid](/guides/how-often-to-change-transmission-fluid/) (only if the manual specifies it), and some need a specific manufacturer fluid. The wrong type can damage seals.
 
 ## Signs of a power steering problem
 
@@ -60,7 +66,7 @@ Since the pump is belt-driven on most hydraulic systems, a worn or slipping serp
 
 Heavy or odd-feeling steering isn't always a power steering fault. Before assuming the fluid or pump is to blame, consider:
 
-- **Low tire pressure**, which makes steering noticeably heavier, especially at low speeds.
+- **Low tire pressure**, which makes steering noticeably heavier, especially at low speeds. See [how often to check tire pressure](/guides/how-often-to-check-tire-pressure/).
 - **Wheel alignment**, which can make the car pull to one side or the steering wheel sit off center.
 - **Worn suspension or steering parts**, such as tie rod ends or ball joints, which can cause looseness, clunks or wandering.
 - **On electric power steering**, a warning light and suddenly heavy steering often point to an electrical fault in the system, which needs a shop's diagnostic tools.
@@ -79,4 +85,8 @@ Whichever way it's done, use only the specified fluid, don't overfill past the m
 
 ## Keeping track
 
-Add the power steering reservoir to your monthly fluid checks. It's one of the boxes on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/). If your manual does list a change interval, record the date and mileage when it's done. For the rest of what's due on your car, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Add the power steering reservoir to your monthly fluid checks, next to the ones on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/). If your manual does list a change interval, record the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/) when it's done.
+
+## The bottom line
+
+First, find out whether your car has hydraulic steering at all; if the manual doesn't mention a reservoir, you have nothing to change. If it does, check the level monthly, follow any interval the manual gives, and change the fluid early only if it's dark, burnt-smelling or contaminated. A level that keeps dropping or a pump that whines is a reason for a shop visit, not another top-up. For the rest of what's due on your car, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

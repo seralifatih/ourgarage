@@ -1,7 +1,13 @@
 ---
 title: "Serpentine Belt and Timing Belt: When to Replace Each"
+meta_title: "Serpentine Belt vs Timing Belt: When to Replace Each"
 description: "A serpentine belt is often replaced around 60,000 to 100,000 miles; a timing belt has its own, more critical interval. How to tell which your engine has."
 publish_date: 2026-12-14
+tldr:
+  - "The serpentine belt drives the alternator and other accessories; many last around 60,000 to 100,000 miles, but condition decides."
+  - "The timing belt has a strict mileage and time interval in your owner's manual, and on interference engines a failure can wreck the engine."
+  - "Many engines use a timing chain instead, which usually has no replacement interval."
+  - "No record of a timing belt change on a used car? Treat it as overdue and have it checked."
 keywords: ["serpentine belt", "serpentine belt replacement", "timing belt replacement", "timing belt vs timing chain"]
 related: ["how-long-do-alternators-last", "car-maintenance-schedule-by-mileage", "car-service-records-for-resale"]
 cta_topic: "belt replacements"
@@ -22,13 +28,13 @@ People often mix the two up, and the difference matters: one failure leaves you 
 
 [[cta]]
 
-## The serpentine belt
+## How often should a serpentine belt be replaced?
 
 The serpentine (or drive) belt is the visible ribbed belt at the front of the engine. It winds around several pulleys and drives the engine's accessories, which can include:
 
 - the alternator, which charges the battery,
-- the water pump, which circulates coolant,
-- the power steering pump, on cars with hydraulic steering,
+- the water pump, which circulates coolant (see [how often to change coolant](/guides/how-often-to-change-coolant/)),
+- the power steering pump, on cars with hydraulic steering (see [power steering fluid](/guides/how-often-to-change-power-steering-fluid/)),
 - the air conditioning compressor.
 
 Many modern serpentine belts last around 60,000 to 100,000 miles, but they wear by condition, so inspection matters more than mileage. Newer belts often show wear as worn-down ribs rather than visible cracks, so a belt that looks clean can still be due. Some older cars have several separate V-belts instead of one serpentine belt.
@@ -43,7 +49,7 @@ Many modern serpentine belts last around 60,000 to 100,000 miles, but they wear 
 
 The belt's tensioner and idler pulleys also wear. A worn tensioner lets the belt slip, so many shops check or replace it at the same time. A slipping belt can also undercharge the battery; see [how long alternators last](/guides/how-long-do-alternators-last/) for the charging-system side.
 
-## The timing belt
+## When should a timing belt be replaced?
 
 The timing belt sits behind a cover at the front or side of the engine, and keeps the crankshaft and camshafts turning in exact step. It isn't visible and doesn't give much warning before it fails.
 
@@ -78,4 +84,8 @@ Some parts stores sell inexpensive belt wear gauges for ribbed belts. If anythin
 
 ## Keep the receipt
 
-A timing belt replacement is one of the most important records on a car with a belt engine. Used-car buyers ask about it, and without a receipt many assume it hasn't been done. If you buy a car with a timing belt and no proof it was replaced, treat it as overdue and have a shop check it, since the safe interval depends on both mileage and age. Record the date, the mileage and what was replaced. See [keeping service records for resale](/guides/car-service-records-for-resale/), and the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) for where both belts fit.
+A timing belt replacement is one of the most important records on a car with a belt engine. Used-car buyers ask about it, and without a receipt many assume it hasn't been done. If you buy a car with a timing belt and no proof it was replaced, treat it as overdue and have a shop check it, since the safe interval depends on both mileage and age. Record the date, the mileage and what was replaced in your [car maintenance log](/guides/car-maintenance-log-template/). See [keeping service records for resale](/guides/car-service-records-for-resale/).
+
+## The bottom line
+
+Start by finding out whether your engine has a timing belt or a chain. If it's a belt, put its mileage and time limit on your calendar and treat them as firm, because the belt rarely warns you. If you can't prove it was done, assume it wasn't. For the serpentine belt, have it inspected at regular services and replace it when it shows wear, along with a worn tensioner. The [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) shows where both belts fit.

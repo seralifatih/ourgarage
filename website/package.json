@@ -7,6 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "schedule": "node scripts/schedule.mjs",
+    "check": "node scripts/check-guides.mjs",
     "og": "node scripts/make-images.mjs",
     "pdfs": "node scripts/make-pdfs.mjs"
   },

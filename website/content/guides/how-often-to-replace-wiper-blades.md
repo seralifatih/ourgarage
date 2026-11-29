@@ -1,7 +1,13 @@
 ---
 title: "How Often to Replace Windshield Wiper Blades"
+meta_title: "How Often to Replace Wiper Blades (and the Signs)"
 description: "Most windshield wiper blades need replacing every six to twelve months. Here's why rubber wears out, the signs, and how to make new blades last longer."
 publish_date: 2026-12-10
+tldr:
+  - "Most windshield wipers need new blades every six to twelve months."
+  - "Sun, heat and ice age the rubber even if you rarely use the wipers."
+  - "Replace them as soon as they streak, smear, chatter or skip, whatever the date."
+  - "Many drivers change them each fall before the wet season; check the rear blade too."
 keywords: ["windshield wipers", "how often to replace wiper blades", "wiper blades", "when to change windshield wipers"]
 related: ["road-trip-car-checklist", "printable-car-maintenance-checklist", "low-mileage-car-maintenance"]
 cta_topic: "wiper blade changes"
@@ -20,7 +26,7 @@ Wipers are a small part with a big effect. You don't notice how much you rely on
 
 [[cta]]
 
-## Why wiper blades wear out
+## Why do wiper blades wear out?
 
 A wiper blade is a strip of rubber pressed against the glass. Its edge needs to stay sharp and flexible to clear water in a thin, even sweep. Over time:
 
@@ -31,7 +37,7 @@ A wiper blade is a strip of rubber pressed against the glass. Its edge needs to 
 
 That's why age matters as much as use. A car that's rarely driven still needs new wipers; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) for other items that age by the calendar.
 
-## Signs it's time to replace them
+## How do you know wiper blades need replacing?
 
 - **Streaks** or lines of water left behind.
 - **Smearing**, especially at night or in oncoming headlights.
@@ -79,6 +85,7 @@ If new blades still chatter or skip, look at the arm and the glass:
 - **Bent arm.** If the blade doesn't sit square to the glass, it chatters. A shop can check the angle.
 - **Coated or dirty glass.** Wax, oily road film and some glass treatments cause streaking until the windshield is properly cleaned.
 - **Chips and cracks** in the wiper's path wear blades quickly and can spread. Get them assessed.
+- **Fog on the inside of the glass** isn't a wiper problem. Slow-clearing windows often point to a clogged [cabin air filter](/guides/how-often-to-change-cabin-air-filter/).
 
 ## Remembering them
 
@@ -86,3 +93,9 @@ Wipers have no warning light and no mileage interval, which is why they often ge
 
 - **Replace them on a fixed date**, like the start of fall before the wet season, or every six months.
 - **Check them before a trip.** Our [road trip checklist](/guides/road-trip-car-checklist/) includes wipers and washer fluid, and the [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/) has a monthly box for them.
+
+Wipers are also one of the easiest checks to hand to a new driver; see [car maintenance for teen drivers](/guides/teen-driver-car-maintenance/).
+
+## The bottom line
+
+If you can't remember when you last bought wiper blades, or they streak in the rain, replace them now with the sizes your manual or a fitting guide lists. Then pick a fixed date, such as the start of fall, and replace them every year, or every six months if you get hot summers or icy winters. Note the date in your [car maintenance log](/guides/car-maintenance-log-template/) so the next reminder starts from the real date.

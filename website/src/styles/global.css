@@ -73,6 +73,10 @@ h3 { font-size: 20px; margin: 28px 0 8px; }
 .prose th { background: var(--surface); }
 .prose blockquote { margin: 20px 0; padding: 12px 18px; border-left: 4px solid var(--accent-strong); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
 .prose blockquote p { margin: 6px 0; }
+.tldr { border-left: 4px solid var(--accent-strong); padding: 4px 0 4px 16px; margin: 0 0 24px; }
+.tldr-title { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.tldr ul { margin: 0; padding-left: 1.2em; }
+.tldr li { margin: 4px 0; overflow-wrap: anywhere; }
 .answer { font-size: 19px; background: var(--surface); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 24px; }
 
 /* CTA */

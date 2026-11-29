@@ -1,20 +1,26 @@
 ---
 title: "How Often to Change Spark Plugs"
-description: "Spark plugs last from about 30,000 miles for basic copper plugs to 100,000 miles or more for iridium and platinum. Find your interval and the warning signs."
+meta_title: "How Often to Change Spark Plugs: Intervals by Type"
+description: "Copper spark plugs last about 20,000 to 30,000 miles; platinum and iridium plugs 60,000 to 100,000 or more. Find your interval and the signs."
 publish_date: 2026-12-05
+tldr:
+  - "How often to change spark plugs depends on the plug type your engine uses."
+  - "Basic copper plugs are often replaced around 20,000 to 30,000 miles; the platinum or iridium plugs in most newer cars commonly last 60,000 to 100,000 miles or more."
+  - "Your owner's manual lists the interval for the plug your engine came with."
+  - "Rough idle, misfires and a check engine light are signs, but coils and injectors cause the same symptoms, so diagnose before replacing."
 keywords: ["change spark plugs", "how often to change spark plugs", "replace spark plugs", "spark plug replacement interval"]
 related: ["car-maintenance-schedule-by-mileage", "car-service-records-for-resale", "oil-change-reminder-app"]
 cta_topic: "spark plug changes"
 faq:
   - q: "How often should spark plugs be replaced?"
-    a: "It depends on the plug type your engine uses. Basic copper plugs are often replaced around 30,000 miles, while the iridium or platinum plugs fitted to most newer cars commonly last 60,000 to 100,000 miles or more. Your owner's manual lists the exact interval."
+    a: "It depends on the plug type your engine uses. Basic copper plugs are often replaced around 20,000 to 30,000 miles, while the iridium or platinum plugs fitted to most newer cars commonly last 60,000 to 100,000 miles or more. Your owner's manual lists the exact interval."
   - q: "What are the signs of bad spark plugs?"
     a: "Common signs are a rough idle, misfires or stumbling under acceleration, harder starting, lower fuel economy and a check engine light. Other faults cause the same symptoms, so have the misfire diagnosed rather than guessing."
   - q: "Should all spark plugs be replaced at the same time?"
     a: "Usually, yes. Plugs wear at a similar rate, so they're normally replaced as a set. Replacing only one leaves the engine running on a mix of old and new plugs, though a mechanic may replace a single plug that is fouled or damaged."
 ---
 
-<p class="answer"><strong>Short answer:</strong> it depends on the type of spark plug your engine uses. Basic copper plugs are often replaced around 30,000 miles, while the iridium or platinum plugs fitted to most newer cars commonly last 60,000 to 100,000 miles or more. Your owner's manual gives the exact mileage for your engine, sometimes with a time limit too.</p>
+<p class="answer"><strong>Short answer:</strong> it depends on the type of spark plug your engine uses. Basic copper plugs are often replaced around 20,000 to 30,000 miles, while the iridium or platinum plugs fitted to most newer cars commonly last 60,000 to 100,000 miles or more. Your owner's manual gives the exact mileage for your engine, sometimes with a time limit too.</p>
 
 Spark plugs are one of the long-interval items that slip past people. The interval is so long that by the time it comes round, nobody remembers when they were last done, or whether they ever were.
 
@@ -30,7 +36,7 @@ Diesel engines don't use spark plugs; they use glow plugs for cold starts, which
 
 | Plug type | Typical replacement range | Notes |
 |---|---|---|
-| Copper (nickel alloy) | Often around 30,000 miles | Common in older engines and some performance applications |
+| Copper (nickel alloy) | Often 20,000 to 30,000 miles | Common in older engines and some performance applications |
 | Platinum | Often 60,000 to 100,000 miles | Longer-lasting electrodes |
 | Iridium | Often 60,000 to 100,000+ miles | Fitted to many modern engines |
 
@@ -38,7 +44,7 @@ These are general ranges and vary by engine and plug design. The interval for yo
 
 Some manuals also list a time limit, and many specify a shorter interval on the severe maintenance schedule.
 
-## Signs your spark plugs are worn
+## What are the signs of worn spark plugs?
 
 - **Rough idle**, where the engine shakes or runs unevenly at a stop.
 - **Misfires**: a stumble, jerk or hesitation when you accelerate.
@@ -80,8 +86,12 @@ Many modern engines have one ignition coil per cylinder, sitting directly on top
 
 Shops often narrow it down by swapping the coil from the misfiring cylinder with another one and seeing whether the misfire moves. If it follows the coil, the coil is at fault; if it stays, the plug or something else is. That's why it's worth a diagnosis before buying a full set of coils along with the plugs.
 
-## Keeping track of it
+## How do you know when they were last changed?
 
 A 60,000- or 100,000-mile interval is easy to lose track of, especially if you bought the car used. Look through the service records for the last spark plug change. If there's no record and the car is near or past the interval, it's worth having them checked or changed.
 
-Once they're done, record the date, the mileage and the plug type. That one line answers a question every future owner will ask; see [keeping service records for resale](/guides/car-service-records-for-resale/). Then set a mileage reminder for the next change, the same way you'd set up an [oil change reminder](/guides/oil-change-reminder-app/). For where spark plugs sit among other long-interval items, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Once they're done, record the date, the mileage and the plug type in your [car maintenance log](/guides/car-maintenance-log-template/). That one line answers a question every future owner will ask; see [keeping service records for resale](/guides/car-service-records-for-resale/). Then set a mileage reminder for the next change, the same way you'd set up an [oil change reminder](/guides/oil-change-reminder-app/). If you're choosing a tool for long intervals like this, our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers the options.
+
+## The bottom line
+
+Look up the spark plug interval in your owner's manual and compare it with your odometer and your records. If you're near or past it, or you have no record at all, have the plugs replaced as a set with the type the manual specifies. If the engine is misfiring well before the interval, get it diagnosed first; the plugs may not be the cause. For where spark plugs sit among other long-interval items, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

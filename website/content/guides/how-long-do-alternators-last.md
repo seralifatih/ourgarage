@@ -1,7 +1,13 @@
 ---
 title: "How Long Do Alternators Last? Signs of a Failing Alternator"
+meta_title: "How Long Do Alternators Last? Signs and Testing"
 description: "Alternators have no service interval and often last many years. The signs one is failing, how to tell it from a bad battery, and what to do next."
 publish_date: 2026-12-12
+tldr:
+  - "Alternators have no service interval, and many last for much of a car's life; roughly 7 to 10 years is often quoted."
+  - "Heat, heavy electrical loads, a weak battery and a worn drive belt shorten that."
+  - "A battery light while driving, dimming lights and a battery that keeps going flat point to the alternator."
+  - "A shop can test the battery and the charging system together in a few minutes."
 keywords: ["how long do alternators last", "signs of a failing alternator", "bad alternator symptoms", "alternator or battery"]
 related: ["how-long-do-car-batteries-last", "road-trip-car-checklist", "car-service-records-for-resale"]
 cta_topic: "charging system checks"
@@ -26,15 +32,15 @@ The engine turns the alternator through a drive belt. The alternator generates e
 
 The battery's main job is starting the engine. Once the engine is running, the alternator does the work. If the alternator fails, the car keeps running on battery power only until the battery is drained.
 
-## What shortens alternator life
+## What shortens an alternator's life?
 
 - **Heat.** The alternator sits in a hot engine bay.
 - **Electrical load.** Lots of high-draw accessories, aftermarket audio or lighting, or frequent short trips with everything switched on all ask more of it.
 - **A weak battery.** A battery that can't hold a charge makes the alternator work harder.
-- **The drive belt.** A worn or loose belt can slip and reduce charging, and a belt that's too tight can wear the alternator's bearings.
+- **The drive belt.** A worn or loose belt can slip and reduce charging, and a belt that's too tight can wear the alternator's bearings. See [serpentine and timing belt replacement](/guides/serpentine-and-timing-belt-replacement/) for how to check it.
 - **Contamination** from oil or coolant leaks onto the alternator.
 
-## Signs of a failing alternator
+## What are the signs of a failing alternator?
 
 - **The battery warning light** on the dashboard while driving. Despite the symbol, it usually means a charging problem.
 - **Dim or flickering headlights and dashboard lights**, especially when you use other electrics.
@@ -69,7 +75,7 @@ That's why, after an alternator failure, it's worth having the battery tested to
 2. **Avoid stopping the engine** unless you need to; it may not restart.
 3. **Head somewhere safe** to have it checked, without planning a long drive. If the engine stalls, steering and brakes get much heavier to operate, so pull over early rather than running the battery down in traffic.
 
-Before a long trip, a failing alternator is one of the things worth catching early; a charging test fits naturally into our [road trip checklist](/guides/road-trip-car-checklist/).
+Before a long trip, a failing alternator is one of the things worth catching early; our [road trip checklist](/guides/road-trip-car-checklist/) already includes a battery test, and a charging test fits alongside it.
 
 ## Jump-starting with a failing alternator
 
@@ -81,4 +87,8 @@ If you must drive it to a shop, keep the trip short, switch off everything you c
 
 Shops replace alternators with new or remanufactured units. Ask what warranty comes with the part. It's also worth having the drive belt and battery checked at the same time, since a worn belt or weak battery can shorten the new alternator's life.
 
-Keep the invoice. An alternator replacement is a meaningful repair that a later buyer will want to see; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+Keep the invoice and note the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/). An alternator replacement is a meaningful repair that a later buyer will want to see; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+
+## The bottom line
+
+You don't replace an alternator on a schedule; you replace it when a test says it isn't charging. If the battery light comes on while driving, or a battery keeps going flat, have the battery and charging system tested together before buying either part. If the car is otherwise healthy, ask for a charging test at routine services once it's several years old, especially before a long trip. The [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) shows which services are a good moment to ask.
