@@ -371,10 +371,8 @@ class _RollbackAlsoFails implements RemoteGarage {
       _inner.upsertReminderRules(rows);
 
   @override
-  Future<List<Map<String, dynamic>>> fetchChangedSince({
-    required String householdId,
-    required DateTime? since,
-  }) => _inner.fetchChangedSince(householdId: householdId, since: since);
+  Future<List<Map<String, dynamic>>> fetchHousehold(String householdId) =>
+      _inner.fetchHousehold(householdId);
 
   @override
   Future<void> deleteVehicles(List<String> vehicleIds) async {

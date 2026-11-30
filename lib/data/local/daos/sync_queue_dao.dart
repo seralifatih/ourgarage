@@ -51,15 +51,19 @@ class SyncQueueDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  /// Pending changes, oldest first.
+  /// Pending changes, vehicles first, then oldest first.
   ///
-  /// Ordered so that a vehicle enqueued before its service record is pushed
-  /// first — the remote foreign key requires the parent to exist.
-  Future<List<SyncQueueData>> pending({int limit = 200}) {
-    return (select(syncQueue)
-          ..orderBy([(q) => OrderingTerm.asc(q.createdAt)])
-          ..limit(limit))
-        .get();
+  /// The remote foreign key requires a vehicle to exist before its records and
+  /// reminders. Age alone doesn't guarantee that: editing a vehicle re-queues
+  /// it behind children that were added before the edit.
+  Future<List<SyncQueueData>> pending({int? limit}) {
+    final query = select(syncQueue)
+      ..orderBy([
+        (q) => OrderingTerm.desc(q.entityType.equals(SyncEntity.vehicle.name)),
+        (q) => OrderingTerm.asc(q.createdAt),
+      ]);
+    if (limit != null) query.limit(limit);
+    return query.get();
   }
 
   /// Live count of pending changes, for the sync indicator.
@@ -85,28 +89,4 @@ class SyncQueueDao extends DatabaseAccessor<AppDatabase>
   /// Clears the queue. Belongs in a sign-out path, alongside the entitlement
   /// cache — another account's pending writes must not be pushed.
   Future<void> clear() => delete(syncQueue).go();
-
-  // --- pull bookkeeping ----------------------------------------------------
-
-  Future<DateTime?> lastPulledAt() async {
-    final row = await (select(
-      syncStates,
-    )..where((s) => s.id.equals(SyncStates.singleton))).getSingleOrNull();
-    return row?.lastPulledAt;
-  }
-
-  Future<void> setLastPulledAt(DateTime value) {
-    return into(syncStates).insertOnConflictUpdate(
-      SyncStatesCompanion.insert(
-        id: const Value(SyncStates.singleton),
-        lastPulledAt: Value(value),
-      ),
-    );
-  }
-
-  Future<void> resetLastPulledAt() {
-    return (delete(
-      syncStates,
-    )..where((s) => s.id.equals(SyncStates.singleton))).go();
-  }
 }

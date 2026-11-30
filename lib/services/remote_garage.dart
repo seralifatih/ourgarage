@@ -17,16 +17,12 @@ abstract interface class RemoteGarage {
 
   Future<void> upsertReminderRules(List<Map<String, dynamic>> rows);
 
-  /// Rows in the household changed strictly after [since], oldest change
-  /// first. [since] null means "everything", the first pull after joining.
+  /// Every row in the household.
   ///
   /// Returns rows in remote column shape, including tombstoned ones: a delete
   /// travels as an ordinary row carrying `deleted_at`, and filtering those out
   /// would mean deletions never reached a peer.
-  Future<List<Map<String, dynamic>>> fetchChangedSince({
-    required String householdId,
-    required DateTime? since,
-  });
+  Future<List<Map<String, dynamic>>> fetchHousehold(String householdId);
 
   /// Removes the vehicles with [vehicleIds] and their children.
   ///
@@ -79,52 +75,56 @@ class SupabaseRemoteGarage implements RemoteGarage {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> fetchChangedSince({
-    required String householdId,
-    required DateTime? since,
-  }) async {
-    final cutoff = since?.toUtc().toIso8601String();
-
+  Future<List<Map<String, dynamic>>> fetchHousehold(String householdId) async {
     // Vehicles carry household_id directly; their children are reached through
     // it, the same shape the RLS policies use. RLS would filter foreign rows
     // anyway — this is about fetching less, not about being safe.
-    var vehicleQuery = _client
-        .from('vehicles')
-        .select()
-        .eq('household_id', householdId);
-    if (cutoff != null) vehicleQuery = vehicleQuery.gt('updated_at', cutoff);
-    final vehicleRows = await vehicleQuery;
-
-    final householdVehicleIds = await _client
-        .from('vehicles')
-        .select('id')
-        .eq('household_id', householdId);
-    final ids = [
-      for (final row in householdVehicleIds as List)
-        (row as Map)['id'] as String,
+    final vehicles = await _fetchPages(
+      (from, to) => _client
+          .from('vehicles')
+          .select()
+          .eq('household_id', householdId)
+          .order('id')
+          .range(from, to),
+    );
+    final out = [
+      for (final row in vehicles) {...row, '_entity': 'vehicle'},
     ];
+    if (vehicles.isEmpty) return out;
 
-    final out = <Map<String, dynamic>>[
-      for (final row in vehicleRows as List)
-        {...(row as Map).cast<String, dynamic>(), '_entity': 'vehicle'},
-    ];
-
-    if (ids.isEmpty) return out;
-
-    for (final entity in const [
+    final ids = [for (final row in vehicles) row['id'] as String];
+    for (final (table, entity) in const [
       ('service_records', 'serviceRecord'),
       ('reminder_rules', 'reminderRule'),
     ]) {
-      var query = _client.from(entity.$1).select().inFilter('vehicle_id', ids);
-      if (cutoff != null) query = query.gt('updated_at', cutoff);
-
+      final rows = await _fetchPages(
+        (from, to) => _client
+            .from(table)
+            .select()
+            .inFilter('vehicle_id', ids)
+            .order('id')
+            .range(from, to),
+      );
       out.addAll([
-        for (final row in await query as List)
-          {...(row as Map).cast<String, dynamic>(), '_entity': entity.$2},
+        for (final row in rows) {...row, '_entity': entity},
       ]);
     }
 
     return out;
+  }
+
+  /// PostgREST caps a response at 1,000 rows and says nothing about the rest.
+  static const _pageSize = 1000;
+
+  Future<List<Map<String, dynamic>>> _fetchPages(
+    Future<List<Map<String, dynamic>>> Function(int from, int to) fetch,
+  ) async {
+    final out = <Map<String, dynamic>>[];
+    while (true) {
+      final page = await fetch(out.length, out.length + _pageSize - 1);
+      out.addAll(page);
+      if (page.length < _pageSize) return out;
+    }
   }
 
   @override

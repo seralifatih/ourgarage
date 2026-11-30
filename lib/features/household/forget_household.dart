@@ -14,7 +14,6 @@ Future<void> forgetHouseholdLocally(AppDatabase db) async {
   for (final step in <(String, Future<void> Function())>[
     ('detach vehicles', () => db.vehicleDao.detachAllFromHousehold()),
     ('clear sync queue', () => db.syncQueueDao.clear()),
-    ('reset pull cursor', () => db.syncQueueDao.resetLastPulledAt()),
     ('clear entitlement cache', () => db.householdEntitlementDao.clear()),
   ]) {
     try {

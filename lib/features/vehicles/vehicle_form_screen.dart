@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -106,6 +108,9 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
   bool _saving = false;
   bool _formValid = false;
 
+  /// Whether the car being added will be visible to the household.
+  bool _willBeShared = false;
+
   @override
   void initState() {
     super.initState();
@@ -113,6 +118,14 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
       controller.addListener(_revalidate);
     }
     _formValid = _isFormValid();
+    if (!widget.isEditing) unawaited(_loadSharing());
+  }
+
+  Future<void> _loadSharing() async {
+    final shared = await ref
+        .read(vehicleRepositoryProvider)
+        .newVehiclesAreShared();
+    if (mounted && shared) setState(() => _willBeShared = true);
   }
 
   @override
@@ -166,10 +179,13 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
               autofocus: !widget.isEditing,
               maxLength: 40,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Nickname',
                 hintText: 'e.g. Blue Civic',
-                border: OutlineInputBorder(),
+                helperText: _willBeShared
+                    ? 'Your household will see this car'
+                    : null,
+                border: const OutlineInputBorder(),
               ),
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: _validateNickname,

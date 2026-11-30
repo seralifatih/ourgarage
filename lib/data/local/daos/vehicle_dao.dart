@@ -64,6 +64,23 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
     );
   }
 
+  /// The household this device is in, or null for a local-only garage.
+  ///
+  /// Read from local data so it works offline. The entitlement cache names the
+  /// household after any successful sync; until then a shared vehicle does.
+  /// Leaving the household clears both (`forgetHouseholdLocally`).
+  Future<String?> localHouseholdId() async {
+    final cached = await attachedDatabase.householdEntitlementDao.getCached();
+    if (cached?.householdId != null) return cached!.householdId;
+
+    final shared =
+        await (select(vehicles)
+              ..where((v) => v.householdId.isNotNull())
+              ..limit(1))
+            .getSingleOrNull();
+    return shared?.householdId;
+  }
+
   Future<void> insertVehicle(VehiclesCompanion vehicle) {
     // Write and queue entry share a transaction: a change that lands locally
     // without a queue row would never sync, and nothing would ever notice.
@@ -130,9 +147,7 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
               ))
               .get();
       for (final rule in stranded) {
-        await (update(
-          reminderRules,
-        )..where((r) => r.id.equals(rule.id))).write(
+        await (update(reminderRules)..where((r) => r.id.equals(rule.id))).write(
           ReminderRulesCompanion(
             lastDoneOdometer: Value(value),
             updatedAt: Value(now),

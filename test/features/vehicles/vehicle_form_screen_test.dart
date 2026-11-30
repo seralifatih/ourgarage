@@ -80,6 +80,24 @@ void main() {
     await db.close();
   });
 
+  group('household notice', () {
+    const notice = 'Your household will see this car';
+
+    testWidgets('says so when the new car will be shared', (tester) async {
+      await db.householdEntitlementDao.cacheEntitlement(
+        isPremium: true,
+        householdId: 'h1',
+      );
+      await _pumpForm(tester, premium: true);
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('says nothing in a local garage', (tester) async {
+      await _pumpForm(tester);
+      expect(find.text(notice), findsNothing);
+    });
+  });
+
   group('create mode validation', () {
     testWidgets('save is disabled until nickname and odometer are valid', (
       tester,

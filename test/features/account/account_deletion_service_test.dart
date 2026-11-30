@@ -93,7 +93,6 @@ void main() {
         payload: const {},
         now: DateTime(2026, 1, 1),
       );
-      await db.syncQueueDao.setLastPulledAt(DateTime(2026, 1, 1));
       await db.householdEntitlementDao.cacheEntitlement(
         isPremium: true,
         householdId: 'existing-household',
@@ -113,7 +112,6 @@ void main() {
       expect(vehicles, hasLength(1), reason: 'local data stays');
       expect(vehicles.single.householdId, isNull);
       expect(await db.syncQueueDao.pending(), isEmpty);
-      expect(await db.syncQueueDao.lastPulledAt(), isNull);
       expect(await db.householdEntitlementDao.isHouseholdPremium(), isFalse);
     });
 

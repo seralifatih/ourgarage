@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../../core/network_error.dart';
 import '../../services/remote_garage.dart';
 import '../local/database.dart';
 import 'sync_payloads.dart';
@@ -27,12 +27,19 @@ enum SyncStatus {
 /// garage or a parking lot, where signal is worst, and an app that blocks on
 /// connectivity in that moment has failed at the one job it had.
 ///
-/// **Push** drains the outbox. Each queue row carries the snapshot to send, so
-/// a failure leaves the row in place and the next run retries it. Rows are
-/// coalesced per entity when enqueued, so the queue is proportional to how
-/// many things changed, not how often.
+/// **Pull** fetches the household's rows and merges them. It fetches all of
+/// them every time rather than "changed since my last pull": `updated_at` is
+/// the editing device's clock, so an edit made offline, or a garage uploaded
+/// on joining, reaches the server with a timestamp other devices' cursors have
+/// already passed, and would never be seen. A household's data is small.
 ///
-/// **Pull** asks for rows changed since the high-water mark and merges them.
+/// **Push** drains the outbox, after the pull, so a row that went stale in the
+/// queue can't overwrite a newer edit from someone else. A queue row only says
+/// *which* row changed; what is sent is that row as it is now. The snapshot in
+/// the queue may predate the household (no `household_id`, which the server
+/// rejects) or the pull. Rows of vehicles that aren't in the household are
+/// never sent: sharing one later uploads its current state in full. A failure
+/// leaves the row queued for the next run and doesn't hold up the others.
 ///
 /// **Conflicts resolve last-write-wins on `updatedAt`, per row.** This is a
 /// maintenance log, not collaborative text: two people almost never touch the
@@ -49,17 +56,12 @@ enum SyncStatus {
 ///    would have to carry a newer `updatedAt`, which by definition means the
 ///    user really did edit it afterwards.
 class SyncService {
-  SyncService({
-    required AppDatabase db,
-    required RemoteGarage remote,
-    DateTime Function()? clock,
-  }) : _db = db,
-       _remote = remote,
-       _now = clock ?? DateTime.now;
+  SyncService({required AppDatabase db, required RemoteGarage remote})
+    : _db = db,
+      _remote = remote;
 
   final AppDatabase _db;
   final RemoteGarage _remote;
-  final DateTime Function() _now;
 
   final _statusController = StreamController<SyncStatus>.broadcast();
 
@@ -82,7 +84,7 @@ class SyncService {
     if (!_statusController.isClosed) _statusController.add(status);
   }
 
-  /// Pushes the outbox, then pulls. Safe to call at any time from anywhere.
+  /// Pulls, then pushes the outbox. Safe to call at any time from anywhere.
   ///
   /// Never throws: sync failing is an ordinary condition, not an error the
   /// caller has to handle. Failures leave work queued and update [status].
@@ -93,15 +95,16 @@ class SyncService {
     _setStatus(SyncStatus.syncing);
 
     try {
-      final pushed = await _push();
-      // Pull regardless: a push that failed on a poisoned row should not stop
-      // this device from seeing what everyone else did.
-      final pulled = await _pull(householdId);
+      final rows = await _fetch(householdId);
+      // Without the household's rows there is no telling whether a queued one
+      // has gone stale, so nothing is sent until the next run.
+      final merged = rows != null && await _merge(rows);
+      final pushed = rows != null && await _push(householdId);
       await refreshHouseholdPremium(householdId);
 
       final pending = await _db.syncQueueDao.pending(limit: 1);
       _setStatus(pending.isEmpty ? SyncStatus.idle : SyncStatus.pendingOffline);
-      return pushed && pulled;
+      return pushed && merged;
     } finally {
       _running = false;
     }
@@ -123,60 +126,97 @@ class SyncService {
     }
   }
 
-  /// Drains the outbox, oldest first.
-  Future<bool> _push() async {
-    final pending = await _db.syncQueueDao.pending();
-    if (pending.isEmpty) return true;
+  /// Drains the outbox.
+  Future<bool> _push(String householdId) async {
+    var allSent = true;
 
-    for (final item in pending) {
+    for (final item in await _db.syncQueueDao.pending()) {
       final entity = SyncEntity.fromName(item.entityType);
-      final payload = jsonDecode(item.payload) as Map<String, dynamic>;
 
       try {
-        switch (entity) {
-          case SyncEntity.vehicle:
-            await _remote.upsertVehicles([payload]);
-          case SyncEntity.serviceRecord:
-            await _remote.upsertServiceRecords([payload]);
-          case SyncEntity.reminderRule:
-            await _remote.upsertReminderRules([payload]);
+        final payload = await _currentPayload(
+          entity,
+          item.entityId,
+          householdId,
+        );
+        if (payload != null) {
+          switch (entity) {
+            case SyncEntity.vehicle:
+              await _remote.upsertVehicles([payload]);
+            case SyncEntity.serviceRecord:
+              await _remote.upsertServiceRecords([payload]);
+            case SyncEntity.reminderRule:
+              await _remote.upsertReminderRules([payload]);
+          }
         }
         await _db.syncQueueDao.remove(item.id);
       } on Object catch (error) {
-        // Left queued deliberately. Whether this was a dead network or a row
-        // the server rejects, the next run tries again; `attempts` is what
-        // makes a permanently poisoned row visible rather than invisible.
+        // Left queued: the next run tries again, and `attempts` makes a row
+        // the server keeps rejecting visible.
         await _db.syncQueueDao.recordAttempt(item.id);
         debugPrint(
           'Sync push failed for ${item.entityType} ${item.entityId}: '
           '$error',
         );
-        return false;
+        // No connection: the rest would fail the same way. Anything else is
+        // about this row, and must not hold up the ones behind it.
+        if (isNetworkError(error)) return false;
+        allSent = false;
       }
     }
 
-    return true;
+    return allSent;
   }
 
-  /// Fetches remote changes and merges them under last-write-wins.
-  Future<bool> _pull(String householdId) async {
-    final since = await _db.syncQueueDao.lastPulledAt();
+  /// The row to send for a queued change, as it is now, tombstones included.
+  ///
+  /// Null when there is nothing to send: the row is gone, or its vehicle isn't
+  /// in [householdId] (a car kept on this device only).
+  Future<Map<String, dynamic>?> _currentPayload(
+    SyncEntity entity,
+    String id,
+    String householdId,
+  ) async {
+    Future<Vehicle?> vehicle(String id) => (_db.select(
+      _db.vehicles,
+    )..where((v) => v.id.equals(id))).getSingleOrNull();
 
-    // Captured before the fetch, never after: anything written remotely while
-    // this request was in flight must be caught by the next pull rather than
-    // skipped by a mark that has already moved past it.
-    final startedAt = _now().toUtc();
+    Future<bool> isShared(String vehicleId) async =>
+        (await vehicle(vehicleId))?.householdId == householdId;
 
-    final List<Map<String, dynamic>> rows;
+    switch (entity) {
+      case SyncEntity.vehicle:
+        final row = await vehicle(id);
+        if (row == null || row.householdId != householdId) return null;
+        return SyncPayloads.vehicleToRemote(row);
+      case SyncEntity.serviceRecord:
+        final row = await (_db.select(
+          _db.serviceRecords,
+        )..where((r) => r.id.equals(id))).getSingleOrNull();
+        if (row == null || !await isShared(row.vehicleId)) return null;
+        return SyncPayloads.serviceRecordToRemote(row);
+      case SyncEntity.reminderRule:
+        final row = await (_db.select(
+          _db.reminderRules,
+        )..where((r) => r.id.equals(id))).getSingleOrNull();
+        if (row == null || !await isShared(row.vehicleId)) return null;
+        return SyncPayloads.reminderRuleToRemote(row);
+    }
+  }
+
+  /// The household's rows, or null if they couldn't be fetched.
+  Future<List<Map<String, dynamic>>?> _fetch(String householdId) async {
     try {
-      rows = await _remote.fetchChangedSince(
-        householdId: householdId,
-        since: since,
-      );
+      return await _remote.fetchHousehold(householdId);
     } on Object catch (error) {
       debugPrint('Sync pull failed: $error');
-      return false;
+      return null;
     }
+  }
+
+  /// Merges [rows] under last-write-wins. Returns whether all were readable.
+  Future<bool> _merge(List<Map<String, dynamic>> rows) async {
+    var allMerged = true;
 
     // Vehicles first: a service record arriving before its vehicle would
     // violate the local foreign key.
@@ -187,12 +227,19 @@ class SyncService {
 
     await _db.transaction(() async {
       for (final row in ordered) {
-        await _applyRemoteRow(row);
+        // One unreadable row must not cost the household the others.
+        try {
+          await _applyRemoteRow(row);
+        } on Object catch (error) {
+          debugPrint(
+            'Sync could not merge ${row['_entity']} ${row['id']}: $error',
+          );
+          allMerged = false;
+        }
       }
     });
 
-    await _db.syncQueueDao.setLastPulledAt(startedAt);
-    return true;
+    return allMerged;
   }
 
   /// Applies one remote row, if it is newer than what is already here.

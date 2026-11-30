@@ -3,9 +3,10 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ourgarage/data/local/database.dart';
 import 'package:ourgarage/data/models/service_type.dart';
+import 'package:ourgarage/data/repositories/vehicle_repository.dart';
 import 'package:ourgarage/data/sync/sync_payloads.dart';
 import 'package:ourgarage/data/sync/sync_service.dart';
-
+import 'package:ourgarage/features/household/household_migration_service.dart';
 import 'package:ourgarage/services/remote_garage.dart';
 
 import '../../support/fake_remote_garage.dart';
@@ -23,22 +24,10 @@ void main() {
   late FakeRemoteGarage remote;
   late SyncService sync;
 
-  /// Advances a second per read, starting before any fixture data.
-  ///
-  /// A frozen clock would set the pull high-water mark to the same instant as
-  /// the rows under test, and the `updated_at > since` filter would then
-  /// correctly exclude them — hiding real behaviour behind a test artefact.
-  late DateTime clockNow;
-  DateTime clock() {
-    clockNow = clockNow.add(const Duration(seconds: 1));
-    return clockNow;
-  }
-
   setUp(() async {
     db = AppDatabase.forTesting(NativeDatabase.memory());
     remote = FakeRemoteGarage();
-    clockNow = DateTime.utc(2026, 6, 1, 11);
-    sync = SyncService(db: db, remote: remote, clock: clock);
+    sync = SyncService(db: db, remote: remote);
 
     await db.vehicleDao.insertVehicle(
       VehiclesCompanion.insert(
@@ -164,10 +153,9 @@ void main() {
     test(
       'a failed push leaves the entry queued and counts the attempt',
       () async {
-        remote.offline = true;
         await insertLocalRecord(id: 'record-1', at: _t0);
 
-        await runSync();
+        remote.failOn = 'upsertVehicles';
         await runSync();
 
         final pending = await db.syncQueueDao.pending();
@@ -339,17 +327,52 @@ void main() {
     });
   });
 
-  group('pull bookkeeping', () {
-    test('the high-water mark advances and limits the next fetch', () async {
+  group('pull', () {
+    test('an edit that reaches the server late is still seen', () async {
+      // A peer edited offline at t0 and only got signal after this device had
+      // already pulled. A cursor on updated_at would skip it forever.
+      await runSync();
+      await runSync();
+      remote.seedRemote(
+        'serviceRecord',
+        remoteRecord(id: 'late', updatedAt: _t0),
+      );
+
       await runSync();
 
-      // Compared as an instant: drift reads timestamps back in local time, so
-      // the same moment is a different DateTime object. Every last-write-wins
-      // comparison in the engine normalises to UTC for exactly this reason —
-      // without it, sync would resolve conflicts differently per timezone.
-      final mark = await db.syncQueueDao.lastPulledAt();
-      expect(mark!.toUtc(), clockNow.toUtc());
-      expect(mark.toUtc().isBefore(_t1), isTrue);
+      expect(await db.serviceRecordDao.getRecord('late'), isNotNull);
+    });
+
+    test('an unreadable row costs neither the others nor the push', () async {
+      await insertLocalRecord(id: 'mine', at: _t0);
+      remote.vehicles[_vehicleId] = {
+        ...SyncPayloads.vehicleToRemote(
+          (await db.vehicleDao.getVehicle(_vehicleId))!,
+        ),
+      };
+      remote
+        ..seedRemote('serviceRecord', {
+          ...remoteRecord(id: 'bad', updatedAt: _t1),
+          'updated_at': null,
+        })
+        ..seedRemote(
+          'serviceRecord',
+          remoteRecord(id: 'good', updatedAt: _t1),
+        );
+
+      expect(await runSync(), isFalse);
+
+      expect(await db.serviceRecordDao.getRecord('good'), isNotNull);
+      expect(remote.serviceRecords, contains('mine'));
+      expect(sync.status, SyncStatus.idle);
+    });
+
+    test('nothing is pushed over rows that could not be fetched', () async {
+      remote.failOn = 'fetchHousehold';
+
+      expect(await runSync(), isFalse);
+      expect(remote.vehicles, isEmpty);
+      expect(await db.syncQueueDao.pending(), hasLength(1));
     });
 
     test('a new vehicle from a peer arrives before its children', () async {
@@ -378,6 +401,149 @@ void main() {
 
       expect(await db.vehicleDao.getVehicle('peer-vehicle'), isNotNull);
       expect(await db.serviceRecordDao.getRecord('peer-record'), isNotNull);
+    });
+  });
+
+  group('sharing a garage', () {
+    late AppDatabase own;
+    late SyncService ownSync;
+    late VehicleRepository vehicles;
+
+    setUp(() {
+      own = AppDatabase.forTesting(NativeDatabase.memory());
+      ownSync = SyncService(db: own, remote: remote);
+      vehicles = VehicleRepository(own.vehicleDao);
+    });
+
+    tearDown(() async {
+      await ownSync.dispose();
+      await own.close();
+    });
+
+    Future<void> log(String id, String vehicleId) =>
+        own.serviceRecordDao.insertRecord(
+          ServiceRecordsCompanion.insert(
+            id: id,
+            vehicleId: vehicleId,
+            performedAt: _t0,
+            type: ServiceType.oilChange.name,
+            createdAt: _t0,
+            updatedAt: _t0,
+          ),
+        );
+
+    Future<void> share() => HouseholdMigrationService(
+      vehicleDao: own.vehicleDao,
+      serviceRecordDao: own.serviceRecordDao,
+      reminderRuleDao: own.reminderRuleDao,
+      remote: remote,
+    ).migrate(householdId: _householdId, userId: 'owner');
+
+    test('rows queued before sharing do not hold up later changes', () async {
+      final civic = await vehicles.createVehicle(
+        nickname: 'Civic',
+        odometerUnit: 'mi',
+      );
+      await share();
+      await log('after-share', civic);
+
+      expect(await ownSync.sync(householdId: _householdId), isTrue);
+
+      expect(remote.serviceRecords, contains('after-share'));
+      expect(remote.vehicles[civic]?['household_id'], _householdId);
+      expect(await own.syncQueueDao.pending(), isEmpty);
+    });
+
+    test('a car added after sharing joins the household', () async {
+      await vehicles.createVehicle(nickname: 'Civic', odometerUnit: 'mi');
+      await share();
+
+      // Offline and before any sync: the shared car alone says which
+      // household this is.
+      final truck = await vehicles.createVehicle(
+        nickname: 'Truck',
+        odometerUnit: 'mi',
+      );
+      await log('truck-service', truck);
+      // Re-queues the vehicle behind its own record.
+      await vehicles.updateOdometer(truck, 500);
+
+      expect(await ownSync.sync(householdId: _householdId), isTrue);
+      expect(remote.vehicles[truck]?['household_id'], _householdId);
+      expect(remote.serviceRecords, contains('truck-service'));
+    });
+
+    test(
+      'a member with no car of their own adds one to the household',
+      () async {
+        await ownSync.sync(householdId: _householdId);
+
+        final id = await vehicles.createVehicle(
+          nickname: 'Wagon',
+          odometerUnit: 'km',
+        );
+        await ownSync.sync(householdId: _householdId);
+
+        expect(remote.vehicles[id]?['household_id'], _householdId);
+      },
+    );
+
+    test('a car without a household stays on this device', () async {
+      final id = await vehicles.createVehicle(
+        nickname: 'Mine',
+        odometerUnit: 'mi',
+      );
+      await log('mine', id);
+
+      expect(await ownSync.sync(householdId: _householdId), isTrue);
+      expect(remote.vehicles, isEmpty);
+      expect(remote.serviceRecords, isEmpty);
+      expect(await own.syncQueueDao.pending(), isEmpty);
+
+      // Nothing was lost by not sending it: sharing uploads all of it.
+      await share();
+      expect(remote.vehicles, contains(id));
+      expect(remote.serviceRecords, contains('mine'));
+    });
+
+    test('a row that went stale in the queue does not overwrite a newer '
+        'edit', () async {
+      final civic = await vehicles.createVehicle(
+        nickname: 'Civic',
+        odometerUnit: 'mi',
+      );
+      await share();
+      // Still queued from before sharing, while a peer moves on.
+      remote.seedRemote('vehicle', {
+        ...remote.vehicles[civic]!,
+        'odometer': 9000,
+        'updated_at': DateTime.now()
+            .add(const Duration(minutes: 5))
+            .toUtc()
+            .toIso8601String(),
+      });
+
+      await ownSync.sync(householdId: _householdId);
+
+      expect(remote.vehicles[civic]?['odometer'], 9000);
+      expect((await own.vehicleDao.getVehicle(civic))?.odometer, 9000);
+    });
+
+    test('a row the server rejects does not hold up the rest', () async {
+      final civic = await vehicles.createVehicle(
+        nickname: 'Civic',
+        odometerUnit: 'mi',
+      );
+      await share();
+      await log('behind', civic);
+      remote.failOn = 'upsertVehicles';
+
+      expect(await ownSync.sync(householdId: _householdId), isFalse);
+      expect(remote.serviceRecords, contains('behind'));
+      expect(await own.syncQueueDao.pending(), hasLength(1));
+
+      expect(await ownSync.sync(householdId: _householdId), isTrue);
+      expect(await own.syncQueueDao.pending(), isEmpty);
     });
   });
 

@@ -85,18 +85,15 @@ class JoinHouseholdService {
     final householdId = await _households.joinWithCode(code);
 
     // Anything queued before joining describes a row that belongs to nobody's
-    // household. Pushing it now would upload the local garage regardless of
-    // what the user chose — with a null household_id, so it would land
-    // unreachable and, worse, overwrite a just-uploaded row's household_id
-    // back to null. The queue is dropped and rebuilt from the decision below.
+    // household, so it has nowhere to go. The upload, if chosen, sends the
+    // local garage in full.
     await _syncQueue.clear();
 
     // A joiner who already bought premium extends it to the household they
     // joined. Before the sync, so the pull below caches the result.
     await _households.claimPremium();
 
-    // A full pull: lastPulledAt is null for a device that has never synced
-    // this household, so this fetches everything the household already has.
+    // Brings down everything the household already has.
     await _sync.sync(householdId: householdId);
 
     return JoinOutcome(

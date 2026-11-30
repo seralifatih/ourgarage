@@ -158,7 +158,8 @@ class SyncQueue extends Table {
   /// be resurrected by a peer that never heard about it.
   TextColumn get operation => text()();
 
-  /// The row as it will be sent, JSON-encoded.
+  /// The row when it was queued, JSON-encoded. Sync sends the row as it is at
+  /// push time instead; see `SyncService`.
   TextColumn get payload => text()();
 
   DateTimeColumn get createdAt => dateTime()();
@@ -171,6 +172,9 @@ class SyncQueue extends Table {
 }
 
 /// Single-row bookkeeping for the pull side.
+///
+/// No longer read or written: pulls fetch the whole household (see
+/// `SyncService`). Kept so dropping it doesn't need a schema migration.
 class SyncStates extends Table {
   IntColumn get id => integer()();
 

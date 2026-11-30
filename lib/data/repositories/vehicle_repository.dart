@@ -22,7 +22,14 @@ class VehicleRepository {
   /// Number of vehicles counting against the free-tier limit.
   Future<int> countActiveVehicles() => _dao.countActiveVehicles();
 
+  /// Whether a vehicle created now joins a household. See [createVehicle].
+  Future<bool> newVehiclesAreShared() async =>
+      await _dao.localHouseholdId() != null;
+
   /// Creates a vehicle, assigning it a v4 uuid and the creation timestamps.
+  ///
+  /// On a device that is in a household the vehicle joins it: a household
+  /// shares one garage, so a car added to it is everyone's.
   ///
   /// Returns the id of the new vehicle.
   Future<String> createVehicle({
@@ -50,7 +57,7 @@ class VehicleRepository {
         odometer: Value(odometer),
         // A starting odometer above zero is a real reading, so timestamp it.
         odometerUpdatedAt: Value(odometer > 0 ? now : null),
-        householdId: Value(householdId),
+        householdId: Value(householdId ?? await _dao.localHouseholdId()),
         createdAt: now,
         updatedAt: now,
       ),

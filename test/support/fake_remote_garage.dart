@@ -6,9 +6,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 /// An in-memory [RemoteGarage] that behaves like the real tables.
 ///
-/// It enforces the two things that make upload ordering matter, so a bug in
-/// the migration surfaces here rather than only against a live database:
+/// It enforces the things the server does, so a bug in the migration or the
+/// sync surfaces here rather than only against a live database:
 ///
+///  * a vehicle without a household is rejected (`household_id` is NOT NULL);
 ///  * a service record or reminder rule whose vehicle is absent is rejected,
 ///    mirroring the foreign key;
 ///  * rows are keyed by id, so an upsert of an existing id replaces rather
@@ -61,17 +62,8 @@ class FakeRemoteGarage implements RemoteGarage {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> fetchChangedSince({
-    required String householdId,
-    required DateTime? since,
-  }) async {
-    _maybeFail('fetchChangedSince');
-
-    bool changed(Map<String, dynamic> row) {
-      if (since == null) return true;
-      final updatedAt = DateTime.parse(row['updated_at'] as String).toUtc();
-      return updatedAt.isAfter(since.toUtc());
-    }
+  Future<List<Map<String, dynamic>>> fetchHousehold(String householdId) async {
+    _maybeFail('fetchHousehold');
 
     final householdVehicleIds = vehicles.values
         .where((v) => v['household_id'] == householdId)
@@ -80,13 +72,13 @@ class FakeRemoteGarage implements RemoteGarage {
 
     return [
       for (final v in vehicles.values)
-        if (v['household_id'] == householdId && changed(v))
+        if (v['household_id'] == householdId)
           {...v, '_entity': 'vehicle'},
       for (final r in serviceRecords.values)
-        if (householdVehicleIds.contains(r['vehicle_id']) && changed(r))
+        if (householdVehicleIds.contains(r['vehicle_id']))
           {...r, '_entity': 'serviceRecord'},
       for (final r in reminderRules.values)
-        if (householdVehicleIds.contains(r['vehicle_id']) && changed(r))
+        if (householdVehicleIds.contains(r['vehicle_id']))
           {...r, '_entity': 'reminderRule'},
     ];
   }
@@ -95,6 +87,9 @@ class FakeRemoteGarage implements RemoteGarage {
   Future<void> upsertVehicles(List<Map<String, dynamic>> rows) async {
     _maybeFail('upsertVehicles');
     for (final row in rows) {
+      if (row['household_id'] == null) {
+        throw StateError('vehicles.household_id is NOT NULL');
+      }
       vehicles[row['id'] as String] = row;
     }
   }
