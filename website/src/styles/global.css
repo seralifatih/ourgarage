@@ -52,6 +52,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; max-width: 980px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; text-decoration: none; }
 .brand img { border-radius: 8px; }
+.header-inner nav { display: flex; gap: 16px; }
 nav a { color: var(--text); text-decoration: none; font-weight: 600; }
 nav a:hover { color: var(--accent); }
 
