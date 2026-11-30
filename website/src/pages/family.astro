@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { appStoreUrl } from '../site';
+import { qrSvgFor } from '../lib/qr';
+
+const store = appStoreUrl('landing-family');
+const qrSvg = await qrSvgFor(store);
+
+// Plain text, rendered on the page and in the FAQPage JSON-LD from the same
+// source. Every answer describes what the app does; check lib/features/household
+// and lib/data/sync in the app before changing one.
+const faq = [
+  {
+    q: 'Does every member need an account?',
+    a: 'Only for sharing. The person who shares the garage and each person who joins it sign in with Apple on their own device. If you track cars on your own phone and never share, you need no account at all.',
+  },
+  {
+    q: 'Does everyone have to pay?',
+    a: 'No. One Premium purchase covers everyone in the household, and joining is free. Premium stays with the household as long as the person who bought it is still a member and, for the annual plan, the subscription is active.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Cars, reminders and service history are stored on your phone, so you can look things up and log a service with no signal. You need a connection to sign in, buy Premium, invite someone, join a household, or exchange changes with the other members.',
+  },
+  {
+    q: 'Is there an Android version?',
+    a: 'No. OurGarage is currently available for iPhone, on the App Store.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title="Car Maintenance Tracker for Families | OurGarage"
+  description="One garage for every driver in the household, with shared reminders and service history. One car is free; one Premium purchase covers everyone."
+  path="/family/"
+  jsonLd={jsonLd}
+>
+  <section class="hero wrap wide">
+    <div class="hero-grid">
+      <div>
+        <h1>Car Maintenance Tracker for Families</h1>
+        <p class="lede">OurGarage keeps your household's cars, reminders and service history in one garage that every driver can see.</p>
+        <a class="badge-link" href={store} rel="noopener">
+          <img src="/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
+        </a>
+      </div>
+      <a class="qr-card" href={store} rel="noopener">
+        <span class="qr" aria-hidden="true" set:html={qrSvg} />
+        <span class="qr-caption">On your computer? Scan with your iPhone camera to get the app.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Several drivers, one person who remembers</h2>
+    <p>In many households the dates live in one person's head, or on paper in a glovebox. Everyone else drives the car without knowing when the oil was last changed or what's due next. So a service gets missed, or booked twice.</p>
+  </section>
+
+  <section class="wrap wide">
+    <h2>How it works</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>1. Add your cars</h3>
+        <p>Give each car its own reminders, by date, by mileage, or both, and log the services you already know about.</p>
+      </div>
+      <div class="feature">
+        <h3>2. Invite your household</h3>
+        <p>With Premium, open a car's menu, choose Share with household and sign in with Apple. You become the household's owner and send each driver a one-time code. They sign in with Apple to join.</p>
+      </div>
+      <div class="feature">
+        <h3>3. Share the same garage</h3>
+        <p>Everyone who joins sees the same reminders and service history for your household's cars, on their own phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <h2>Who it's for</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Couples</h3>
+        <p>You both drive the car, so you both see what's due and what's been done.</p>
+      </div>
+      <div class="feature">
+        <h3>Families with several cars</h3>
+        <p>Each car has its own odometer, reminders and history, all in one garage.</p>
+      </div>
+      <div class="feature">
+        <h3>Parents of a new driver</h3>
+        <p>Keep an eye on your teen's car: what's due next, and which services have been logged.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wide">
+    <h2>What it costs</h2>
+    <p>One car is free, with unlimited reminders and service records. Premium adds unlimited cars and household sharing for $9.99 once (lifetime) or $4.99 a year. One purchase covers the whole household. Prices are in US dollars; the App Store shows your local price.</p>
+  </section>
+
+  <section class="wrap wide faq">
+    <h2>Common questions</h2>
+    <dl>
+      {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+    </dl>
+    <aside class="cta" aria-label="Get the app">
+      <img src="/icon-96.png" width="48" height="48" alt="" loading="lazy">
+      <div>
+        <p class="cta-title">Start with one car</p>
+        <p class="cta-body">It's free and needs no account. Add Premium when you want more cars or want to share the garage.</p>
+        <a class="cta-btn" href={store} rel="noopener">Download on the App Store</a>
+      </div>
+    </aside>
+  </section>
+</Base>

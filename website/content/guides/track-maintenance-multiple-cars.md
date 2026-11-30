@@ -3,7 +3,7 @@ title: "How to Track Maintenance for Multiple Cars"
 meta_title: "How to Track Maintenance for Multiple Cars"
 description: "Keeping two, three or more cars on schedule: one system for every vehicle, separate intervals per car, staggered services and a clear owner for each."
 publish_date: 2026-11-28
-updated_date: 2026-11-29
+updated_date: 2026-11-30
 tldr:
   - "To track maintenance for multiple cars, keep every car in one system with its own intervals, history and odometer."
   - "Set up each car's reminders from its own owner's manual."
@@ -97,7 +97,7 @@ Once a month, ten minutes for all your cars:
 
 ## Doing this in OurGarage
 
-OurGarage keeps every car in one garage with its own reminders, history and odometer, and reminds you to update the odometer when a car has mileage-based reminders. More than one car is part of Premium, and so is household sharing, so everyone who drives the cars sees the same garage. The free version covers one car if you want to try it first.
+OurGarage keeps every car in one garage with its own reminders, history and odometer, and reminds you to update the odometer when a car has mileage-based reminders. More than one car is part of Premium, and so is household sharing, so everyone who drives the cars sees the same garage. The free version covers one car if you want to try it first. If several people drive your cars, see [how OurGarage works for families](/family/).
 
 <figure class="fig fig-shot">
   <img src="/shots/01_garage.webp" width="440" height="957" alt="OurGarage garage screen with three household cars, each led by its next reminder: 320 mi to oil change, 5 days to tire rotation, inspection overdue by 31 days" loading="lazy" decoding="async">

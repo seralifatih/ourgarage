@@ -115,7 +115,7 @@ h3 { font-size: 20px; margin: 28px 0 8px; }
 .badge-link img { height: 54px; width: auto; display: block; }
 .features { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 32px 0; }
 .feature { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; }
-.feature h2 { font-size: 18px; margin: 0 0 6px; }
+.feature h2, .feature h3 { font-size: 18px; margin: 0 0 6px; }
 .feature p { margin: 0; font-size: 16px; color: var(--muted); }
 .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 12px; scroll-snap-type: x mandatory; }
 .shots img { width: 220px; flex: none; border-radius: 18px; border: 1px solid var(--border); scroll-snap-align: start; }

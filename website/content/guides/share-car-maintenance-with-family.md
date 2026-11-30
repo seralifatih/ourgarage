@@ -3,7 +3,7 @@ title: "How to Share Car Maintenance With Your Family"
 meta_title: "Sharing Car Maintenance With Family: A Simple System"
 description: "When several people drive one car, maintenance slips. How to split the jobs, keep one shared record, and make sure reminders reach everyone."
 publish_date: 2026-11-23
-updated_date: 2026-11-29
+updated_date: 2026-11-30
 tldr:
   - "Sharing car maintenance with family works best with one record per car that every driver can see and update."
   - "Give each car one person who books its services."
@@ -103,7 +103,7 @@ If several people will drive on a trip, do the pre-trip checks together or agree
 
 We built OurGarage for exactly this situation. Each household shares one garage: the same cars, the same service history and the same reminders on everyone's phone. When one person logs an oil change, it shows up for everyone. Once you've shared a car (its menu → Share with household), you invite people with a one-time code from Settings → Household. Sign-in uses Sign in with Apple only, at the moment you choose to share.
 
-The free version covers one car with unlimited records and reminders on one phone. Household sharing and additional cars are part of Premium, and one purchase covers the whole household, so nobody else has to pay. Premium also adds cost totals and export.
+The free version covers one car with unlimited records and reminders on one phone. Household sharing and additional cars are part of Premium, and one purchase covers the whole household, so nobody else has to pay. Premium also adds cost totals and export. For the setup steps and prices in one place, see our page on using OurGarage as a [car maintenance tracker for families](/family/).
 
 <figure class="fig fig-shot">
   <img src="/shots/01_garage.webp" width="440" height="957" alt="OurGarage garage screen with three household cars, each led by its next reminder: 320 mi to oil change, 5 days to tire rotation, inspection overdue by 31 days" loading="lazy" decoding="async">

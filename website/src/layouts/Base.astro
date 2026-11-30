@@ -46,6 +46,7 @@ const ogImage = `${SITE_URL}/og.png`;
   {publishedTime && <meta property="article:published_time" content={publishedTime}>}
   {modifiedTime && <meta property="article:modified_time" content={modifiedTime}>}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
 
   {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj).replaceAll('<', String.fromCharCode(92) + 'u003c')} />)}
 </head>

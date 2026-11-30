@@ -1,23 +1,16 @@
 ---
-import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
 import { getGuides, guideUrl } from '../lib/guides';
+import { qrSvgFor } from '../lib/qr';
 import { SITE_URL, APP_STORE_ID, appStoreUrl } from '../site';
 
 const guides = (await getGuides()).slice(0, 6);
 const store = appStoreUrl('seo-home');
 
-// Desktop visitors can't install from their computer, so the hero offers a QR
-// code to scan with their iPhone. Generated at build time as inline SVG (no
-// request, no third-party service), with its own campaign token so scans show
-// up separately from badge taps in App Analytics.
+// The hero QR has its own campaign token, so scans show up separately from
+// badge taps in App Analytics.
 const qrUrl = appStoreUrl('seo-home-qr');
-const qrSvg = await QRCode.toString(qrUrl, {
-    type: 'svg',
-    errorCorrectionLevel: 'M',
-    margin: 2, // quiet zone; the card's padding adds more
-    color: { dark: '#16201f', light: '#ffffff' },
-});
+const qrSvg = await qrSvgFor(qrUrl);
 
 const jsonLd = [
   {
@@ -39,16 +32,16 @@ const jsonLd = [
 ];
 ---
 <Base
-  title="OurGarage: Car Maintenance Reminders for Your Household"
-  description="Oil change and service reminders by date or mileage, a service history that stays on your phone, and one shared garage for everyone who drives the car."
+  title="OurGarage: Car Maintenance Reminder App for Your Household"
+  description="Car maintenance reminders by date or mileage, plus a full service history. Free for one car; Premium adds more cars and household sharing."
   path="/"
   jsonLd={jsonLd}
 >
   <section class="hero wrap wide">
     <div class="hero-grid">
       <div>
-        <h1>Know what your car needs before it becomes a problem</h1>
-        <p class="lede">OurGarage reminds you about oil changes, tire rotations and every other service by date, by mileage, or both. Every service you log builds a history you can keep, export or hand to the next owner.</p>
+        <h1>The car maintenance reminder app your whole household can share</h1>
+        <p class="lede">OurGarage is a car maintenance reminder app for iPhone. It tells you when oil changes, tire rotations and every other service are due by date, by mileage, or both. Every service you log builds a history you can keep, export or hand to the next owner.</p>
         <a class="badge-link" href={store} rel="noopener">
           <img src="/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
         </a>
@@ -75,7 +68,7 @@ const jsonLd = [
       </div>
       <div class="feature">
         <h2>One garage for the household</h2>
-        <p>Invite the people who drive your cars with a one-time code. When one person logs an oil change, everyone sees it, and one Premium purchase covers the whole household.</p>
+        <p>Invite the people who drive your cars with a one-time code. When one person logs an oil change, everyone sees it, and one Premium purchase covers the whole household. <a href="/family/">For families</a></p>
       </div>
       <div class="feature">
         <h2>Free for one car</h2>
