@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ourgarage/data/local/database.dart';
 import 'package:ourgarage/data/models/service_type.dart';
@@ -332,9 +333,45 @@ void main() {
         expect(find.text('Update odometer'), findsNothing);
         expect(find.text('Due in 5500 mi'), findsOneWidget);
         expect(
-          notifications.cancelAllCount,
+          notifications.pendingQueryCount,
           greaterThan(0),
           reason: 'scheduled notifications are rebuilt from the new reading',
+        );
+
+        await _drainPendingTimers(tester);
+      });
+
+      testWidgets('a reading close to a distance reminder says so here, '
+          'without a notification', (tester) async {
+        // Alerts already given are remembered in preferences, which would
+        // otherwise carry over from earlier tests on the same rule.
+        SharedPreferences.setMockInitialValues({});
+        final notifications = FakeNotificationPlugin();
+        await insertVehicle(odometer: 12500, unit: 'mi');
+        // Due at 10000 + 8000 = 18000; approaching inside 500 mi.
+        await insertRule(
+          id: 'r1',
+          intervalDistance: 8000,
+          lastDoneOdometer: 10000,
+        );
+        await _pumpDetail(tester, notifications: notifications);
+
+        await enterReading(tester, '17700');
+        // The save and the claim each take database round trips; the snack
+        // bar shows for four seconds, so look for it between short pumps.
+        final message = find.text('Blue Civic: 300 mi to oil change');
+        for (var i = 0; i < 20 && message.evaluate().isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await _settle(tester, frames: 2);
+        }
+
+        expect(message, findsOneWidget);
+        expect(
+          notifications.shown,
+          isEmpty,
+          reason: 'whoever typed it is looking at the app already',
         );
 
         await _drainPendingTimers(tester);

@@ -1579,6 +1579,17 @@ class $ReminderRulesTable extends ReminderRules
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _distanceBaselineMeta = const VerificationMeta(
+    'distanceBaseline',
+  );
+  @override
+  late final GeneratedColumn<int> distanceBaseline = GeneratedColumn<int>(
+    'distance_baseline',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _isActiveMeta = const VerificationMeta(
     'isActive',
   );
@@ -1637,6 +1648,7 @@ class $ReminderRulesTable extends ReminderRules
     intervalDistance,
     lastDoneAt,
     lastDoneOdometer,
+    distanceBaseline,
     isActive,
     createdAt,
     updatedAt,
@@ -1720,6 +1732,15 @@ class $ReminderRulesTable extends ReminderRules
         ),
       );
     }
+    if (data.containsKey('distance_baseline')) {
+      context.handle(
+        _distanceBaselineMeta,
+        distanceBaseline.isAcceptableOrUnknown(
+          data['distance_baseline']!,
+          _distanceBaselineMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_active')) {
       context.handle(
         _isActiveMeta,
@@ -1789,6 +1810,10 @@ class $ReminderRulesTable extends ReminderRules
         DriftSqlType.int,
         data['${effectivePrefix}last_done_odometer'],
       ),
+      distanceBaseline: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}distance_baseline'],
+      ),
       isActive: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_active'],
@@ -1823,6 +1848,13 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
   final int? intervalDistance;
   final DateTime? lastDoneAt;
   final int? lastDoneOdometer;
+
+  /// The odometer the distance interval counts from until the rule is first
+  /// done: the vehicle's reading when the rule was created (or got a distance
+  /// interval). [lastDoneOdometer] takes over once it is set. Without this a
+  /// never-completed distance rule has nothing to count from and never comes
+  /// due.
+  final int? distanceBaseline;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -1836,6 +1868,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
     this.intervalDistance,
     this.lastDoneAt,
     this.lastDoneOdometer,
+    this.distanceBaseline,
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
@@ -1861,6 +1894,9 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
     }
     if (!nullToAbsent || lastDoneOdometer != null) {
       map['last_done_odometer'] = Variable<int>(lastDoneOdometer);
+    }
+    if (!nullToAbsent || distanceBaseline != null) {
+      map['distance_baseline'] = Variable<int>(distanceBaseline);
     }
     map['is_active'] = Variable<bool>(isActive);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -1891,6 +1927,9 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
       lastDoneOdometer: lastDoneOdometer == null && nullToAbsent
           ? const Value.absent()
           : Value(lastDoneOdometer),
+      distanceBaseline: distanceBaseline == null && nullToAbsent
+          ? const Value.absent()
+          : Value(distanceBaseline),
       isActive: Value(isActive),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -1914,6 +1953,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
       intervalDistance: serializer.fromJson<int?>(json['intervalDistance']),
       lastDoneAt: serializer.fromJson<DateTime?>(json['lastDoneAt']),
       lastDoneOdometer: serializer.fromJson<int?>(json['lastDoneOdometer']),
+      distanceBaseline: serializer.fromJson<int?>(json['distanceBaseline']),
       isActive: serializer.fromJson<bool>(json['isActive']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -1932,6 +1972,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
       'intervalDistance': serializer.toJson<int?>(intervalDistance),
       'lastDoneAt': serializer.toJson<DateTime?>(lastDoneAt),
       'lastDoneOdometer': serializer.toJson<int?>(lastDoneOdometer),
+      'distanceBaseline': serializer.toJson<int?>(distanceBaseline),
       'isActive': serializer.toJson<bool>(isActive),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -1948,6 +1989,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
     Value<int?> intervalDistance = const Value.absent(),
     Value<DateTime?> lastDoneAt = const Value.absent(),
     Value<int?> lastDoneOdometer = const Value.absent(),
+    Value<int?> distanceBaseline = const Value.absent(),
     bool? isActive,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -1969,6 +2011,9 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
     lastDoneOdometer: lastDoneOdometer.present
         ? lastDoneOdometer.value
         : this.lastDoneOdometer,
+    distanceBaseline: distanceBaseline.present
+        ? distanceBaseline.value
+        : this.distanceBaseline,
     isActive: isActive ?? this.isActive,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1994,6 +2039,9 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
       lastDoneOdometer: data.lastDoneOdometer.present
           ? data.lastDoneOdometer.value
           : this.lastDoneOdometer,
+      distanceBaseline: data.distanceBaseline.present
+          ? data.distanceBaseline.value
+          : this.distanceBaseline,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -2012,6 +2060,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
           ..write('intervalDistance: $intervalDistance, ')
           ..write('lastDoneAt: $lastDoneAt, ')
           ..write('lastDoneOdometer: $lastDoneOdometer, ')
+          ..write('distanceBaseline: $distanceBaseline, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2030,6 +2079,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
     intervalDistance,
     lastDoneAt,
     lastDoneOdometer,
+    distanceBaseline,
     isActive,
     createdAt,
     updatedAt,
@@ -2047,6 +2097,7 @@ class ReminderRule extends DataClass implements Insertable<ReminderRule> {
           other.intervalDistance == this.intervalDistance &&
           other.lastDoneAt == this.lastDoneAt &&
           other.lastDoneOdometer == this.lastDoneOdometer &&
+          other.distanceBaseline == this.distanceBaseline &&
           other.isActive == this.isActive &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -2062,6 +2113,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
   final Value<int?> intervalDistance;
   final Value<DateTime?> lastDoneAt;
   final Value<int?> lastDoneOdometer;
+  final Value<int?> distanceBaseline;
   final Value<bool> isActive;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -2076,6 +2128,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
     this.intervalDistance = const Value.absent(),
     this.lastDoneAt = const Value.absent(),
     this.lastDoneOdometer = const Value.absent(),
+    this.distanceBaseline = const Value.absent(),
     this.isActive = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -2091,6 +2144,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
     this.intervalDistance = const Value.absent(),
     this.lastDoneAt = const Value.absent(),
     this.lastDoneOdometer = const Value.absent(),
+    this.distanceBaseline = const Value.absent(),
     this.isActive = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -2110,6 +2164,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
     Expression<int>? intervalDistance,
     Expression<DateTime>? lastDoneAt,
     Expression<int>? lastDoneOdometer,
+    Expression<int>? distanceBaseline,
     Expression<bool>? isActive,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -2125,6 +2180,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
       if (intervalDistance != null) 'interval_distance': intervalDistance,
       if (lastDoneAt != null) 'last_done_at': lastDoneAt,
       if (lastDoneOdometer != null) 'last_done_odometer': lastDoneOdometer,
+      if (distanceBaseline != null) 'distance_baseline': distanceBaseline,
       if (isActive != null) 'is_active': isActive,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -2142,6 +2198,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
     Value<int?>? intervalDistance,
     Value<DateTime?>? lastDoneAt,
     Value<int?>? lastDoneOdometer,
+    Value<int?>? distanceBaseline,
     Value<bool>? isActive,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -2157,6 +2214,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
       intervalDistance: intervalDistance ?? this.intervalDistance,
       lastDoneAt: lastDoneAt ?? this.lastDoneAt,
       lastDoneOdometer: lastDoneOdometer ?? this.lastDoneOdometer,
+      distanceBaseline: distanceBaseline ?? this.distanceBaseline,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -2192,6 +2250,9 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
     if (lastDoneOdometer.present) {
       map['last_done_odometer'] = Variable<int>(lastDoneOdometer.value);
     }
+    if (distanceBaseline.present) {
+      map['distance_baseline'] = Variable<int>(distanceBaseline.value);
+    }
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
     }
@@ -2221,6 +2282,7 @@ class ReminderRulesCompanion extends UpdateCompanion<ReminderRule> {
           ..write('intervalDistance: $intervalDistance, ')
           ..write('lastDoneAt: $lastDoneAt, ')
           ..write('lastDoneOdometer: $lastDoneOdometer, ')
+          ..write('distanceBaseline: $distanceBaseline, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -2757,7 +2819,8 @@ class SyncQueueData extends DataClass implements Insertable<SyncQueueData> {
   /// be resurrected by a peer that never heard about it.
   final String operation;
 
-  /// The row as it will be sent, JSON-encoded.
+  /// The row when it was queued, JSON-encoded. Sync sends the row as it is at
+  /// push time instead; see `SyncService`.
   final String payload;
   final DateTime createdAt;
 
@@ -4306,6 +4369,7 @@ typedef $$ReminderRulesTableCreateCompanionBuilder =
       Value<int?> intervalDistance,
       Value<DateTime?> lastDoneAt,
       Value<int?> lastDoneOdometer,
+      Value<int?> distanceBaseline,
       Value<bool> isActive,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -4322,6 +4386,7 @@ typedef $$ReminderRulesTableUpdateCompanionBuilder =
       Value<int?> intervalDistance,
       Value<DateTime?> lastDoneAt,
       Value<int?> lastDoneOdometer,
+      Value<int?> distanceBaseline,
       Value<bool> isActive,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -4396,6 +4461,11 @@ class $$ReminderRulesTableFilterComposer
 
   ColumnFilters<int> get lastDoneOdometer => $composableBuilder(
     column: $table.lastDoneOdometer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get distanceBaseline => $composableBuilder(
+    column: $table.distanceBaseline,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4487,6 +4557,11 @@ class $$ReminderRulesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get distanceBaseline => $composableBuilder(
+    column: $table.distanceBaseline,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isActive => $composableBuilder(
     column: $table.isActive,
     builder: (column) => ColumnOrderings(column),
@@ -4571,6 +4646,11 @@ class $$ReminderRulesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get distanceBaseline => $composableBuilder(
+    column: $table.distanceBaseline,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get isActive =>
       $composableBuilder(column: $table.isActive, builder: (column) => column);
 
@@ -4643,6 +4723,7 @@ class $$ReminderRulesTableTableManager
                 Value<int?> intervalDistance = const Value.absent(),
                 Value<DateTime?> lastDoneAt = const Value.absent(),
                 Value<int?> lastDoneOdometer = const Value.absent(),
+                Value<int?> distanceBaseline = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -4657,6 +4738,7 @@ class $$ReminderRulesTableTableManager
                 intervalDistance: intervalDistance,
                 lastDoneAt: lastDoneAt,
                 lastDoneOdometer: lastDoneOdometer,
+                distanceBaseline: distanceBaseline,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -4673,6 +4755,7 @@ class $$ReminderRulesTableTableManager
                 Value<int?> intervalDistance = const Value.absent(),
                 Value<DateTime?> lastDoneAt = const Value.absent(),
                 Value<int?> lastDoneOdometer = const Value.absent(),
+                Value<int?> distanceBaseline = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -4687,6 +4770,7 @@ class $$ReminderRulesTableTableManager
                 intervalDistance: intervalDistance,
                 lastDoneAt: lastDoneAt,
                 lastDoneOdometer: lastDoneOdometer,
+                distanceBaseline: distanceBaseline,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,

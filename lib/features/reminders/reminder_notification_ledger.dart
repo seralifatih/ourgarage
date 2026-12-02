@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../services/notification_service.dart';
+import 'distance_alert_planner.dart';
 
 /// Where a rule's notifications stand: how many went unopened in a row, and
 /// whether it has gone quiet.
@@ -49,6 +50,9 @@ class ReminderNotificationLedger {
   final Future<SharedPreferences> Function() _preferences;
 
   static const String _keyPrefix = 'reminder_notifications.';
+
+  /// Distance alerts already given, per rule; see [claimDistanceAlert].
+  static const String _distancePrefix = 'distance_alerts.';
 
   /// Runs [action] against storage, or returns [fallback] if that fails.
   Future<T> _guarded<T>(
@@ -181,10 +185,46 @@ class ReminderNotificationLedger {
     });
   }
 
+  /// Records that [ruleId] reached [stage] in the cycle due at [dueOdometer],
+  /// and returns whether that is news on this device.
+  ///
+  /// True the first time a stage is reached in a cycle, and for passed
+  /// after approaching; false for anything already recorded, including an
+  /// earlier stage after a later one. A new [dueOdometer] (the service was
+  /// logged) starts over. When storage can't be reached this answers false:
+  /// a missed alert beats one repeated on every re-plan.
+  Future<bool> claimDistanceAlert(
+    String ruleId, {
+    required int dueOdometer,
+    required DistanceAlertStage stage,
+  }) {
+    return _guarded(false, (prefs) async {
+      final key = '$_distancePrefix$ruleId';
+      final raw = prefs.getString(key);
+      if (raw != null) {
+        try {
+          final stored = jsonDecode(raw) as Map<String, dynamic>;
+          if (stored['due'] == dueOdometer &&
+              (stored['stage'] as int) >= stage.index) {
+            return false;
+          }
+        } on Object {
+          // Unreadable: treat as nothing recorded.
+        }
+      }
+      await prefs.setString(
+        key,
+        jsonEncode({'due': dueOdometer, 'stage': stage.index}),
+      );
+      return true;
+    });
+  }
+
   /// Drops everything kept for [ruleId].
   Future<void> forget(String ruleId) {
     return _guarded<void>(null, (prefs) async {
       await prefs.remove('$_keyPrefix$ruleId');
+      await prefs.remove('$_distancePrefix$ruleId');
     });
   }
 
@@ -192,8 +232,13 @@ class ReminderNotificationLedger {
   Future<void> forgetAllExcept(Set<String> ruleIds) {
     return _guarded<void>(null, (prefs) async {
       for (final key in prefs.getKeys().toList()) {
-        if (!key.startsWith(_keyPrefix)) continue;
-        if (ruleIds.contains(key.substring(_keyPrefix.length))) continue;
+        final prefix = key.startsWith(_keyPrefix)
+            ? _keyPrefix
+            : key.startsWith(_distancePrefix)
+            ? _distancePrefix
+            : null;
+        if (prefix == null) continue;
+        if (ruleIds.contains(key.substring(prefix.length))) continue;
         await prefs.remove(key);
       }
     });

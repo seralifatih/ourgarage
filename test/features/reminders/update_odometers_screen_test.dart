@@ -225,9 +225,7 @@ void main() {
       await _drainPendingTimers(tester);
     });
 
-    testWidgets('Cancel saves nothing and stays on the screen', (
-      tester,
-    ) async {
+    testWidgets('Cancel saves nothing and stays on the screen', (tester) async {
       await insertVehicle(id: 'v1', nickname: 'Blue Civic', odometer: 128500);
       await insertVehicle(id: 'v2', nickname: 'Old Truck', odometer: 90000);
       await _pumpScreen(tester);
@@ -305,7 +303,7 @@ void main() {
         reason: 'a rule that counted from the typo counts from the fix',
       );
       expect(
-        plugin.cancelAllCount,
+        plugin.pendingQueryCount,
         greaterThan(0),
         reason: 'the notification schedule is rebuilt from the new reading',
       );

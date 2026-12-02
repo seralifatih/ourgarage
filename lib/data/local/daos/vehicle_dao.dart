@@ -121,7 +121,9 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
   /// number the car hasn't reached and never come due. Inactive rules are
   /// included so they are right when switched back on. Service records are
   /// history and are left alone. A reading at or above the stored one never
-  /// touches rules.
+  /// touches rules, except to give a distance rule that has nothing to count
+  /// from (created before the car's first reading) this one as its start.
+  /// The same clamp applies to a distance baseline above the corrected value.
   Future<bool> updateOdometer(String id, int value, DateTime now) {
     return transaction(() async {
       final existing = await getVehicle(id);
@@ -135,6 +137,7 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
         ),
       );
       await attachedDatabase.enqueueVehicle(id, SyncOperation.upsert, now);
+      await anchorDistanceRules(id, value, now);
 
       if (value >= existing.odometer) return true;
 
@@ -143,13 +146,19 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
                 (r) =>
                     r.vehicleId.equals(id) &
                     r.deletedAt.isNull() &
-                    r.lastDoneOdometer.isBiggerThanValue(value),
+                    (r.lastDoneOdometer.isBiggerThanValue(value) |
+                        r.distanceBaseline.isBiggerThanValue(value)),
               ))
               .get();
       for (final rule in stranded) {
         await (update(reminderRules)..where((r) => r.id.equals(rule.id))).write(
           ReminderRulesCompanion(
-            lastDoneOdometer: Value(value),
+            lastDoneOdometer: (rule.lastDoneOdometer ?? 0) > value
+                ? Value(value)
+                : const Value.absent(),
+            distanceBaseline: (rule.distanceBaseline ?? 0) > value
+                ? Value(value)
+                : const Value.absent(),
             updatedAt: Value(now),
           ),
         );
@@ -162,6 +171,41 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
       }
       return true;
     });
+  }
+
+  /// Gives [vehicleId]'s distance rules that have nothing to count from
+  /// (created before the car's first reading) [reading] as their start.
+  ///
+  /// Every path that records a reading calls this, inside its own
+  /// transaction: typing one in, and logging a service with a higher one.
+  Future<void> anchorDistanceRules(
+    String vehicleId,
+    int reading,
+    DateTime now,
+  ) async {
+    final unanchored =
+        await (select(reminderRules)..where(
+              (r) =>
+                  r.vehicleId.equals(vehicleId) &
+                  r.deletedAt.isNull() &
+                  r.intervalDistance.isNotNull() &
+                  r.lastDoneOdometer.isNull() &
+                  r.distanceBaseline.isNull(),
+            ))
+            .get();
+    for (final rule in unanchored) {
+      await (update(reminderRules)..where((r) => r.id.equals(rule.id))).write(
+        ReminderRulesCompanion(
+          distanceBaseline: Value(reading),
+          updatedAt: Value(now),
+        ),
+      );
+      await attachedDatabase.enqueueReminderRule(
+        rule.id,
+        SyncOperation.upsert,
+        now,
+      );
+    }
   }
 
   /// Number of vehicles that count against the free-tier limit.

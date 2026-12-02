@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ourgarage/features/reminders/distance_alert_planner.dart';
 import 'package:ourgarage/features/reminders/reminder_notification_ledger.dart';
 import 'package:ourgarage/features/reminders/reminder_notification_planner.dart';
 import 'package:ourgarage/services/notification_service.dart';
@@ -268,5 +269,68 @@ void main() {
     await broken.recordOpened('rule-1', now: DateTime(2026, 6, 15));
     await broken.recordAppOpened(now: DateTime(2026, 6, 15));
     expect(await broken.isMuted('rule-1', dueDate: due), isFalse);
+  });
+
+  group('distance alerts', () {
+    Future<bool> claim(
+      DistanceAlertStage stage, {
+      int dueOdometer = 50000,
+      String ruleId = 'rule-1',
+    }) => ledger.claimDistanceAlert(
+      ruleId,
+      dueOdometer: dueOdometer,
+      stage: stage,
+    );
+
+    test('each stage is news once per cycle', () async {
+      expect(await claim(DistanceAlertStage.approaching), isTrue);
+      expect(await claim(DistanceAlertStage.approaching), isFalse);
+
+      expect(await claim(DistanceAlertStage.passed), isTrue);
+      expect(await claim(DistanceAlertStage.passed), isFalse);
+    });
+
+    test('an earlier stage after a later one is not news', () async {
+      // Straight past due, then a downward correction.
+      expect(await claim(DistanceAlertStage.passed), isTrue);
+      expect(await claim(DistanceAlertStage.approaching), isFalse);
+    });
+
+    test('logging the service starts the cycle over', () async {
+      await claim(DistanceAlertStage.passed);
+
+      expect(
+        await claim(DistanceAlertStage.approaching, dueOdometer: 60000),
+        isTrue,
+      );
+    });
+
+    test('forgetting a rule drops its alerts too', () async {
+      await claim(DistanceAlertStage.approaching);
+      await claim(DistanceAlertStage.approaching, ruleId: 'rule-2');
+
+      await ledger.forgetAllExcept({'rule-2'});
+
+      expect(await claim(DistanceAlertStage.approaching), isTrue);
+      expect(
+        await claim(DistanceAlertStage.approaching, ruleId: 'rule-2'),
+        isFalse,
+      );
+    });
+
+    test('unreachable storage never says news', () async {
+      final broken = ReminderNotificationLedger(
+        preferences: () async => throw StateError('no storage'),
+      );
+
+      expect(
+        await broken.claimDistanceAlert(
+          'rule-1',
+          dueOdometer: 50000,
+          stage: DistanceAlertStage.passed,
+        ),
+        isFalse,
+      );
+    });
   });
 }

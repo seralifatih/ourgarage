@@ -39,8 +39,31 @@ class FakeNotificationPlugin implements NotificationPlugin {
     scheduledDates[id] = scheduledDate;
   }
 
+  /// Notifications shown immediately, by id, as (title, body).
+  final shown = <int, (String?, String?)>{};
+
   @override
-  Future<void> cancel(int id) async => cancelledIds.add(id);
+  Future<void> show({
+    required int id,
+    required NotificationDetails notificationDetails,
+    String? title,
+    String? body,
+    String? payload,
+  }) async {
+    shown[id] = (title, body);
+  }
+
+  @override
+  Future<void> cancel(int id) async {
+    cancelledIds.add(id);
+    // Like the platforms, cancelling also takes it off the screen.
+    shown.remove(id);
+  }
+
+  @override
+  Future<List<ActiveNotification>> getActiveNotifications() async => [
+    for (final id in shown.keys) ActiveNotification(id: id),
+  ];
 
   @override
   Future<void> cancelAll() async => cancelAllCount++;
@@ -49,8 +72,13 @@ class FakeNotificationPlugin implements NotificationPlugin {
   Future<NotificationAppLaunchDetails?>
   getNotificationAppLaunchDetails() async => null;
 
+  /// How often the pending list was read. Every full re-plan reads it first,
+  /// so screens can assert that one happened.
+  int pendingQueryCount = 0;
+
   @override
   Future<List<PendingNotificationRequest>> pendingNotificationRequests() {
+    pendingQueryCount++;
     return Future.value([
       for (final id in scheduledIds)
         PendingNotificationRequest(id, null, null, null),

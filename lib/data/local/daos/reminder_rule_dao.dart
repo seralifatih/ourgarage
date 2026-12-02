@@ -11,6 +11,16 @@ class ReminderRuleDao extends DatabaseAccessor<AppDatabase>
     with _$ReminderRuleDaoMixin {
   ReminderRuleDao(super.db);
 
+  /// [vehicleId]'s odometer, or null when none has ever been entered (a new
+  /// vehicle reads 0 until then, which is not a reading).
+  Future<int?> knownOdometer(String vehicleId) async {
+    final vehicle = await (attachedDatabase.select(
+      attachedDatabase.vehicles,
+    )..where((v) => v.id.equals(vehicleId))).getSingleOrNull();
+    if (vehicle == null || vehicle.odometerUpdatedAt == null) return null;
+    return vehicle.odometer;
+  }
+
   /// Live list of a vehicle's rules, active and inactive alike, oldest first.
   Stream<List<ReminderRule>> watchRulesForVehicle(String vehicleId) {
     return (select(reminderRules)

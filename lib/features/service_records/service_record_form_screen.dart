@@ -385,6 +385,16 @@ class _ServiceRecordFormState extends ConsumerState<_ServiceRecordForm> {
       currency: currency,
     );
 
+    // A higher reading on the record moved the odometer. The vehicle page
+    // this returns to shows where every reminder now stands, so the alerts
+    // it brought on are claimed quietly: this phone must not announce them
+    // later as if someone else had entered the reading.
+    try {
+      await scheduler.claimDistanceAlerts({widget.vehicle.id});
+    } catch (error) {
+      debugPrint('Distance alert check failed: $error');
+    }
+
     final reset = await _completeMatchingReminder(
       odometer: odometer,
       ruleRepository: rules,

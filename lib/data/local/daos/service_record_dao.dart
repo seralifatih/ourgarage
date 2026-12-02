@@ -155,6 +155,11 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
         SyncOperation.upsert,
         now,
       );
+      await attachedDatabase.vehicleDao.anchorDistanceRules(
+        vehicleId,
+        odometer,
+        now,
+      );
     });
   }
 }

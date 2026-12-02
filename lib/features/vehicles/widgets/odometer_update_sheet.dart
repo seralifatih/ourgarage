@@ -6,6 +6,7 @@ import '../../../data/local/database.dart';
 import '../../../data/repositories/providers.dart';
 import '../../reminders/odometer_nudge_provider.dart';
 import '../../reminders/reminder_notification_scheduler.dart';
+import '../../reminders/widgets/distance_alert_snack_bar.dart';
 import 'odometer_correction_dialog.dart';
 
 /// Bottom sheet for recording a fresh odometer reading.
@@ -168,6 +169,15 @@ class _OdometerUpdateSheetState extends ConsumerState<OdometerUpdateSheet> {
     }
 
     if (mounted) Navigator.of(context).pop();
+
+    // Claimed before the re-plan below, which would otherwise raise the same
+    // alert as a notification on this phone. Other members get that one.
+    try {
+      final alerts = await scheduler.claimDistanceAlerts({widget.vehicle.id});
+      showDistanceAlertSnackBar(messenger, alerts);
+    } catch (error, stack) {
+      debugPrint('Distance alert check failed: $error\n$stack');
+    }
 
     // On-screen statuses follow the vehicle stream by themselves; scheduled
     // notifications and the nudge don't, so they are rebuilt from the new

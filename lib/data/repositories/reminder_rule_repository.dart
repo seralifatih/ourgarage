@@ -64,6 +64,10 @@ class ReminderRuleRepository {
 
     final id = _uuid.v4();
     final now = _now();
+    // Counted from today's reading until the rule is first done.
+    final distanceBaseline = intervalDistance == null
+        ? null
+        : await _dao.knownOdometer(vehicleId);
 
     await _dao.insertRule(
       ReminderRulesCompanion.insert(
@@ -75,6 +79,7 @@ class ReminderRuleRepository {
         intervalDistance: Value(intervalDistance),
         lastDoneAt: Value(lastDoneAt),
         lastDoneOdometer: Value(lastDoneOdometer),
+        distanceBaseline: Value(distanceBaseline),
         isActive: Value(isActive),
         createdAt: now,
         updatedAt: now,
@@ -98,7 +103,10 @@ class ReminderRuleRepository {
     Value<int?> lastDoneOdometer = const Value.absent(),
     bool? isActive,
   }) async {
-    if (intervalMonths.present || intervalDistance.present) {
+    var distanceBaseline = const Value<int?>.absent();
+    if (intervalMonths.present ||
+        intervalDistance.present ||
+        lastDoneOdometer.present) {
       final existing = await _dao.getRule(id);
       if (existing == null) return false;
 
@@ -108,6 +116,22 @@ class ReminderRuleRepository {
             ? intervalDistance.value
             : existing.intervalDistance,
       );
+
+      // Starts from today's reading: a rule that only now counts distance
+      // (whatever an earlier distance interval left behind), and one whose
+      // last-done reading was just cleared, which would otherwise fall back
+      // to a baseline from before that service.
+      final distanceAdded =
+          intervalDistance.present &&
+          intervalDistance.value != null &&
+          existing.intervalDistance == null;
+      final lastDoneCleared =
+          lastDoneOdometer.present &&
+          lastDoneOdometer.value == null &&
+          existing.lastDoneOdometer != null;
+      if (distanceAdded || lastDoneCleared) {
+        distanceBaseline = Value(await _dao.knownOdometer(existing.vehicleId));
+      }
     }
 
     return _dao.updateRule(
@@ -119,6 +143,7 @@ class ReminderRuleRepository {
         intervalDistance: intervalDistance,
         lastDoneAt: lastDoneAt,
         lastDoneOdometer: lastDoneOdometer,
+        distanceBaseline: distanceBaseline,
         isActive: isActive == null ? const Value.absent() : Value(isActive),
         updatedAt: Value(_now()),
       ),
@@ -135,12 +160,27 @@ class ReminderRuleRepository {
   }
 
   /// Marks the rule as serviced, which re-bases the next due date/distance.
-  Future<bool> markRuleDone(String ruleId, DateTime doneAt, int? doneOdometer) {
+  ///
+  /// Without [doneOdometer] the distance counts from the vehicle's current
+  /// reading instead: the service just happened, and falling back to the
+  /// baseline from before it would leave the rule overdue.
+  Future<bool> markRuleDone(
+    String ruleId,
+    DateTime doneAt,
+    int? doneOdometer,
+  ) async {
+    var distanceBaseline = const Value<int?>.absent();
+    if (doneOdometer == null) {
+      final rule = await _dao.getRule(ruleId);
+      if (rule == null) return false;
+      distanceBaseline = Value(await _dao.knownOdometer(rule.vehicleId));
+    }
     return _dao.updateRule(
       ruleId,
       ReminderRulesCompanion(
         lastDoneAt: Value(doneAt),
         lastDoneOdometer: Value(doneOdometer),
+        distanceBaseline: distanceBaseline,
         updatedAt: Value(_now()),
       ),
     );

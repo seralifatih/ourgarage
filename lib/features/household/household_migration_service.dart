@@ -300,6 +300,11 @@ class HouseholdMigrationService {
       'interval_distance': r.intervalDistance,
       'last_done_at': _iso(r.lastDoneAt),
       'last_done_odometer': r.lastDoneOdometer,
+      // Always present, unlike in sync pushes: this upload is one batch, and
+      // PostgREST wants every row in a batch to carry the same keys. A null
+      // here never wipes a baseline already on the server: the
+      // reminder_rules_keep_distance_baseline trigger keeps it.
+      'distance_baseline': r.distanceBaseline,
       'is_active': r.isActive,
       'created_at': _iso(r.createdAt),
       'updated_at': _iso(r.updatedAt),

@@ -8,17 +8,15 @@ import 'reminder_engine.dart';
 extension ReminderRuleEngineInput on ReminderRule {
   /// This rule as engine input.
   ///
-  /// [distanceBaseline] falls back to [lastDoneOdometer]. There is no column
-  /// recording the odometer when the rule was created, so a distance rule that
-  /// has never been completed has no baseline and produces no distance figure
-  /// until it is first marked done.
+  /// The distance interval counts from [lastDoneOdometer] once the rule has
+  /// been done, and from the reading stored when it was created until then.
   ReminderRuleInput toEngineInput() {
     return ReminderRuleInput(
       createdAt: createdAt,
       intervalMonths: intervalMonths,
       intervalDistance: intervalDistance,
       lastDoneAt: lastDoneAt,
-      distanceBaseline: lastDoneOdometer,
+      distanceBaseline: lastDoneOdometer ?? distanceBaseline,
     );
   }
 }

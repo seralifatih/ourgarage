@@ -106,6 +106,15 @@ abstract interface class NotificationPlugin {
     String? payload,
   });
 
+  /// Shows a notification now.
+  Future<void> show({
+    required int id,
+    required NotificationDetails notificationDetails,
+    String? title,
+    String? body,
+    String? payload,
+  });
+
   Future<void> cancel(int id);
 
   Future<void> cancelAll();
@@ -118,6 +127,9 @@ abstract interface class NotificationPlugin {
   /// caps this list at 64 entries, so it is the only reliable way to check
   /// whether that limit is close during multi-vehicle testing.
   Future<List<PendingNotificationRequest>> pendingNotificationRequests();
+
+  /// Notifications delivered and still on screen.
+  Future<List<ActiveNotification>> getActiveNotifications();
 
   /// Asks iOS (or Android 13+) for permission. Null where inapplicable.
   Future<bool?> requestPermissions();
@@ -169,6 +181,23 @@ class FlutterLocalNotificationPlugin implements NotificationPlugin {
   }
 
   @override
+  Future<void> show({
+    required int id,
+    required NotificationDetails notificationDetails,
+    String? title,
+    String? body,
+    String? payload,
+  }) {
+    return _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: notificationDetails,
+      payload: payload,
+    );
+  }
+
+  @override
   Future<void> cancel(int id) => _plugin.cancel(id: id);
 
   @override
@@ -181,6 +210,10 @@ class FlutterLocalNotificationPlugin implements NotificationPlugin {
   @override
   Future<List<PendingNotificationRequest>> pendingNotificationRequests() =>
       _plugin.pendingNotificationRequests();
+
+  @override
+  Future<List<ActiveNotification>> getActiveNotifications() =>
+      _plugin.getActiveNotifications();
 
   @override
   Future<bool?> requestPermissions() {
@@ -437,9 +470,12 @@ class NotificationService {
     for (var slot = 0; slot < maxSlotsPerRule; slot++) {
       await _plugin.cancel(reminderNotificationId(ruleId, slot: slot));
     }
+    // A distance alert still on screen is out of date once the rule is
+    // re-planned (a service logged, the rule deleted or switched off).
+    await _plugin.cancel(distanceAlertNotificationId(ruleId));
   }
 
-  /// Cancels everything and re-schedules from [reminders].
+  /// Cancels everything pending and re-schedules from [reminders].
   ///
   /// Worth calling on app resume: iOS can silently drop pending notifications
   /// after a restore or a forced restart, and there is no event telling us it
@@ -450,7 +486,7 @@ class NotificationService {
   /// rule's notifications are in date order, a rule loses its latest ones
   /// first, never one from the middle.
   ///
-  /// [odometerNudgeDate] is re-scheduled in the same pass, since [cancelAll]
+  /// [odometerNudgeDate] is re-scheduled in the same pass, since cancelling
   /// would otherwise drop it too.
   ///
   /// Returns what was actually scheduled, by rule id.
@@ -458,8 +494,27 @@ class NotificationService {
     Iterable<ScheduledReminder> reminders, {
     DateTime? odometerNudgeDate,
     DateTime? now,
+    Set<String> liveDistanceAlerts = const {},
   }) async {
-    await _plugin.cancelAll();
+    // Not cancelAll, which would also clear a distance alert shown a moment
+    // ago (by the re-plan after a sync, say) before anyone saw it. Every
+    // pending id is listed, including ones an older build scheduled.
+    // Delivered ones are cleared as cancelAll used to, so opening the app
+    // still tidies away what it has answered, except the distance alerts of
+    // [liveDistanceAlerts]: rules still close to or past due by distance.
+    final keep = {
+      for (final ruleId in liveDistanceAlerts)
+        distanceAlertNotificationId(ruleId),
+    };
+    final ids = <int>{
+      for (final pending in await _plugin.pendingNotificationRequests())
+        pending.id,
+      for (final active in await _activeNotifications())
+        if (active.id case final id? when !keep.contains(id)) id,
+    };
+    for (final id in ids) {
+      await _plugin.cancel(id);
+    }
 
     final localNow = now ?? DateTime.now();
     final upcoming = [
@@ -489,6 +544,47 @@ class NotificationService {
     }
 
     return scheduled;
+  }
+
+  /// Shows [alert] for [ruleId] right away.
+  ///
+  /// Its id sits in a band of its own, so re-planning the rule's scheduled
+  /// notifications never touches it. A later alert for the same rule replaces
+  /// it on screen rather than stacking.
+  Future<void> showDistanceAlert({
+    required String ruleId,
+    required String vehicleId,
+    required String title,
+    required String body,
+  }) {
+    return _plugin.show(
+      id: distanceAlertNotificationId(ruleId),
+      title: title,
+      body: body,
+      notificationDetails: _reminderDetails,
+      payload: jsonEncode({'vehicleId': vehicleId, 'ruleId': ruleId}),
+    );
+  }
+
+  /// The id of [ruleId]'s distance alert: above every scheduled slot's band.
+  static int distanceAlertNotificationId(String ruleId) {
+    return AppConstants.reminderNotificationBase +
+        _distanceAlertBand * 1000000 +
+        _stableHash(ruleId);
+  }
+
+  /// Leaves room for scheduled slots to grow before reaching this band.
+  static const int _distanceAlertBand = 20;
+
+  /// What is on screen, or nothing where the platform can't say: clearing
+  /// delivered notifications is tidying, never worth failing a re-plan over.
+  Future<List<ActiveNotification>> _activeNotifications() async {
+    try {
+      return await _plugin.getActiveNotifications();
+    } on Object catch (error) {
+      debugPrint('Could not list delivered notifications: $error');
+      return const [];
+    }
   }
 
   /// Schedules the odometer check-in prompt for [nextDate] at 09:00 local.

@@ -85,6 +85,13 @@ class ReminderRules extends Table {
   IntColumn get intervalDistance => integer().nullable()();
   DateTimeColumn get lastDoneAt => dateTime().nullable()();
   IntColumn get lastDoneOdometer => integer().nullable()();
+
+  /// The odometer the distance interval counts from until the rule is first
+  /// done: the vehicle's reading when the rule was created (or got a distance
+  /// interval). [lastDoneOdometer] takes over once it is set. Without this a
+  /// never-completed distance rule has nothing to count from and never comes
+  /// due.
+  IntColumn get distanceBaseline => integer().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -212,7 +219,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -234,6 +241,32 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(syncQueue);
         await m.createTable(syncStates);
         await m.createIndex(syncQueueEntity);
+      }
+      if (from < 4) {
+        // v4 added the distance baseline. Distance rules that were never done
+        // had nothing to count from; they start from today's reading. That
+        // is later than the truth, so they come due a little late rather
+        // than never. updated_at is left alone and nothing is queued: each
+        // device back-fills from its own synced odometer when it upgrades,
+        // so two phones updating weeks apart can start from slightly
+        // different readings until the next edit to the rule wins on both.
+        // Pushing instead would make every upgrade look like a fresh edit
+        // and overwrite each other's copies. A vehicle whose
+        // odometer was never entered reads 0, which is not a reading: those
+        // rules stay without one until the first real reading sets it (see
+        // VehicleDao.updateOdometer).
+        await m.addColumn(reminderRules, reminderRules.distanceBaseline);
+        await customStatement('''
+          UPDATE reminder_rules
+          SET distance_baseline = (
+            SELECT odometer FROM vehicles
+            WHERE vehicles.id = vehicle_id
+              AND vehicles.odometer_updated_at IS NOT NULL
+          )
+          WHERE interval_distance IS NOT NULL
+            AND last_done_odometer IS NULL
+            AND distance_baseline IS NULL
+        ''');
       }
     },
     beforeOpen: (details) async {

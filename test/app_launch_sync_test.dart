@@ -97,4 +97,70 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(Duration.zero);
   });
+
+  testWidgets('a reading another member just entered near a distance '
+      'reminder raises a notification here', (tester) async {
+    final now = DateTime.now().toUtc();
+    final remote = FakeRemoteGarage()
+      ..seedRemote('vehicle', {
+        'id': 'peer-vehicle',
+        'household_id': _householdId,
+        'nickname': 'Family Wagon',
+        'make': null,
+        'model': null,
+        'year': null,
+        'plate': null,
+        // Entered on the other phone a moment ago: 400 km to go.
+        'odometer': 49600,
+        'odometer_unit': 'km',
+        'odometer_updated_at': now.toIso8601String(),
+        'created_at': now.toIso8601String(),
+        'updated_at': now.toIso8601String(),
+        'deleted_at': null,
+      })
+      ..seedRemote('reminderRule', {
+        'id': 'peer-rule',
+        'vehicle_id': 'peer-vehicle',
+        'type': ServiceType.oilChange.name,
+        'custom_type_label': null,
+        'interval_months': null,
+        'interval_distance': 10000,
+        'last_done_at': null,
+        'last_done_odometer': null,
+        // Never done: counts from the reading when it was created.
+        'distance_baseline': 40000,
+        'is_active': true,
+        'created_at': now.toIso8601String(),
+        'updated_at': now.toIso8601String(),
+        'deleted_at': null,
+      });
+    final auth = FakeAuthBackend(alreadySignedIn: true)
+      ..householdAlreadyExists = true
+      ..existingHouseholdId = _householdId;
+    final plugin = FakeNotificationPlugin();
+    final alertId = NotificationService.distanceAlertNotificationId(
+      'peer-rule',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          fakeNotificationServiceOverride(plugin),
+          fakePurchaseServiceOverride(),
+          fakeAuthServiceOverride(auth),
+          fakeRemoteGarageOverride(remote),
+        ],
+        child: const OurGarageApp(),
+      ),
+    );
+
+    for (var i = 0; i < 40 && !plugin.shown.containsKey(alertId); i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(plugin.shown[alertId]?.$1, 'Family Wagon: Oil change in 400 km');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(Duration.zero);
+  });
 }

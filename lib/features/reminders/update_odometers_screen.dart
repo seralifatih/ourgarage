@@ -11,9 +11,11 @@ import '../../data/local/database.dart';
 import '../../data/repositories/providers.dart';
 import '../../data/repositories/stream_providers.dart';
 import '../vehicles/widgets/odometer_correction_dialog.dart';
+import 'distance_alert_planner.dart';
 import 'odometer_nudge_provider.dart';
 import 'odometer_nudge_service.dart';
 import 'reminder_notification_scheduler.dart';
+import 'widgets/distance_alert_snack_bar.dart';
 import 'widgets/due_now_alert_sheet.dart';
 
 /// Where the odometer nudge lands: every vehicle, one field each, one Save.
@@ -218,6 +220,21 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
       return;
     }
 
+    // Claimed before the re-plan below, which would otherwise raise the same
+    // alerts as notifications on this phone. Other members get those.
+    var alerts = const <DistanceAlert>[];
+    try {
+      alerts = await scheduler.claimDistanceAlerts(readings.keys.toSet());
+    } catch (error, stack) {
+      debugPrint('Distance alert check failed: $error\n$stack');
+    }
+    // The due-now sheet already names the rules it lists.
+    final dueRuleIds = {for (final item in due) item.ruleId};
+    final unlisted = [
+      for (final alert in alerts)
+        if (!dueRuleIds.contains(alert.ruleId)) alert,
+    ];
+
     // On-screen statuses follow the vehicle stream by themselves; scheduled
     // notifications don't, so they are rebuilt from the new readings. The
     // readings are already saved, so a failure here is only logged: the next
@@ -232,6 +249,7 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
 
     if (due.isEmpty) {
       context.go(AppRoutes.vehicleList);
+      showDistanceAlertSnackBar(messenger, unlisted);
       return;
     }
 
@@ -246,5 +264,6 @@ class _UpdateOdometersFormState extends ConsumerState<_UpdateOdometersForm> {
     }
 
     context.go(AppRoutes.vehicleList);
+    showDistanceAlertSnackBar(messenger, unlisted);
   }
 }

@@ -72,16 +72,50 @@ class _FakePlugin implements NotificationPlugin {
     );
   }
 
+  /// Notifications shown immediately; on screen until cancelled.
+  final shown = <_Scheduled>[];
+
+  @override
+  Future<void> show({
+    required int id,
+    required NotificationDetails notificationDetails,
+    String? title,
+    String? body,
+    String? payload,
+  }) async {
+    callOrder.add('show');
+    shown.add(
+      _Scheduled(
+        id: id,
+        scheduledDate: tz.TZDateTime.now(tz.UTC),
+        title: title,
+        body: body,
+        payload: payload,
+      ),
+    );
+  }
+
+  @override
+  Future<List<ActiveNotification>> getActiveNotifications() async => [
+    for (final s in shown) ActiveNotification(id: s.id),
+  ];
+
   @override
   Future<void> cancel(int id) async {
     callOrder.add('cancel');
     cancelled.add(id);
+    // Like the platforms: cancelling clears the pending request and anything
+    // with that id already on screen.
+    scheduled.removeWhere((s) => s.id == id);
+    shown.removeWhere((s) => s.id == id);
   }
 
   @override
   Future<void> cancelAll() async {
     callOrder.add('cancelAll');
     cancelAllCount++;
+    scheduled.clear();
+    shown.clear();
   }
 
   @override
@@ -374,12 +408,13 @@ void main() {
   });
 
   group('cancelReminder', () {
-    test('cancels every slot derived from the rule', () async {
+    test('cancels every slot derived from the rule, and its alert', () async {
       await service.cancelReminder('rule-1');
 
       expect(plugin.cancelled, [
         for (var slot = 0; slot < NotificationService.maxSlotsPerRule; slot++)
           NotificationService.reminderNotificationId('rule-1', slot: slot),
+        NotificationService.distanceAlertNotificationId('rule-1'),
       ]);
     });
 
@@ -465,16 +500,71 @@ void main() {
       );
     }
 
-    test('clears everything before re-scheduling', () async {
+    test('clears everything pending before re-scheduling', () async {
+      // Left over from an earlier plan, under an id nothing plans any more.
+      await plugin.zonedSchedule(
+        id: 4242,
+        scheduledDate: tz.TZDateTime.utc(2026, 7, 1, 9),
+        notificationDetails: const NotificationDetails(),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+      plugin.callOrder.clear();
+
       await service.rescheduleAll([
         reminder('rule-1', DateTime(2026, 9, 10)),
       ], now: DateTime(2026, 6, 15));
 
-      expect(plugin.cancelAllCount, 1);
+      expect(plugin.cancelled, contains(4242));
+      expect(plugin.scheduled.map((s) => s.id), isNot(contains(4242)));
       expect(
-        plugin.callOrder.indexOf('cancelAll'),
+        plugin.callOrder.indexOf('cancel'),
         lessThan(plugin.callOrder.indexOf('zonedSchedule')),
       );
+    });
+
+    Future<void> showAlert(String ruleId) => service.showDistanceAlert(
+      ruleId: ruleId,
+      vehicleId: 'vehicle-1',
+      title: 'Blue Civic: Oil change in 320 km',
+      body: 'Tap to plan it.',
+    );
+
+    test('keeps a distance alert on screen while it is still true', () async {
+      // Shown by the re-plan after a sync; the next re-plan follows at once.
+      await showAlert('rule-1');
+
+      await service.rescheduleAll(
+        [reminder('rule-1', DateTime(2026, 9, 10))],
+        now: DateTime(2026, 6, 15),
+        liveDistanceAlerts: {'rule-1'},
+      );
+
+      expect(plugin.cancelAllCount, 0);
+      expect(plugin.shown.map((s) => s.id), [
+        NotificationService.distanceAlertNotificationId('rule-1'),
+      ]);
+    });
+
+    test('clears delivered notifications that are no longer true', () async {
+      // A date reminder that has gone off, and the alert of a rule that has
+      // since been serviced.
+      await plugin.show(
+        id: NotificationService.reminderNotificationId('rule-2'),
+        notificationDetails: const NotificationDetails(),
+      );
+      await showAlert('rule-3');
+
+      await service.rescheduleAll(const [], now: DateTime(2026, 6, 15));
+
+      expect(plugin.shown, isEmpty);
+    });
+
+    test('cancelling a rule also clears its distance alert', () async {
+      await showAlert('rule-1');
+
+      await service.cancelReminder('rule-1');
+
+      expect(plugin.shown, isEmpty);
     });
 
     test('schedules one notification per reminder', () async {
@@ -543,9 +633,12 @@ void main() {
     });
 
     test('an empty set leaves nothing scheduled', () async {
+      await service.rescheduleAll([
+        reminder('rule-1', DateTime(2026, 9, 10)),
+      ], now: DateTime(2026, 6, 15));
+
       await service.rescheduleAll(const [], now: DateTime(2026, 6, 15));
 
-      expect(plugin.cancelAllCount, 1);
       expect(plugin.scheduled, isEmpty);
     });
   });

@@ -156,6 +156,9 @@ class SyncPayloads {
       'interval_distance': r.intervalDistance,
       'last_done_at': _iso(r.lastDoneAt),
       'last_done_odometer': r.lastDoneOdometer,
+      // Left out rather than sent as null: null never means "cleared" here,
+      // and sending it would wipe a baseline another member already set.
+      'distance_baseline': ?r.distanceBaseline,
       'is_active': r.isActive,
       'created_at': _iso(r.createdAt),
       'updated_at': _iso(r.updatedAt),
@@ -175,6 +178,12 @@ class SyncPayloads {
       intervalDistance: Value(_int(row['interval_distance'])),
       lastDoneAt: Value(_dateTime(row['last_done_at'])),
       lastDoneOdometer: Value(_int(row['last_done_odometer'])),
+      // Never cleared once set, so a null from the server is not an edit: it
+      // is a row that predates the column (or an app that doesn't send it).
+      // Applying it would wipe the baseline this device back-filled.
+      distanceBaseline: _int(row['distance_baseline']) == null
+          ? const Value.absent()
+          : Value(_int(row['distance_baseline'])),
       isActive: Value(row['is_active'] as bool? ?? true),
       createdAt: Value(_dateTime(row['created_at'])!),
       updatedAt: Value(_dateTime(row['updated_at'])!),

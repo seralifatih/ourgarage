@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -8,6 +9,7 @@ import '../../data/models/service_type.dart';
 import '../../data/repositories/providers.dart';
 import '../../services/notification_service.dart';
 import '../../services/notification_service_provider.dart';
+import 'distance_alert_planner.dart';
 import 'reminder_engine.dart';
 import 'reminder_engine_adapter.dart';
 import 'reminder_notification_ledger.dart';
@@ -134,7 +136,7 @@ class ReminderNotificationScheduler {
         if (planned != null) reminders.add(planned);
       }
 
-      // cancelAll wipes every rule's set, including rules that get nothing
+      // Re-planning cancels every pending set, including rules that get nothing
       // new; clear the ledger first so a failure below can't leave it
       // expecting notifications that no longer exist.
       for (final rule in rules) {
@@ -144,6 +146,17 @@ class ReminderNotificationScheduler {
         reminders,
         odometerNudgeDate: odometerNudgeDate,
         now: now,
+        // An alert on screen stays while it is still true, however old the
+        // reading; one whose rule was serviced or deleted goes.
+        liveDistanceAlerts: {
+          for (final alert in _distanceAlerts(
+            rules,
+            byId,
+            now,
+            requireFresh: false,
+          ))
+            alert.ruleId,
+        },
       );
       for (final reminder in reminders) {
         await ledger.recordScheduled(
@@ -152,7 +165,116 @@ class ReminderNotificationScheduler {
         );
       }
       await ledger.forgetAllExcept({for (final rule in rules) rule.id});
+
+      // After the re-plan, so nothing above can clear an alert just shown.
+      await _showDistanceAlerts(rules, byId, ledger, notifications, now);
     });
+  }
+
+  /// Distance alerts that readings just saved for [vehicleIds] brought on,
+  /// claimed so this phone shows no notification for them later.
+  ///
+  /// The phone a reading is typed on says so in the app; call this right
+  /// after saving and before any re-plan. Other members' phones get a
+  /// notification instead, when the reading reaches them (see
+  /// [rescheduleAll]).
+  Future<List<DistanceAlert>> claimDistanceAlerts(Set<String> vehicleIds) {
+    final ruleRepository = _ref.read(reminderRuleRepositoryProvider);
+    final vehicleRepository = _ref.read(vehicleRepositoryProvider);
+    final ledger = _ref.read(reminderNotificationLedgerProvider);
+
+    final claimed = <DistanceAlert>[];
+    return _serialized(() async {
+      final rules = await _firstOrNull(ruleRepository.watchAllActiveRules());
+      final vehicles = await _firstOrNull(vehicleRepository.watchAllVehicles());
+      if (rules == null || vehicles == null) return;
+
+      final byId = {
+        for (final vehicle in vehicles)
+          if (vehicleIds.contains(vehicle.id)) vehicle.id: vehicle,
+      };
+      for (final alert in _distanceAlerts(rules, byId, DateTime.now())) {
+        if (await _claim(ledger, alert)) claimed.add(alert);
+      }
+    }).then((_) => claimed);
+  }
+
+  Future<void> _showDistanceAlerts(
+    List<ReminderRule> rules,
+    Map<String, Vehicle> byId,
+    ReminderNotificationLedger ledger,
+    NotificationService notifications,
+    DateTime now,
+  ) async {
+    for (final alert in _distanceAlerts(rules, byId, now)) {
+      if (!await _claim(ledger, alert)) continue;
+      try {
+        await notifications.showDistanceAlert(
+          ruleId: alert.ruleId,
+          vehicleId: alert.vehicleId,
+          title: alert.notificationTitle,
+          body: alert.notificationBody,
+        );
+      } on Object catch (error) {
+        // Claimed regardless: retrying on every re-plan would be worse than
+        // one alert lost to a platform error.
+        debugPrint('Distance alert for ${alert.ruleId} failed: $error');
+      }
+    }
+  }
+
+  static Future<bool> _claim(
+    ReminderNotificationLedger ledger,
+    DistanceAlert alert,
+  ) {
+    return ledger.claimDistanceAlert(
+      alert.ruleId,
+      dueOdometer: alert.dueOdometer,
+      stage: alert.stage,
+    );
+  }
+
+  /// Every rule close to or past due by distance; with [requireFresh], only
+  /// on a reading recent enough to announce.
+  static Iterable<DistanceAlert> _distanceAlerts(
+    List<ReminderRule> rules,
+    Map<String, Vehicle> byId,
+    DateTime now, {
+    bool requireFresh = true,
+  }) sync* {
+    for (final rule in rules) {
+      final vehicle = byId[rule.vehicleId];
+      if (vehicle == null) continue;
+      if (requireFresh &&
+          !DistanceAlertPlanner.isFresh(vehicle.odometerUpdatedAt, now)) {
+        continue;
+      }
+
+      final status = ReminderEngine.compute(
+        rule: rule.toEngineInput(),
+        vehicle: vehicle.toEngineContext(),
+        now: now,
+      );
+      final remaining = status.distanceRemaining;
+      final dueOdometer = status.dueOdometer;
+      final stage = DistanceAlertPlanner.stageFor(
+        intervalDistance: rule.intervalDistance,
+        distanceRemaining: remaining,
+      );
+      if (stage == null || remaining == null || dueOdometer == null) continue;
+
+      yield DistanceAlert(
+        ruleId: rule.id,
+        vehicleId: vehicle.id,
+        vehicleNickname: vehicle.nickname,
+        reminderLabel: _labelFor(rule.type, rule.customTypeLabel),
+        isCustomLabel: ServiceType.fromName(rule.type) == ServiceType.custom,
+        distanceUnit: vehicle.odometerUnit,
+        stage: stage,
+        distanceRemaining: remaining,
+        dueOdometer: dueOdometer,
+      );
+    }
   }
 
   /// Records that the user opened a notification for [ruleId], then
