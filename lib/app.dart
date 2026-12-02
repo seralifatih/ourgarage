@@ -10,6 +10,7 @@ import 'core/theme.dart';
 import 'data/repositories/database_holder.dart';
 import 'features/reminders/odometer_nudge_provider.dart';
 import 'data/sync/sync_providers.dart';
+import 'data/sync/sync_then_reschedule.dart';
 import 'features/household/forget_household.dart';
 import 'features/notifications/notification_permission.dart';
 import 'features/household/household_migration_provider.dart';
@@ -54,8 +55,7 @@ class _OurGarageAppState extends ConsumerState<OurGarageApp>
     // iOS can drop pending notifications after a restore or forced restart
     // without telling us, so every resume rebuilds the whole schedule.
     if (state == AppLifecycleState.resumed) {
-      unawaited(_rescheduleAll());
-      unawaited(_syncIfSharing());
+      unawaited(_syncThenReschedule());
       // Notifications may have been switched on or off in iOS Settings
       // while the app was in the background.
       ref.invalidate(notificationPermissionProvider);
@@ -116,7 +116,19 @@ class _OurGarageAppState extends ConsumerState<OurGarageApp>
     final launchTap = await notifications.initialTap();
     if (launchTap != null) _handleTap(launchTap);
 
-    await _rescheduleAll();
+    // Pushes local changes a few seconds after they are made, when sharing.
+    ref.read(outboxSyncTriggerProvider);
+
+    // A cold launch gets no resume event, so it syncs here too.
+    await _syncThenReschedule();
+  }
+
+  /// Pulls what the household changed, then plans notifications from it.
+  ///
+  /// Re-planning still runs when the sync fails, times out, or there is no
+  /// household, so being offline never costs anyone their reminders.
+  Future<void> _syncThenReschedule() {
+    return syncThenReschedule(sync: _syncIfSharing, reschedule: _rescheduleAll);
   }
 
   /// Rebuilds every scheduled notification, reminders and nudge alike.

@@ -74,6 +74,16 @@ class SyncQueueDao extends DatabaseAccessor<AppDatabase>
     )..addColumns([count])).watchSingle().map((row) => row.read(count) ?? 0);
   }
 
+  /// Fires each time a change is queued, once its transaction commits.
+  ///
+  /// Inserts only: draining the queue deletes rows and counting an attempt
+  /// updates them, and neither is a new change worth pushing.
+  Stream<void> watchEnqueued() {
+    return tableUpdates(
+      TableUpdateQuery.onTable(syncQueue, limitUpdateKind: UpdateKind.insert),
+    ).map((_) {});
+  }
+
   Future<void> remove(String id) {
     return (delete(syncQueue)..where((q) => q.id.equals(id))).go();
   }
@@ -83,6 +93,9 @@ class SyncQueueDao extends DatabaseAccessor<AppDatabase>
       'UPDATE sync_queue SET attempts = attempts + 1 WHERE id = ?',
       variables: [Variable<String>(id)],
       updates: {syncQueue},
+      // Without a kind this reads as "anything changed", and watchEnqueued
+      // would answer every failed push with another sync, forever, offline.
+      updateKind: UpdateKind.update,
     );
   }
 

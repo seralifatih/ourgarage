@@ -56,12 +56,25 @@ enum SyncStatus {
 ///    would have to carry a newer `updatedAt`, which by definition means the
 ///    user really did edit it afterwards.
 class SyncService {
-  SyncService({required AppDatabase db, required RemoteGarage remote})
-    : _db = db,
-      _remote = remote;
+  SyncService({
+    required AppDatabase db,
+    required RemoteGarage remote,
+    Future<void> Function()? onRemoteChanges,
+  }) : _db = db,
+       _remote = remote,
+       _onRemoteChanges = onRemoteChanges;
 
   final AppDatabase _db;
   final RemoteGarage _remote;
+
+  /// Called after a pull that changed something notifications are planned
+  /// from: a reminder rule, or a vehicle's odometer, name or deletion.
+  ///
+  /// Notifications are scheduled on each device from its own database, so a
+  /// rule another member added only gets a notification here once something
+  /// re-plans after it lands. A failure is logged, never thrown: the pulled
+  /// rows are already committed, and the next launch re-plans anyway.
+  final Future<void> Function()? _onRemoteChanges;
 
   final _statusController = StreamController<SyncStatus>.broadcast();
 
@@ -74,9 +87,14 @@ class SyncService {
     yield* _statusController.stream;
   }
 
-  /// Guards against two runs overlapping — resume and post-write can easily
-  /// fire together, and both draining the same queue would double-push.
-  bool _running = false;
+  /// The run in progress, if any. Resume and post-write can easily fire
+  /// together, and two runs draining the same queue would double-push.
+  Future<bool>? _inFlight;
+
+  /// The one run queued behind [_inFlight], shared by every caller that asked
+  /// while it was going.
+  Future<bool>? _queued;
+  String? _queuedHouseholdId;
 
   void _setStatus(SyncStatus status) {
     if (_status == status) return;
@@ -86,27 +104,81 @@ class SyncService {
 
   /// Pulls, then pushes the outbox. Safe to call at any time from anywhere.
   ///
+  /// Only one run happens at a time. A call that arrives mid-run waits for a
+  /// fresh run after it rather than being dropped: the running one may have
+  /// read the outbox before the caller's change landed in it. Every call that
+  /// arrives during the same run shares that single follow-up.
+  ///
   /// Never throws: sync failing is an ordinary condition, not an error the
   /// caller has to handle. Failures leave work queued and update [status].
   /// Returns whether everything got through.
-  Future<bool> sync({required String householdId}) async {
-    if (_running) return false;
-    _running = true;
+  Future<bool> sync({required String householdId}) {
+    final inFlight = _inFlight;
+    if (inFlight == null) return _start(householdId);
+
+    _queuedHouseholdId = householdId;
+    return _queued ??= () async {
+      try {
+        await inFlight;
+      } on Object {
+        // That run's own caller hears about it; this one still gets a run.
+      }
+      _queued = null;
+      // Through sync() rather than _start(): something else may have started
+      // a run in the gap, and this must queue behind it, not run alongside.
+      return sync(householdId: _queuedHouseholdId!);
+    }();
+  }
+
+  Future<bool> _start(String householdId) async {
+    final run = _run(householdId);
+    _inFlight = run;
+    try {
+      return await run;
+    } finally {
+      if (identical(_inFlight, run)) _inFlight = null;
+    }
+  }
+
+  Future<bool> _run(String householdId) async {
     _setStatus(SyncStatus.syncing);
 
+    _MergeResult? merge;
     try {
       final rows = await _fetch(householdId);
       // Without the household's rows there is no telling whether a queued one
       // has gone stale, so nothing is sent until the next run.
-      final merged = rows != null && await _merge(rows);
+      merge = rows == null ? null : await _merge(rows);
+      final merged = merge != null && merge.allMerged;
       final pushed = rows != null && await _push(householdId);
       await refreshHouseholdPremium(householdId);
 
       final pending = await _db.syncQueueDao.pending(limit: 1);
       _setStatus(pending.isEmpty ? SyncStatus.idle : SyncStatus.pendingOffline);
       return pushed && merged;
+    } on Object catch (error) {
+      // A local database failure: keep the promise of never throwing, and
+      // don't leave the indicator spinning.
+      debugPrint('Sync failed: $error');
+      _setStatus(SyncStatus.pendingOffline);
+      return false;
     } finally {
-      _running = false;
+      // Even after a later failure, whatever merged is committed and needs
+      // planning from. Awaited callers (joining a household) wait for this
+      // too, which is what puts the household's reminders on the phone.
+      if (merge != null && merge.affectsNotifications) {
+        await _notifyRemoteChanges();
+      }
+    }
+  }
+
+  Future<void> _notifyRemoteChanges() async {
+    final hook = _onRemoteChanges;
+    if (hook == null) return;
+    try {
+      await hook();
+    } on Object catch (error) {
+      debugPrint('Re-planning after sync failed: $error');
     }
   }
 
@@ -214,9 +286,10 @@ class SyncService {
     }
   }
 
-  /// Merges [rows] under last-write-wins. Returns whether all were readable.
-  Future<bool> _merge(List<Map<String, dynamic>> rows) async {
+  /// Merges [rows] under last-write-wins.
+  Future<_MergeResult> _merge(List<Map<String, dynamic>> rows) async {
     var allMerged = true;
+    var affectsNotifications = false;
 
     // Vehicles first: a service record arriving before its vehicle would
     // violate the local foreign key.
@@ -229,7 +302,7 @@ class SyncService {
       for (final row in ordered) {
         // One unreadable row must not cost the household the others.
         try {
-          await _applyRemoteRow(row);
+          if (await _applyRemoteRow(row)) affectsNotifications = true;
         } on Object catch (error) {
           debugPrint(
             'Sync could not merge ${row['_entity']} ${row['id']}: $error',
@@ -239,24 +312,16 @@ class SyncService {
       }
     });
 
-    return allMerged;
+    return (allMerged: allMerged, affectsNotifications: affectsNotifications);
   }
 
   /// Applies one remote row, if it is newer than what is already here.
-  Future<void> _applyRemoteRow(Map<String, dynamic> row) async {
+  ///
+  /// Returns whether the change bears on notification planning.
+  Future<bool> _applyRemoteRow(Map<String, dynamic> row) async {
     final entity = SyncEntity.fromName(row['_entity'] as String);
     final id = row['id'] as String;
     final remoteUpdatedAt = SyncPayloads.remoteUpdatedAt(row);
-
-    final localUpdatedAt = await _localUpdatedAt(entity, id);
-
-    // Strictly newer, so an equal timestamp is a no-op rather than a pointless
-    // rewrite — and, more importantly, a local edit made at the same instant
-    // is not thrown away on a coin flip.
-    if (localUpdatedAt != null &&
-        !remoteUpdatedAt.isAfter(localUpdatedAt.toUtc())) {
-      return;
-    }
 
     // Written straight to the tables rather than through the DAOs, and that is
     // load-bearing: the DAO write methods enqueue a sync row, so applying a
@@ -264,39 +329,53 @@ class SyncService {
     // two devices bouncing the same row between them forever.
     switch (entity) {
       case SyncEntity.vehicle:
+        final local = await (_db.select(
+          _db.vehicles,
+        )..where((v) => v.id.equals(id))).getSingleOrNull();
+        if (!_isNewer(remoteUpdatedAt, local?.updatedAt)) return false;
         await _db
             .into(_db.vehicles)
             .insertOnConflictUpdate(SyncPayloads.vehicleFromRemote(row));
+        if (local == null) return true;
+        final applied = await (_db.select(
+          _db.vehicles,
+        )..where((v) => v.id.equals(id))).getSingle();
+        return applied.odometer != local.odometer ||
+            applied.odometerUnit != local.odometerUnit ||
+            applied.odometerUpdatedAt != local.odometerUpdatedAt ||
+            applied.nickname != local.nickname ||
+            applied.deletedAt != local.deletedAt;
       case SyncEntity.serviceRecord:
+        final local = await (_db.select(
+          _db.serviceRecords,
+        )..where((r) => r.id.equals(id))).getSingleOrNull();
+        if (!_isNewer(remoteUpdatedAt, local?.updatedAt)) return false;
         await _db
             .into(_db.serviceRecords)
             .insertOnConflictUpdate(SyncPayloads.serviceRecordFromRemote(row));
+        // Logging a service re-bases its rule, which arrives as its own row.
+        return false;
       case SyncEntity.reminderRule:
+        final local = await (_db.select(
+          _db.reminderRules,
+        )..where((r) => r.id.equals(id))).getSingleOrNull();
+        if (!_isNewer(remoteUpdatedAt, local?.updatedAt)) return false;
         await _db
             .into(_db.reminderRules)
             .insertOnConflictUpdate(SyncPayloads.reminderRuleFromRemote(row));
+        return true;
     }
   }
 
-  Future<DateTime?> _localUpdatedAt(SyncEntity entity, String id) async {
-    switch (entity) {
-      case SyncEntity.vehicle:
-        final row = await (_db.select(
-          _db.vehicles,
-        )..where((v) => v.id.equals(id))).getSingleOrNull();
-        return row?.updatedAt;
-      case SyncEntity.serviceRecord:
-        final row = await (_db.select(
-          _db.serviceRecords,
-        )..where((r) => r.id.equals(id))).getSingleOrNull();
-        return row?.updatedAt;
-      case SyncEntity.reminderRule:
-        final row = await (_db.select(
-          _db.reminderRules,
-        )..where((r) => r.id.equals(id))).getSingleOrNull();
-        return row?.updatedAt;
-    }
+  /// Strictly newer, so an equal timestamp is a no-op rather than a pointless
+  /// rewrite — and, more importantly, a local edit made at the same instant
+  /// is not thrown away on a coin flip.
+  static bool _isNewer(DateTime remoteUpdatedAt, DateTime? localUpdatedAt) {
+    return localUpdatedAt == null ||
+        remoteUpdatedAt.isAfter(localUpdatedAt.toUtc());
   }
 
   Future<void> dispose() => _statusController.close();
 }
+
+typedef _MergeResult = ({bool allMerged, bool affectsNotifications});

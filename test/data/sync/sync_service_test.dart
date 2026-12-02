@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -355,10 +357,7 @@ void main() {
           ...remoteRecord(id: 'bad', updatedAt: _t1),
           'updated_at': null,
         })
-        ..seedRemote(
-          'serviceRecord',
-          remoteRecord(id: 'good', updatedAt: _t1),
-        );
+        ..seedRemote('serviceRecord', remoteRecord(id: 'good', updatedAt: _t1));
 
       expect(await runSync(), isFalse);
 
@@ -589,6 +588,195 @@ void main() {
     });
   });
 
+  group('remote changes hook', () {
+    late int hookCalls;
+    late SyncService hooked;
+
+    setUp(() async {
+      hookCalls = 0;
+      hooked = SyncService(
+        db: db,
+        remote: remote,
+        onRemoteChanges: () async => hookCalls++,
+      );
+      // Settle the vehicle from the outer setUp so it isn't "new" below.
+      await hooked.sync(householdId: _householdId);
+      hookCalls = 0;
+    });
+
+    tearDown(() => hooked.dispose());
+
+    Future<void> runHooked() => hooked.sync(householdId: _householdId);
+
+    Map<String, dynamic> remoteRule({
+      required DateTime updatedAt,
+      int months = 6,
+      DateTime? deletedAt,
+    }) {
+      return {
+        'id': 'rule-1',
+        'vehicle_id': _vehicleId,
+        'type': ServiceType.oilChange.name,
+        'custom_type_label': null,
+        'interval_months': months,
+        'interval_distance': null,
+        'last_done_at': null,
+        'last_done_odometer': null,
+        'is_active': true,
+        'created_at': _t0.toIso8601String(),
+        'updated_at': updatedAt.toIso8601String(),
+        'deleted_at': deletedAt?.toIso8601String(),
+      };
+    }
+
+    Map<String, dynamic> remoteVehicle({
+      required DateTime updatedAt,
+      int odometer = 10000,
+      String? plate,
+    }) {
+      return {
+        ...remote.vehicles[_vehicleId]!,
+        'odometer': odometer,
+        'plate': plate,
+        'updated_at': updatedAt.toIso8601String(),
+      };
+    }
+
+    test('fires when another member adds a reminder rule', () async {
+      remote.seedRemote('reminderRule', remoteRule(updatedAt: _t1));
+
+      await runHooked();
+
+      expect(hookCalls, 1);
+      expect(await db.reminderRuleDao.getRule('rule-1'), isNotNull);
+    });
+
+    test('fires when a rule is edited or deleted remotely', () async {
+      remote.seedRemote('reminderRule', remoteRule(updatedAt: _t1));
+      await runHooked();
+
+      remote.seedRemote('reminderRule', remoteRule(updatedAt: _t2, months: 3));
+      await runHooked();
+      expect(hookCalls, 2, reason: 'edit');
+
+      remote.seedRemote(
+        'reminderRule',
+        remoteRule(
+          updatedAt: _t2.add(const Duration(hours: 1)),
+          deletedAt: _t2,
+        ),
+      );
+      await runHooked();
+      expect(hookCalls, 3, reason: 'delete');
+    });
+
+    test('fires when a vehicle odometer changes remotely', () async {
+      remote.seedRemote(
+        'vehicle',
+        remoteVehicle(
+          updatedAt: _t2.add(const Duration(days: 1)),
+          odometer: 12000,
+        ),
+      );
+
+      await runHooked();
+
+      expect(hookCalls, 1);
+      expect((await db.vehicleDao.getVehicle(_vehicleId))?.odometer, 12000);
+    });
+
+    test('stays quiet for changes notifications do not depend on', () async {
+      // A plate edit and a service record: nothing to re-plan.
+      remote
+        ..seedRemote(
+          'vehicle',
+          remoteVehicle(
+            updatedAt: _t2.add(const Duration(days: 1)),
+            plate: 'X',
+          ),
+        )
+        ..seedRemote(
+          'serviceRecord',
+          remoteRecord(id: 'peer-record', updatedAt: _t1),
+        );
+
+      await runHooked();
+
+      expect(hookCalls, 0);
+      expect((await db.vehicleDao.getVehicle(_vehicleId))?.plate, 'X');
+    });
+
+    test('stays quiet when the pull brings nothing new', () async {
+      remote.seedRemote('reminderRule', remoteRule(updatedAt: _t1));
+      await runHooked();
+      await runHooked();
+
+      expect(hookCalls, 1, reason: 'the second pull applied nothing');
+    });
+
+    test('a failing hook does not fail the sync', () async {
+      final failing = SyncService(
+        db: db,
+        remote: remote,
+        onRemoteChanges: () async => throw StateError('scheduler down'),
+      );
+      addTearDown(failing.dispose);
+      remote.seedRemote('reminderRule', remoteRule(updatedAt: _t1));
+
+      expect(await failing.sync(householdId: _householdId), isTrue);
+    });
+  });
+
+  group('one sync at a time', () {
+    late _GatedRemoteGarage gated;
+    late SyncService gatedSync;
+
+    setUp(() {
+      gated = _GatedRemoteGarage();
+      gatedSync = SyncService(db: db, remote: gated);
+    });
+
+    tearDown(() => gatedSync.dispose());
+
+    test('a call during a run waits for a fresh run instead of being '
+        'dropped', () async {
+      final first = gatedSync.sync(householdId: _householdId);
+      await pumpEventQueue();
+      expect(gated.fetches, 1);
+
+      // A change queued after the first run already read the outbox.
+      final second = gatedSync.sync(householdId: _householdId);
+      await pumpEventQueue();
+      expect(gated.fetches, 1, reason: 'never two at once');
+
+      gated.release();
+      expect(await first, isTrue);
+      await pumpEventQueue();
+      expect(gated.fetches, 2, reason: 'the waiting call got its own run');
+
+      gated.release();
+      expect(await second, isTrue);
+    });
+
+    test('calls arriving during one run share a single follow-up', () async {
+      final first = gatedSync.sync(householdId: _householdId);
+      await pumpEventQueue();
+
+      final waiting = [
+        for (var i = 0; i < 3; i++) gatedSync.sync(householdId: _householdId),
+      ];
+
+      gated.release();
+      await first;
+      await pumpEventQueue();
+      gated.release();
+      await Future.wait(waiting);
+
+      expect(gated.fetches, 2);
+      expect(gated.maxConcurrent, 1);
+    });
+  });
+
   group('householdPremiumFromRow', () {
     final now = DateTime.utc(2026, 11, 17);
 
@@ -620,4 +808,27 @@ void main() {
       );
     });
   });
+}
+
+/// Holds every fetch until the test releases it, so runs can be overlapped
+/// deliberately.
+class _GatedRemoteGarage extends FakeRemoteGarage {
+  final _gates = <Completer<void>>[];
+  int fetches = 0;
+  int _running = 0;
+  int maxConcurrent = 0;
+
+  void release() => _gates.removeAt(0).complete();
+
+  @override
+  Future<List<Map<String, dynamic>>> fetchHousehold(String householdId) async {
+    fetches++;
+    _running++;
+    if (_running > maxConcurrent) maxConcurrent = _running;
+    final gate = Completer<void>();
+    _gates.add(gate);
+    await gate.future;
+    _running--;
+    return super.fetchHousehold(householdId);
+  }
 }
