@@ -54,6 +54,9 @@ class ReminderNotificationLedger {
   /// Distance alerts already given, per rule; see [claimDistanceAlert].
   static const String _distancePrefix = 'distance_alerts.';
 
+  /// Distance estimate notifications, per rule; see [estimateSent].
+  static const String _estimatePrefix = 'distance_estimates.';
+
   /// Runs [action] against storage, or returns [fallback] if that fails.
   Future<T> _guarded<T>(
     T fallback,
@@ -220,11 +223,98 @@ class ReminderNotificationLedger {
     });
   }
 
+  /// Whether [ruleId]'s estimate notification for the cycle due at
+  /// [dueOdometer] has already gone out by [now].
+  ///
+  /// One per cycle: an estimate whose day has passed without a fresh reading
+  /// would otherwise be planned again for the next morning, every morning.
+  /// When storage can't be reached this answers true, for the same reason.
+  Future<bool> estimateSent(
+    String ruleId, {
+    required int dueOdometer,
+    required DateTime now,
+  }) {
+    return _guarded(true, (prefs) async {
+      final stored = _readEstimate(prefs, ruleId);
+      return stored != null &&
+          stored.due == dueOdometer &&
+          !stored.firesAt.isAfter(now);
+    });
+  }
+
+  /// Records what became of [ruleId]'s estimate in this re-plan: scheduled
+  /// for [firesAt], or (null) not scheduled. A record of one that has
+  /// already gone out is kept either way; only a pending one that is no
+  /// longer scheduled is dropped.
+  Future<void> recordEstimate(
+    String ruleId, {
+    required int? dueOdometer,
+    required DateTime? firesAt,
+    required DateTime now,
+  }) {
+    return _guarded<void>(null, (prefs) async {
+      final key = '$_estimatePrefix$ruleId';
+      if (firesAt != null && dueOdometer != null) {
+        await prefs.setString(
+          key,
+          jsonEncode({
+            'due': dueOdometer,
+            'firesAt': firesAt.toIso8601String(),
+          }),
+        );
+        return;
+      }
+      final stored = _readEstimate(prefs, ruleId);
+      if (stored != null && stored.firesAt.isAfter(now)) {
+        await prefs.remove(key);
+      }
+    });
+  }
+
+  /// The days an estimate is scheduled for after [now], across all rules.
+  ///
+  /// The odometer nudge steps aside on these: the estimate already asks for
+  /// a reading and opens the same screen. Empty when storage can't be
+  /// reached, which at worst means one extra prompt.
+  Future<Set<DateTime>> estimateDays({required DateTime now}) {
+    return _guarded(const <DateTime>{}, (prefs) async {
+      return {
+        for (final key in prefs.getKeys())
+          if (key.startsWith(_estimatePrefix))
+            if (_readEstimate(prefs, key.substring(_estimatePrefix.length))
+                case final stored? when stored.firesAt.isAfter(now))
+              DateTime(
+                stored.firesAt.year,
+                stored.firesAt.month,
+                stored.firesAt.day,
+              ),
+      };
+    });
+  }
+
+  static ({int due, DateTime firesAt})? _readEstimate(
+    SharedPreferences prefs,
+    String ruleId,
+  ) {
+    final raw = prefs.getString('$_estimatePrefix$ruleId');
+    if (raw == null) return null;
+    try {
+      final json = jsonDecode(raw) as Map<String, dynamic>;
+      return (
+        due: json['due'] as int,
+        firesAt: DateTime.parse(json['firesAt'] as String),
+      );
+    } on Object {
+      return null;
+    }
+  }
+
   /// Drops everything kept for [ruleId].
   Future<void> forget(String ruleId) {
     return _guarded<void>(null, (prefs) async {
       await prefs.remove('$_keyPrefix$ruleId');
       await prefs.remove('$_distancePrefix$ruleId');
+      await prefs.remove('$_estimatePrefix$ruleId');
     });
   }
 
@@ -232,11 +322,11 @@ class ReminderNotificationLedger {
   Future<void> forgetAllExcept(Set<String> ruleIds) {
     return _guarded<void>(null, (prefs) async {
       for (final key in prefs.getKeys().toList()) {
-        final prefix = key.startsWith(_keyPrefix)
-            ? _keyPrefix
-            : key.startsWith(_distancePrefix)
-            ? _distancePrefix
-            : null;
+        final prefix = [
+          _keyPrefix,
+          _distancePrefix,
+          _estimatePrefix,
+        ].where(key.startsWith).firstOrNull;
         if (prefix == null) continue;
         if (ruleIds.contains(key.substring(prefix.length))) continue;
         await prefs.remove(key);

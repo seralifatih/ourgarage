@@ -7,6 +7,8 @@ mixin _$VehicleDaoMixin on DatabaseAccessor<AppDatabase> {
   $VehiclesTable get vehicles => attachedDatabase.vehicles;
   $ServiceRecordsTable get serviceRecords => attachedDatabase.serviceRecords;
   $ReminderRulesTable get reminderRules => attachedDatabase.reminderRules;
+  $OdometerReadingsTable get odometerReadings =>
+      attachedDatabase.odometerReadings;
   VehicleDaoManager get managers => VehicleDaoManager(this);
 }
 
@@ -22,4 +24,9 @@ class VehicleDaoManager {
       );
   $$ReminderRulesTableTableManager get reminderRules =>
       $$ReminderRulesTableTableManager(_db.attachedDatabase, _db.reminderRules);
+  $$OdometerReadingsTableTableManager get odometerReadings =>
+      $$OdometerReadingsTableTableManager(
+        _db.attachedDatabase,
+        _db.odometerReadings,
+      );
 }

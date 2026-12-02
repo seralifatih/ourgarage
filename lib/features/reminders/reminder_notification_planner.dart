@@ -1,5 +1,6 @@
 import '../../services/notification_service.dart';
 import '../vehicles/widgets/odometer_format.dart';
+import 'mileage_estimator.dart';
 import 'reminder_engine.dart';
 
 /// The words on a reminder notification.
@@ -26,6 +27,55 @@ abstract final class ReminderNotificationCopy {
   static const String goingQuietBody =
       "We'll go quiet on this one. Turn it back on in the app any time.";
 
+  /// "Blue Civic: Oil change in about 500 km", or "Blue Civic: Oil change
+  /// may be due" once the estimate says it has been passed.
+  static String estimateTitle(
+    String vehicle,
+    String reminder, {
+    required int distanceRemaining,
+    required String distanceUnit,
+  }) {
+    if (distanceRemaining <= 0) return '$vehicle: $reminder may be due';
+    return '$vehicle: $reminder in about '
+        '${formatOdometer(_roundAbout(distanceRemaining))} $distanceUnit';
+  }
+
+  /// One estimate for several of a car's reminders coming up the same day:
+  /// "Blue Civic: Oil change and tire rotation coming up — about 500 km",
+  /// with the distance of the nearest. [reminders] are (name, isCustom); a
+  /// built-in name is lower case after the first, a custom one keeps its
+  /// case (docs/DESIGN.md).
+  static String combinedEstimateTitle(
+    String vehicle,
+    List<(String, bool)> reminders, {
+    required int distanceRemaining,
+    required String distanceUnit,
+  }) {
+    final names = [
+      for (final (index, (name, isCustom)) in reminders.indexed)
+        index == 0 || isCustom || name.isEmpty
+            ? name
+            : name[0].toLowerCase() + name.substring(1),
+    ];
+    final list = names.length == 1
+        ? names.single
+        : '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
+    if (distanceRemaining <= 0) return '$vehicle: $list may be due';
+    return '$vehicle: $list coming up — about '
+        '${formatOdometer(_roundAbout(distanceRemaining))} $distanceUnit';
+  }
+
+  /// A projected distance in round figures: "about 487 km" would claim a
+  /// precision it doesn't have.
+  static int _roundAbout(int distance) {
+    final nearest50 = (distance / 50).round() * 50;
+    return nearest50 < 50 ? 50 : nearest50;
+  }
+
+  /// Says plainly that the figure is an estimate, and what would fix it.
+  static const String estimateBody =
+      'Estimated from your recent readings. Tap to update the odometer.';
+
   /// The body for a reminder notification of [kind], leading with the
   /// distance left when the rule also counts distance.
   ///
@@ -41,8 +91,12 @@ abstract final class ReminderNotificationCopy {
       ReminderNotificationKind.dueToday => "Tap to log it once it's done.",
       ReminderNotificationKind.overdue => 'Already done? Tap to log it.',
       ReminderNotificationKind.goingQuiet => goingQuietBody,
+      ReminderNotificationKind.distanceEstimate => estimateBody,
     };
-    if (kind == ReminderNotificationKind.goingQuiet) return action;
+    if (kind == ReminderNotificationKind.goingQuiet ||
+        kind == ReminderNotificationKind.distanceEstimate) {
+      return action;
+    }
 
     final distance = distanceRemaining;
     if (distance == null || distance == 0) return action;
@@ -154,6 +208,65 @@ abstract final class ReminderNotificationPlanner {
     }
 
     return planned;
+  }
+
+  /// The estimate notification for a distance rule, or null when there is
+  /// none to give.
+  ///
+  /// It fires on the day [estimate] says the car comes within
+  /// [approachDistance] of [dueOdometer], at the notification hour; on the
+  /// next one if that has passed. Only when the latest reading is still
+  /// short of that point (closer than that, the alerts from fresh readings
+  /// cover it), the date is within `MileageEstimator.maxHorizonMonths`, and,
+  /// for a rule that also counts months, it comes before that series'
+  /// first notification at [dateSeriesStart]: the earlier threshold gets
+  /// the first word, and the dated series is not moved onto a guess.
+  static ReminderNotification? planEstimate({
+    required String vehicleNickname,
+    required String typeLabel,
+    required String distanceUnit,
+    required MileageEstimate estimate,
+    required int dueOdometer,
+    required int approachDistance,
+    required DateTime now,
+    DateTime? dateSeriesStart,
+  }) {
+    final target = dueOdometer - approachDistance;
+    if (estimate.latest.odometer >= target) return null;
+
+    final estimated = estimate.dateAt(target);
+    if (!MileageEstimator.withinHorizon(estimated, now)) return null;
+
+    var day = DateTime(estimated.year, estimated.month, estimated.day);
+    if (!NotificationService.fireTimeFor(day).isAfter(now)) {
+      day = DateTime(now.year, now.month, now.day);
+      if (!NotificationService.fireTimeFor(day).isAfter(now)) {
+        day = DateTime(now.year, now.month, now.day + 1);
+      }
+    }
+
+    if (dateSeriesStart != null) {
+      final start = DateTime(
+        dateSeriesStart.year,
+        dateSeriesStart.month,
+        dateSeriesStart.day,
+      );
+      if (!day.isBefore(start)) return null;
+    }
+
+    final remaining =
+        dueOdometer - estimate.odometerAt(NotificationService.fireTimeFor(day));
+    return ReminderNotification(
+      kind: ReminderNotificationKind.distanceEstimate,
+      date: day,
+      title: ReminderNotificationCopy.estimateTitle(
+        vehicleNickname,
+        typeLabel,
+        distanceRemaining: remaining,
+        distanceUnit: distanceUnit,
+      ),
+      body: ReminderNotificationCopy.estimateBody,
+    );
   }
 
   /// The [index]th notification date for a rule due on [due].

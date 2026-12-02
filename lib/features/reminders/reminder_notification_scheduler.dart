@@ -9,7 +9,10 @@ import '../../data/models/service_type.dart';
 import '../../data/repositories/providers.dart';
 import '../../services/notification_service.dart';
 import '../../services/notification_service_provider.dart';
+import '../../data/repositories/reminder_rule_repository.dart';
+import '../../data/repositories/vehicle_repository.dart';
 import 'distance_alert_planner.dart';
+import 'mileage_estimator.dart';
 import 'reminder_engine.dart';
 import 'reminder_engine_adapter.dart';
 import 'reminder_notification_ledger.dart';
@@ -65,6 +68,37 @@ class ReminderNotificationScheduler {
       if (rule == null || !rule.isActive || rule.deletedAt != null) {
         await notifications.cancelReminder(ruleId);
         await ledger.forget(ruleId);
+        // It may have been named in another rule's estimate, which its
+        // car's re-plan rewrites. A deleted rule can't say whether it counted
+        // distance, so its car is re-planned whenever unsure.
+        if (rule == null || rule.intervalDistance != null) {
+          final vehicleId =
+              rule?.vehicleId ?? await ruleRepository.vehicleIdOf(ruleId);
+          if (vehicleId != null) {
+            await _rescheduleVehicle(
+              vehicleId,
+              ruleRepository,
+              vehicleRepository,
+              notifications,
+              ledger,
+            );
+          }
+        }
+        return;
+      }
+
+      // A distance rule's estimate may share a notification with its car's
+      // other rules, so the whole car is re-planned. Its own set goes first,
+      // as for any rule, whatever ids it was scheduled under.
+      if (rule.intervalDistance != null) {
+        await notifications.cancelReminder(ruleId);
+        await _rescheduleVehicle(
+          rule.vehicleId,
+          ruleRepository,
+          vehicleRepository,
+          notifications,
+          ledger,
+        );
         return;
       }
 
@@ -77,14 +111,25 @@ class ReminderNotificationScheduler {
 
       final now = DateTime.now();
       final countDelivered = await _canDeliver(notifications);
-      final planned = await _plan(rule, vehicle, ledger, now, countDelivered);
+      final plan = await _plan(
+        rule,
+        vehicle,
+        ledger,
+        now,
+        countDelivered,
+        _paceOf(vehicleRepository, now),
+      );
 
       // Nothing of the old set survives the cancel, so the ledger must stop
       // expecting it before anything below can fail; otherwise it would later
       // count notifications that never fired as unopened.
       await ledger.recordScheduled(ruleId, const []);
       await notifications.cancelReminder(ruleId);
-      if (planned == null) return;
+      final planned = plan.reminder;
+      if (planned == null) {
+        await _recordEstimate(ledger, ruleId, plan, const [], now);
+        return;
+      }
 
       // Only rescheduleAll sees every rule, so here the iOS cap is respected
       // by filling just the room that is left.
@@ -97,6 +142,7 @@ class ReminderNotificationScheduler {
         limit: room,
       );
       await ledger.recordScheduled(ruleId, scheduled);
+      await _recordEstimate(ledger, ruleId, plan, scheduled, now);
     });
   }
 
@@ -113,62 +159,232 @@ class ReminderNotificationScheduler {
     final notifications = _ref.read(notificationServiceProvider);
     final ledger = _ref.read(reminderNotificationLedgerProvider);
 
-    return _serialized(() async {
-      // These streams close without emitting if the database is torn down
-      // while startup is still in flight, and `first` throws on an empty
-      // stream. There is nothing to schedule in that case, so bail rather
-      // than blow up.
-      final rules = await _firstOrNull(ruleRepository.watchAllActiveRules());
-      final vehicles = await _firstOrNull(vehicleRepository.watchAllVehicles());
-      if (rules == null || vehicles == null) return;
-
-      final byId = {for (final vehicle in vehicles) vehicle.id: vehicle};
-
-      final now = DateTime.now();
-      final countDelivered = await _canDeliver(notifications);
-      final reminders = <ScheduledReminder>[];
-
-      for (final rule in rules) {
-        final vehicle = byId[rule.vehicleId];
-        if (vehicle == null) continue;
-
-        final planned = await _plan(rule, vehicle, ledger, now, countDelivered);
-        if (planned != null) reminders.add(planned);
-      }
-
-      // Re-planning cancels every pending set, including rules that get nothing
-      // new; clear the ledger first so a failure below can't leave it
-      // expecting notifications that no longer exist.
-      for (final rule in rules) {
-        await ledger.recordScheduled(rule.id, const []);
-      }
-      final scheduled = await notifications.rescheduleAll(
-        reminders,
+    return _serialized(
+      () => _rescheduleEverything(
+        ruleRepository,
+        vehicleRepository,
+        notifications,
+        ledger,
         odometerNudgeDate: odometerNudgeDate,
-        now: now,
-        // An alert on screen stays while it is still true, however old the
-        // reading; one whose rule was serviced or deleted goes.
-        liveDistanceAlerts: {
-          for (final alert in _distanceAlerts(
-            rules,
-            byId,
-            now,
-            requireFresh: false,
-          ))
-            alert.ruleId,
-        },
+      ),
+    );
+  }
+
+  /// [rescheduleAll]'s work, run inside [_serialized].
+  Future<void> _rescheduleEverything(
+    ReminderRuleRepository ruleRepository,
+    VehicleRepository vehicleRepository,
+    NotificationService notifications,
+    ReminderNotificationLedger ledger, {
+    DateTime? odometerNudgeDate,
+  }) async {
+    // These streams close without emitting if the database is torn down
+    // while startup is still in flight, and `first` throws on an empty
+    // stream. There is nothing to schedule in that case, so bail rather
+    // than blow up.
+    final rules = await _firstOrNull(ruleRepository.watchAllActiveRules());
+    final vehicles = await _firstOrNull(vehicleRepository.watchAllVehicles());
+    if (rules == null || vehicles == null) return;
+
+    final byId = {for (final vehicle in vehicles) vehicle.id: vehicle};
+
+    final now = DateTime.now();
+    final countDelivered = await _canDeliver(notifications);
+    final paceOf = _paceOf(vehicleRepository, now);
+    var plans = <String, _RulePlan>{};
+
+    for (final rule in rules) {
+      final vehicle = byId[rule.vehicleId];
+      if (vehicle == null) continue;
+
+      plans[rule.id] = await _plan(
+        rule,
+        vehicle,
+        ledger,
+        now,
+        countDelivered,
+        paceOf,
       );
-      for (final reminder in reminders) {
-        await ledger.recordScheduled(
-          reminder.ruleId,
-          scheduled[reminder.ruleId] ?? const [],
+    }
+    final combined = _combineEstimates(plans, byId);
+    plans = combined.plans;
+    final reminders = [for (final plan in plans.values) ?plan.reminder];
+
+    // Re-planning cancels every pending set, including rules that get nothing
+    // new; clear the ledger first so a failure below can't leave it
+    // expecting notifications that no longer exist.
+    for (final rule in rules) {
+      await ledger.recordScheduled(rule.id, const []);
+    }
+    final scheduled = await notifications.rescheduleAll(
+      reminders,
+      odometerNudgeDate: odometerNudgeDate,
+      now: now,
+      // An alert on screen stays while it is still true, however old the
+      // reading; one whose rule was serviced or deleted goes.
+      liveDistanceAlerts: {
+        for (final alert in _distanceAlerts(
+          rules,
+          byId,
+          now,
+          requireFresh: false,
+        ))
+          alert.ruleId,
+      },
+    );
+    for (final reminder in reminders) {
+      await ledger.recordScheduled(
+        reminder.ruleId,
+        scheduled[reminder.ruleId] ?? const [],
+      );
+    }
+    for (final MapEntry(key: ruleId, value: plan) in plans.entries) {
+      // A rule folded into another's estimate went out with that one.
+      final carrier = combined.carriers[ruleId] ?? ruleId;
+      await _recordEstimate(
+        ledger,
+        ruleId,
+        plan,
+        scheduled[carrier] ?? const [],
+        now,
+      );
+    }
+    await ledger.forgetAllExcept({for (final rule in rules) rule.id});
+
+    // After the re-plan, so nothing above can clear an alert just shown.
+    await _showDistanceAlerts(rules, byId, ledger, notifications, now);
+  }
+
+  /// Re-plans every rule of one car, for a change to one of them.
+  ///
+  /// Enough for estimates, which are only ever folded within a car, and
+  /// unlike [rescheduleAll] it leaves alone what isn't this car's: the
+  /// odometer nudge, and notifications already on screen.
+  Future<void> _rescheduleVehicle(
+    String vehicleId,
+    ReminderRuleRepository ruleRepository,
+    VehicleRepository vehicleRepository,
+    NotificationService notifications,
+    ReminderNotificationLedger ledger,
+  ) async {
+    final vehicle = await vehicleRepository.getVehicle(vehicleId);
+    final allRules = await _firstOrNull(ruleRepository.watchAllActiveRules());
+    if (allRules == null) return;
+    final rules = [
+      for (final rule in allRules)
+        if (rule.vehicleId == vehicleId) rule,
+    ];
+
+    final now = DateTime.now();
+    final plans = <String, _RulePlan>{};
+    if (vehicle != null) {
+      final countDelivered = await _canDeliver(notifications);
+      final paceOf = _paceOf(vehicleRepository, now);
+      for (final rule in rules) {
+        plans[rule.id] = await _plan(
+          rule,
+          vehicle,
+          ledger,
+          now,
+          countDelivered,
+          paceOf,
         );
       }
-      await ledger.forgetAllExcept({for (final rule in rules) rule.id});
+    }
+    final combined = _combineEstimates(plans, {vehicleId: ?vehicle});
 
-      // After the re-plan, so nothing above can clear an alert just shown.
-      await _showDistanceAlerts(rules, byId, ledger, notifications, now);
-    });
+    // Cleared before anything below can fail, as in rescheduleForRule.
+    for (final rule in rules) {
+      await ledger.recordScheduled(rule.id, const []);
+      await notifications.cancelScheduled(rule.id);
+    }
+
+    // Only rescheduleAll sees every rule, so here the iOS cap is respected
+    // by filling just the room that is left.
+    var room =
+        NotificationService.maxPendingReminders -
+        await notifications.pendingReminderCount();
+    final scheduled = <String, List<ReminderNotification>>{};
+    for (final MapEntry(key: ruleId, value: plan) in combined.plans.entries) {
+      final reminder = plan.reminder;
+      if (reminder == null) continue;
+      final sent = await notifications.scheduleReminder(
+        reminder,
+        now: now,
+        limit: room < 0 ? 0 : room,
+      );
+      room -= sent.length;
+      scheduled[ruleId] = sent;
+      await ledger.recordScheduled(ruleId, sent);
+    }
+    for (final MapEntry(key: ruleId, value: plan) in combined.plans.entries) {
+      final carrier = combined.carriers[ruleId] ?? ruleId;
+      await _recordEstimate(
+        ledger,
+        ruleId,
+        plan,
+        scheduled[carrier] ?? const [],
+        now,
+      );
+    }
+  }
+
+  /// Folds estimates for the same car on the same day into one.
+  ///
+  /// Each of them would send the person to the same screen for the same
+  /// reading, so they get one notification naming every reminder, carried by
+  /// the first rule. [carriers] maps each folded rule to the rule carrying it.
+  static ({Map<String, _RulePlan> plans, Map<String, String> carriers})
+  _combineEstimates(Map<String, _RulePlan> plans, Map<String, Vehicle> byId) {
+    final groups = <(String, DateTime), List<String>>{};
+    for (final MapEntry(key: ruleId, value: plan) in plans.entries) {
+      final estimate = plan.estimateNotification;
+      final reminder = plan.reminder;
+      if (estimate == null || reminder == null) continue;
+      groups
+          .putIfAbsent((reminder.vehicleId, estimate.date), () => [])
+          .add(ruleId);
+    }
+
+    final result = Map.of(plans);
+    final carriers = <String, String>{};
+    for (final MapEntry(key: (vehicleId, date), value: ruleIds)
+        in groups.entries) {
+      final vehicle = byId[vehicleId];
+      if (ruleIds.length < 2 || vehicle == null) continue;
+
+      final members = [for (final id in ruleIds) plans[id]!];
+      final carrier = ruleIds.first;
+      final notification = ReminderNotification(
+        kind: ReminderNotificationKind.distanceEstimate,
+        date: date,
+        title: ReminderNotificationCopy.combinedEstimateTitle(
+          vehicle.nickname,
+          [
+            for (final member in members)
+              (member.estimate!.label, member.estimate!.isCustom),
+          ],
+          distanceRemaining: members
+              .map((m) => m.estimate!.remaining)
+              .reduce((a, b) => a < b ? a : b),
+          distanceUnit: vehicle.odometerUnit,
+        ),
+        body: ReminderNotificationCopy.estimateBody,
+      );
+
+      for (final ruleId in ruleIds) {
+        final plan = plans[ruleId]!;
+        final dated = plan.reminder!.notifications
+            .where((n) => n.kind != ReminderNotificationKind.distanceEstimate)
+            .toList();
+        final notifications = ruleId == carrier
+            ? [notification, ...dated]
+            : dated;
+        result[ruleId] = plan.withNotifications(notifications);
+        if (ruleId != carrier) carriers[ruleId] = carrier;
+      }
+    }
+    return (plans: result, carriers: carriers);
   }
 
   /// Distance alerts that readings just saved for [vehicleIds] brought on,
@@ -320,45 +536,158 @@ class ReminderNotificationScheduler {
   }
 
   /// What [rule] should get from now on, or null when it gets nothing.
-  Future<ScheduledReminder?> _plan(
+  Future<_RulePlan> _plan(
     ReminderRule rule,
     Vehicle vehicle,
     ReminderNotificationLedger ledger,
     DateTime now,
     bool countDelivered,
+    Future<MileageEstimate?> Function(Vehicle vehicle) paceOf,
   ) async {
     final status = ReminderEngine.compute(
       rule: rule.toEngineInput(),
       vehicle: vehicle.toEngineContext(),
       now: now,
     );
+    final typeLabel = _labelFor(rule.type, rule.customTypeLabel);
 
-    // A distance-only rule has no due date, and must not fire on its own: the
-    // app only learns the odometer when the user enters it. Those rules rely
-    // on the odometer nudge bringing the user back instead.
+    // The dated series, for a rule that counts months.
     final dueDate = status.dueDate;
-    if (dueDate == null) return null;
-
-    final state = await ledger.reconcile(
-      rule.id,
-      dueDate: dueDate,
-      now: now,
-      countDelivered: countDelivered,
-    );
-
-    return ScheduledReminder(
-      ruleId: rule.id,
-      vehicleId: rule.vehicleId,
-      notifications: ReminderNotificationPlanner.plan(
+    var dated = const <ReminderNotification>[];
+    var muted = false;
+    if (dueDate != null) {
+      final state = await ledger.reconcile(
+        rule.id,
+        dueDate: dueDate,
+        now: now,
+        countDelivered: countDelivered,
+      );
+      muted = state.muted;
+      dated = ReminderNotificationPlanner.plan(
         vehicleNickname: vehicle.nickname,
-        typeLabel: _labelFor(rule.type, rule.customTypeLabel),
+        typeLabel: typeLabel,
         dueDate: dueDate,
         distanceRemaining: status.distanceRemaining,
         distanceUnit: vehicle.odometerUnit,
         unopenedStreak: state.unopenedStreak,
-        muted: state.muted,
+        muted: muted,
         now: now,
+      );
+    }
+
+    // Distance can't come due on a schedule: the app only knows the reading
+    // someone entered. With enough history, the car's pace gives a day worth
+    // asking for a fresh one (alerts from fresh readings cover the rest).
+    // Not for a rule that has gone quiet, and once per cycle.
+    final interval = rule.intervalDistance;
+    final dueOdometer = status.dueOdometer;
+    ReminderNotification? estimate;
+    ({String label, bool isCustom, int remaining})? estimateInfo;
+    if (!muted &&
+        interval != null &&
+        dueOdometer != null &&
+        !await ledger.estimateSent(
+          rule.id,
+          dueOdometer: dueOdometer,
+          now: now,
+        )) {
+      final pace = await paceOf(vehicle);
+      if (pace != null) {
+        estimate = ReminderNotificationPlanner.planEstimate(
+          vehicleNickname: vehicle.nickname,
+          typeLabel: typeLabel,
+          distanceUnit: vehicle.odometerUnit,
+          estimate: pace,
+          dueOdometer: dueOdometer,
+          approachDistance: DistanceAlertPlanner.approachThreshold(interval),
+          now: now,
+          dateSeriesStart: dueDate == null
+              ? null
+              : DateTime(
+                  dueDate.year,
+                  dueDate.month,
+                  dueDate.day - ReminderNotificationPlanner.dueSoonLeadDays,
+                ),
+        );
+        if (estimate != null) {
+          estimateInfo = (
+            label: typeLabel,
+            isCustom: ServiceType.fromName(rule.type) == ServiceType.custom,
+            remaining:
+                dueOdometer -
+                pace.odometerAt(NotificationService.fireTimeFor(estimate.date)),
+          );
+        }
+      }
+    }
+
+    if (dueDate == null && estimate == null) {
+      return _RulePlan(reminder: null, dueOdometer: dueOdometer);
+    }
+    return _RulePlan(
+      // Firing order: an estimate is only planned when it comes first.
+      reminder: ScheduledReminder(
+        ruleId: rule.id,
+        vehicleId: rule.vehicleId,
+        notifications: [?estimate, ...dated],
       ),
+      dueOdometer: dueOdometer,
+      estimate: estimateInfo,
+    );
+  }
+
+  /// The pace of each vehicle, read at most once per re-plan.
+  static Future<MileageEstimate?> Function(Vehicle) _paceOf(
+    VehicleRepository vehicles,
+    DateTime now,
+  ) {
+    final cache = <String, Future<MileageEstimate?>>{};
+    return (vehicle) => cache.putIfAbsent(vehicle.id, () async {
+      final readings = await vehicles.readingsSince(
+        vehicle.id,
+        now.subtract(const Duration(days: MileageEstimator.windowDays)),
+      );
+      final known = vehicle.odometerUpdatedAt;
+      final current = known == null
+          ? null
+          : OdometerSample(odometer: vehicle.odometer, at: known);
+      final pace = MileageEstimator.estimate([
+        for (final reading in readings)
+          OdometerSample(odometer: reading.odometer, at: reading.readAt),
+        // The row's own reading, in case it predates the history. Not when
+        // the history has it already: a service logged late stamps the row
+        // with today, and the same figure dated today would pass for a
+        // reading the car never showed today.
+        if (current != null &&
+            !readings.any((r) => r.odometer == current.odometer))
+          current,
+      ], now: now);
+      if (pace == null || current == null) return pace;
+      // Projected from what the car is known to read now, never from a lower
+      // figure the history happens to end on.
+      return current.odometer > pace.latest.odometer
+          ? MileageEstimate(perDay: pace.perDay, latest: current)
+          : pace;
+    });
+  }
+
+  /// Notes whether [ruleId]'s estimate made it into [scheduled], so it is
+  /// given once per cycle; see `ReminderNotificationLedger.estimateSent`.
+  static Future<void> _recordEstimate(
+    ReminderNotificationLedger ledger,
+    String ruleId,
+    _RulePlan plan,
+    List<ReminderNotification> scheduled,
+    DateTime now,
+  ) {
+    final estimate = scheduled
+        .where((n) => n.kind == ReminderNotificationKind.distanceEstimate)
+        .firstOrNull;
+    return ledger.recordEstimate(
+      ruleId,
+      dueOdometer: plan.dueOdometer,
+      firesAt: estimate?.firesAt,
+      now: now,
     );
   }
 
@@ -395,6 +724,45 @@ class ReminderNotificationScheduler {
     return type == ServiceType.custom
         ? (customLabel ?? type.label)
         : type.label;
+  }
+}
+
+/// What one rule gets from a re-plan.
+class _RulePlan {
+  const _RulePlan({
+    required this.reminder,
+    required this.dueOdometer,
+    this.estimate,
+  });
+
+  /// Its notifications, or null when it gets none.
+  final ScheduledReminder? reminder;
+
+  /// The reading it falls due at, for distance rules.
+  final int? dueOdometer;
+
+  /// What its estimate says, when it has one, for folding several into one.
+  final ({String label, bool isCustom, int remaining})? estimate;
+
+  ReminderNotification? get estimateNotification => reminder?.notifications
+      .where((n) => n.kind == ReminderNotificationKind.distanceEstimate)
+      .firstOrNull;
+
+  /// The same plan with [notifications] instead; none at all means no
+  /// reminder.
+  _RulePlan withNotifications(List<ReminderNotification> notifications) {
+    final current = reminder!;
+    return _RulePlan(
+      reminder: notifications.isEmpty
+          ? null
+          : ScheduledReminder(
+              ruleId: current.ruleId,
+              vehicleId: current.vehicleId,
+              notifications: notifications,
+            ),
+      dueOdometer: dueOdometer,
+      estimate: estimate,
+    );
   }
 }
 

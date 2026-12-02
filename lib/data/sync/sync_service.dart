@@ -336,10 +336,16 @@ class SyncService {
         await _db
             .into(_db.vehicles)
             .insertOnConflictUpdate(SyncPayloads.vehicleFromRemote(row));
-        if (local == null) return true;
         final applied = await (_db.select(
           _db.vehicles,
         )..where((v) => v.id.equals(id))).getSingle();
+        // Another member's reading feeds this phone's mileage estimate.
+        // Local-only table, so recording it queues nothing.
+        final readAt = applied.odometerUpdatedAt;
+        if (readAt != null && applied.deletedAt == null) {
+          await _db.vehicleDao.recordReading(id, applied.odometer, readAt);
+        }
+        if (local == null) return true;
         return applied.odometer != local.odometer ||
             applied.odometerUnit != local.odometerUnit ||
             applied.odometerUpdatedAt != local.odometerUpdatedAt ||
@@ -353,6 +359,14 @@ class SyncService {
         await _db
             .into(_db.serviceRecords)
             .insertOnConflictUpdate(SyncPayloads.serviceRecordFromRemote(row));
+        // Its reading joins this phone's history, or leaves it when the
+        // record was deleted or its reading corrected elsewhere.
+        await _db.serviceRecordDao.followReading(
+          local,
+          await (_db.select(
+            _db.serviceRecords,
+          )..where((r) => r.id.equals(id))).getSingleOrNull(),
+        );
         // Logging a service re-bases its rule, which arrives as its own row.
         return false;
       case SyncEntity.reminderRule:

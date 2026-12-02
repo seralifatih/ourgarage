@@ -107,6 +107,15 @@ class VehicleRepository {
     return _dao.updateOdometer(id, value, _now());
   }
 
+  /// [vehicleId]'s readings since [since], oldest first; see
+  /// `OdometerReadings`.
+  Future<List<OdometerReading>> readingsSince(
+    String vehicleId,
+    DateTime since,
+  ) {
+    return _dao.readingsSince(vehicleId, since);
+  }
+
   /// Soft-deletes the vehicle and cascades the tombstone to its service records
   /// and reminder rules.
   Future<void> softDeleteVehicle(String id) {

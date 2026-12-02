@@ -717,6 +717,47 @@ void main() {
       await tapped;
     });
 
+    test('a distance estimate opens the odometer screen', () async {
+      // Scheduled with its own payload...
+      await service.scheduleReminder(
+        ScheduledReminder(
+          ruleId: 'rule-1',
+          vehicleId: 'vehicle-1',
+          notifications: [
+            ReminderNotification(
+              kind: ReminderNotificationKind.distanceEstimate,
+              date: DateTime(2026, 9, 10),
+              title: 'Blue Civic: Oil change in about 500 km',
+              body: 'Estimated from your recent readings.',
+            ),
+          ],
+        ),
+        now: DateTime(2026, 6, 15),
+      );
+      final payload = plugin.scheduled.single.payload!;
+      expect(payload, contains('"odometerEstimate":true'));
+
+      // ...which a tap reads as "update the odometer".
+      final tapped = expectLater(
+        service.taps,
+        emits(
+          isA<NotificationTap>().having(
+            (t) => t.isOdometerNudge,
+            'isOdometerNudge',
+            isTrue,
+          ),
+        ),
+      );
+      plugin.responseCallback!(
+        NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+          payload: payload,
+        ),
+      );
+      await tapped;
+    });
+
     test('an unreadable payload emits nothing rather than throwing', () async {
       final emitted = <NotificationTap>[];
       final subscription = service.taps.listen(emitted.add);

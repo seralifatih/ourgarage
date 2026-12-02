@@ -25,6 +25,35 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
         .watch();
   }
 
+  /// The row with [id], deleted or not.
+  Future<ServiceRecord?> _row(String id) {
+    return (select(
+      serviceRecords,
+    )..where((r) => r.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Keeps the reading history in step with a record that went from
+  /// [before] to [after]: a deleted record, or a corrected reading or date,
+  /// takes its old reading out of the history, so a typo fixed here doesn't
+  /// skew the mileage estimate for a year. Shared with the sync merge.
+  Future<void> followReading(
+    ServiceRecord? before,
+    ServiceRecord? after,
+  ) async {
+    (String, int, DateTime)? reading(ServiceRecord? r) {
+      final odometer = r?.odometer;
+      if (r == null || odometer == null || r.deletedAt != null) return null;
+      return (r.vehicleId, odometer, r.performedAt);
+    }
+
+    final old = reading(before);
+    final now = reading(after);
+    if (old == now) return;
+    final vehicles = attachedDatabase.vehicleDao;
+    if (old != null) await vehicles.forgetReading(old.$1, old.$2, old.$3);
+    if (now != null) await vehicles.recordReading(now.$1, now.$2, now.$3);
+  }
+
   Future<ServiceRecord?> getRecord(String id) {
     return (select(
       serviceRecords,
@@ -49,10 +78,12 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
 
   Future<bool> updateRecord(String id, ServiceRecordsCompanion changes) {
     return transaction(() async {
+      final before = await _row(id);
       final updated = await (update(
         serviceRecords,
       )..where((r) => r.id.equals(id) & r.deletedAt.isNull())).write(changes);
       if (updated == 0) return false;
+      await followReading(before, await _row(id));
 
       await attachedDatabase.enqueueServiceRecord(
         id,
@@ -65,6 +96,7 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
 
   Future<bool> softDeleteRecord(String id, DateTime deletedAt) {
     return transaction(() async {
+      final before = await _row(id);
       final updated =
           await (update(
             serviceRecords,
@@ -75,6 +107,7 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
             ),
           );
       if (updated == 0) return false;
+      await followReading(before, await _row(id));
 
       await attachedDatabase.enqueueServiceRecord(
         id,
@@ -91,6 +124,7 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
   /// other method here — so that an undo can find its target.
   Future<bool> restoreRecord(String id, DateTime updatedAt) {
     return transaction(() async {
+      final before = await _row(id);
       final updated =
           await (update(
             serviceRecords,
@@ -101,6 +135,7 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
             ),
           );
       if (updated == 0) return false;
+      await followReading(before, await _row(id));
 
       // An undo is an ordinary change carrying a newer updatedAt, so
       // last-write-wins lets it beat the delete it is undoing.
@@ -134,6 +169,17 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
       );
 
       if (odometer == null) return;
+
+      // A reading at the service's date, even one below today's: it is
+      // history, and the estimate wants it.
+      final performedAt = record.performedAt.present
+          ? record.performedAt.value
+          : now;
+      await attachedDatabase.vehicleDao.recordReading(
+        vehicleId,
+        odometer,
+        performedAt,
+      );
 
       final vehicle =
           await (select(vehicles)

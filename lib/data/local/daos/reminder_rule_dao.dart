@@ -38,6 +38,14 @@ class ReminderRuleDao extends DatabaseAccessor<AppDatabase>
         .watch();
   }
 
+  /// The vehicle the rule with [id] belongs to, deleted or not.
+  Future<String?> vehicleIdOf(String id) async {
+    final rule = await (select(
+      reminderRules,
+    )..where((r) => r.id.equals(id))).getSingleOrNull();
+    return rule?.vehicleId;
+  }
+
   Future<ReminderRule?> getRule(String id) {
     return (select(
       reminderRules,

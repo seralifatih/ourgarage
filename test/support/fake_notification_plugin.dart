@@ -17,6 +17,9 @@ class FakeNotificationPlugin implements NotificationPlugin {
   /// When each id was scheduled for, so tests can assert on timing.
   final scheduledDates = <int, tz.TZDateTime>{};
 
+  /// What each id was scheduled to say.
+  final scheduledTitles = <int, String?>{};
+
   int cancelAllCount = 0;
 
   @override
@@ -37,6 +40,7 @@ class FakeNotificationPlugin implements NotificationPlugin {
   }) async {
     scheduledIds.add(id);
     scheduledDates[id] = scheduledDate;
+    scheduledTitles[id] = title;
   }
 
   /// Notifications shown immediately, by id, as (title, body).

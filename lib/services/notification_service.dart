@@ -22,6 +22,10 @@ enum ReminderNotificationKind {
   /// Sent instead of the next reminder after several went unopened; the rule
   /// then stops notifying until the user turns it back on.
   goingQuiet,
+
+  /// When the car's recent pace says a distance reminder is probably close.
+  /// An estimate: it asks for a fresh reading, and a tap opens that screen.
+  distanceEstimate,
 }
 
 /// One OS notification planned for a reminder rule.
@@ -380,10 +384,10 @@ class NotificationService {
   /// Opens the system Settings page where notifications are switched on.
   Future<bool> openSettings() => _plugin.openNotificationSettings();
 
-  /// Most notifications one rule ever has pending: due soon, due today,
-  /// `ReminderNotificationPlanner.maxUnopened` overdue ones and the "going
-  /// quiet" one.
-  static const int maxSlotsPerRule = 7;
+  /// Most notifications one rule ever has pending: a distance estimate, due
+  /// soon, due today, `ReminderNotificationPlanner.maxUnopened` overdue ones
+  /// and the "going quiet" one.
+  static const int maxSlotsPerRule = 8;
 
   /// How many reminder notifications may be pending at once.
   ///
@@ -418,10 +422,11 @@ class NotificationService {
           body: notification.body,
           notificationDetails: _reminderDetails,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          payload: jsonEncode({
-            'vehicleId': reminder.vehicleId,
-            'ruleId': reminder.ruleId,
-          }),
+          payload: jsonEncode(
+            notification.kind == ReminderNotificationKind.distanceEstimate
+                ? {'odometerEstimate': true, 'vehicleId': reminder.vehicleId}
+                : {'vehicleId': reminder.vehicleId, 'ruleId': reminder.ruleId},
+          ),
         );
         scheduled.add(notification);
       }
@@ -467,12 +472,18 @@ class NotificationService {
 
   /// Cancels every notification pending for [ruleId].
   Future<void> cancelReminder(String ruleId) async {
-    for (var slot = 0; slot < maxSlotsPerRule; slot++) {
-      await _plugin.cancel(reminderNotificationId(ruleId, slot: slot));
-    }
+    await cancelScheduled(ruleId);
     // A distance alert still on screen is out of date once the rule is
     // re-planned (a service logged, the rule deleted or switched off).
     await _plugin.cancel(distanceAlertNotificationId(ruleId));
+  }
+
+  /// Cancels [ruleId]'s scheduled notifications only, leaving anything of
+  /// its already on screen: for re-planning a rule nobody acted on.
+  Future<void> cancelScheduled(String ruleId) async {
+    for (var slot = 0; slot < maxSlotsPerRule; slot++) {
+      await _plugin.cancel(reminderNotificationId(ruleId, slot: slot));
+    }
   }
 
   /// Cancels everything pending and re-schedules from [reminders].
@@ -728,7 +739,9 @@ class NotificationService {
       final decoded = jsonDecode(payload);
       if (decoded is! Map<String, dynamic>) return null;
 
-      if (decoded['nudge'] == true) {
+      // A distance estimate asks for a fresh reading, as the nudge does, so
+      // it opens the same screen.
+      if (decoded['nudge'] == true || decoded['odometerEstimate'] == true) {
         return const NotificationTap.odometerNudge();
       }
 

@@ -195,6 +195,32 @@ class SyncStates extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Odometer readings this device has seen, kept to estimate how far each car
+/// goes in a day.
+///
+/// Device-local and never synced: each phone records what it learns, from
+/// readings typed in here, services logged with a reading, and readings that
+/// arrive from household members. No foreign key, so nothing that removes a
+/// vehicle has to know about this table; a stray row only feeds an estimate
+/// for a car that no longer exists.
+@TableIndex(
+  name: 'odometer_readings_vehicle_read_at',
+  columns: {#vehicleId, #readAt},
+)
+class OdometerReadings extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get vehicleId => text()();
+  IntColumn get odometer => integer()();
+  DateTimeColumn get readAt => dateTime()();
+
+  // The same reading reaches a phone more than once (typed, then echoed
+  // back by a sync), so it is stored once.
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {vehicleId, odometer, readAt},
+  ];
+}
+
 @DriftDatabase(
   tables: [
     Vehicles,
@@ -203,6 +229,7 @@ class SyncStates extends Table {
     HouseholdEntitlements,
     SyncQueue,
     SyncStates,
+    OdometerReadings,
   ],
   daos: [
     VehicleDao,
@@ -219,7 +246,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -266,6 +293,24 @@ class AppDatabase extends _$AppDatabase {
           WHERE interval_distance IS NOT NULL
             AND last_done_odometer IS NULL
             AND distance_baseline IS NULL
+        ''');
+      }
+      if (from < 5) {
+        // v5 added the reading history. It starts from what is already here:
+        // every service logged with a reading, and each car's current
+        // reading. Deleted services are skipped; their readings may have
+        // been typos.
+        await m.createTable(odometerReadings);
+        await m.createIndex(odometerReadingsVehicleReadAt);
+        await customStatement('''
+          INSERT OR IGNORE INTO odometer_readings (vehicle_id, odometer, read_at)
+          SELECT vehicle_id, odometer, performed_at FROM service_records
+          WHERE odometer IS NOT NULL AND deleted_at IS NULL
+        ''');
+        await customStatement('''
+          INSERT OR IGNORE INTO odometer_readings (vehicle_id, odometer, read_at)
+          SELECT id, odometer, odometer_updated_at FROM vehicles
+          WHERE odometer_updated_at IS NOT NULL AND deleted_at IS NULL
         ''');
       }
     },

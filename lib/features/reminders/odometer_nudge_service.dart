@@ -10,6 +10,7 @@ import '../../services/notification_service_provider.dart';
 import 'odometer_nudge_planner.dart';
 import 'reminder_engine.dart';
 import 'reminder_engine_adapter.dart';
+import 'reminder_notification_scheduler.dart';
 
 /// A rule that came due as a direct result of a fresh odometer reading.
 class DueAfterUpdate {
@@ -77,14 +78,16 @@ class OdometerNudgeService {
     final notifications = _ref.read(notificationServiceProvider);
     final vehicleRepository = _ref.read(vehicleRepositoryProvider);
     final ruleRepository = _ref.read(reminderRuleRepositoryProvider);
+    final ledger = _ref.read(reminderNotificationLedgerProvider);
 
     final vehicles = await _firstOrNull(vehicleRepository.watchAllVehicles());
     final rules = await _firstOrNull(ruleRepository.watchAllActiveRules());
     if (vehicles == null || rules == null) return;
 
+    final asOf = now ?? DateTime.now();
     final plan = OdometerNudgePlanner.plan(
       vehicles: _toNudgeState(vehicles, rules),
-      now: now ?? DateTime.now(),
+      now: asOf,
       intervalDays: AppConstants.odometerNudgeIntervalDays,
       from: from,
     );
@@ -94,9 +97,29 @@ class OdometerNudgeService {
       return;
     }
 
+    // A day that already has a distance estimate doesn't get the nudge too:
+    // both ask for a reading and open the same screen. It skips to its next
+    // turn rather than the next day, which would only nag twice in a row.
+    final estimateDays = await ledger.estimateDays(now: asOf);
+    var nudgeDate = plan.nextNudgeDate!;
+    for (
+      var skips = 0;
+      skips < 12 &&
+          estimateDays.contains(
+            DateTime(nudgeDate.year, nudgeDate.month, nudgeDate.day),
+          );
+      skips++
+    ) {
+      nudgeDate = DateTime(
+        nudgeDate.year,
+        nudgeDate.month,
+        nudgeDate.day + AppConstants.odometerNudgeIntervalDays,
+      );
+    }
+
     await notifications.cancelOdometerNudge();
     await notifications.scheduleOdometerNudge(
-      plan.nextNudgeDate!,
+      nudgeDate,
       title: plan.title!,
       body: plan.body!,
       now: now,

@@ -6,7 +6,9 @@ import '../sync_enqueue.dart';
 
 part 'vehicle_dao.g.dart';
 
-@DriftAccessor(tables: [Vehicles, ServiceRecords, ReminderRules])
+@DriftAccessor(
+  tables: [Vehicles, ServiceRecords, ReminderRules, OdometerReadings],
+)
 class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
   VehicleDao(super.db);
 
@@ -91,6 +93,13 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
         SyncOperation.upsert,
         vehicle.updatedAt.value,
       );
+      // A starting reading is the first point of the history.
+      final readAt = vehicle.odometerUpdatedAt.present
+          ? vehicle.odometerUpdatedAt.value
+          : null;
+      if (readAt != null && vehicle.odometer.present) {
+        await recordReading(vehicle.id.value, vehicle.odometer.value, readAt);
+      }
     });
   }
 
@@ -138,6 +147,7 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
       );
       await attachedDatabase.enqueueVehicle(id, SyncOperation.upsert, now);
       await anchorDistanceRules(id, value, now);
+      await recordReading(id, value, now);
 
       if (value >= existing.odometer) return true;
 
@@ -171,6 +181,48 @@ class VehicleDao extends DatabaseAccessor<AppDatabase> with _$VehicleDaoMixin {
       }
       return true;
     });
+  }
+
+  /// Remembers that [vehicleId] read [odometer] at [at], once.
+  Future<void> recordReading(String vehicleId, int odometer, DateTime at) {
+    return into(odometerReadings).insert(
+      OdometerReadingsCompanion.insert(
+        vehicleId: vehicleId,
+        odometer: odometer,
+        readAt: at,
+      ),
+      mode: InsertMode.insertOrIgnore,
+    );
+  }
+
+  /// Forgets the reading [recordReading] stored for these values, when the
+  /// service it came from is deleted or its reading or date is corrected.
+  Future<void> forgetReading(String vehicleId, int odometer, DateTime at) {
+    return (delete(odometerReadings)..where(
+          (r) =>
+              r.vehicleId.equals(vehicleId) &
+              r.odometer.equals(odometer) &
+              r.readAt.equals(at),
+        ))
+        .go();
+  }
+
+  /// [vehicleId]'s readings taken at or after [since], oldest first.
+  Future<List<OdometerReading>> readingsSince(
+    String vehicleId,
+    DateTime since,
+  ) {
+    return (select(odometerReadings)
+          ..where(
+            (r) =>
+                r.vehicleId.equals(vehicleId) &
+                r.readAt.isBiggerOrEqualValue(since),
+          )
+          ..orderBy([
+            (r) => OrderingTerm.asc(r.readAt),
+            (r) => OrderingTerm.asc(r.id),
+          ]))
+        .get();
   }
 
   /// Gives [vehicleId]'s distance rules that have nothing to count from

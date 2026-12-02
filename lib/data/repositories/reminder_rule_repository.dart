@@ -37,6 +37,9 @@ class ReminderRuleRepository {
 
   Future<ReminderRule?> getRule(String id) => _dao.getRule(id);
 
+  /// The vehicle the rule with [id] belongs to, even once it is deleted.
+  Future<String?> vehicleIdOf(String id) => _dao.vehicleIdOf(id);
+
   /// Whether any rule has ever been created, across all vehicles.
   ///
   /// Used to decide whether this is the user's first-ever reminder — the one

@@ -3292,6 +3292,308 @@ class SyncStatesCompanion extends UpdateCompanion<SyncState> {
   }
 }
 
+class $OdometerReadingsTable extends OdometerReadings
+    with TableInfo<$OdometerReadingsTable, OdometerReading> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OdometerReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _vehicleIdMeta = const VerificationMeta(
+    'vehicleId',
+  );
+  @override
+  late final GeneratedColumn<String> vehicleId = GeneratedColumn<String>(
+    'vehicle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _odometerMeta = const VerificationMeta(
+    'odometer',
+  );
+  @override
+  late final GeneratedColumn<int> odometer = GeneratedColumn<int>(
+    'odometer',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readAtMeta = const VerificationMeta('readAt');
+  @override
+  late final GeneratedColumn<DateTime> readAt = GeneratedColumn<DateTime>(
+    'read_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, vehicleId, odometer, readAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'odometer_readings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OdometerReading> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('vehicle_id')) {
+      context.handle(
+        _vehicleIdMeta,
+        vehicleId.isAcceptableOrUnknown(data['vehicle_id']!, _vehicleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_vehicleIdMeta);
+    }
+    if (data.containsKey('odometer')) {
+      context.handle(
+        _odometerMeta,
+        odometer.isAcceptableOrUnknown(data['odometer']!, _odometerMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_odometerMeta);
+    }
+    if (data.containsKey('read_at')) {
+      context.handle(
+        _readAtMeta,
+        readAt.isAcceptableOrUnknown(data['read_at']!, _readAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_readAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {vehicleId, odometer, readAt},
+  ];
+  @override
+  OdometerReading map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OdometerReading(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      odometer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer'],
+      )!,
+      readAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}read_at'],
+      )!,
+    );
+  }
+
+  @override
+  $OdometerReadingsTable createAlias(String alias) {
+    return $OdometerReadingsTable(attachedDatabase, alias);
+  }
+}
+
+class OdometerReading extends DataClass implements Insertable<OdometerReading> {
+  final int id;
+  final String vehicleId;
+  final int odometer;
+  final DateTime readAt;
+  const OdometerReading({
+    required this.id,
+    required this.vehicleId,
+    required this.odometer,
+    required this.readAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['odometer'] = Variable<int>(odometer);
+    map['read_at'] = Variable<DateTime>(readAt);
+    return map;
+  }
+
+  OdometerReadingsCompanion toCompanion(bool nullToAbsent) {
+    return OdometerReadingsCompanion(
+      id: Value(id),
+      vehicleId: Value(vehicleId),
+      odometer: Value(odometer),
+      readAt: Value(readAt),
+    );
+  }
+
+  factory OdometerReading.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OdometerReading(
+      id: serializer.fromJson<int>(json['id']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      odometer: serializer.fromJson<int>(json['odometer']),
+      readAt: serializer.fromJson<DateTime>(json['readAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'odometer': serializer.toJson<int>(odometer),
+      'readAt': serializer.toJson<DateTime>(readAt),
+    };
+  }
+
+  OdometerReading copyWith({
+    int? id,
+    String? vehicleId,
+    int? odometer,
+    DateTime? readAt,
+  }) => OdometerReading(
+    id: id ?? this.id,
+    vehicleId: vehicleId ?? this.vehicleId,
+    odometer: odometer ?? this.odometer,
+    readAt: readAt ?? this.readAt,
+  );
+  OdometerReading copyWithCompanion(OdometerReadingsCompanion data) {
+    return OdometerReading(
+      id: data.id.present ? data.id.value : this.id,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      odometer: data.odometer.present ? data.odometer.value : this.odometer,
+      readAt: data.readAt.present ? data.readAt.value : this.readAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OdometerReading(')
+          ..write('id: $id, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('odometer: $odometer, ')
+          ..write('readAt: $readAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, vehicleId, odometer, readAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OdometerReading &&
+          other.id == this.id &&
+          other.vehicleId == this.vehicleId &&
+          other.odometer == this.odometer &&
+          other.readAt == this.readAt);
+}
+
+class OdometerReadingsCompanion extends UpdateCompanion<OdometerReading> {
+  final Value<int> id;
+  final Value<String> vehicleId;
+  final Value<int> odometer;
+  final Value<DateTime> readAt;
+  const OdometerReadingsCompanion({
+    this.id = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.odometer = const Value.absent(),
+    this.readAt = const Value.absent(),
+  });
+  OdometerReadingsCompanion.insert({
+    this.id = const Value.absent(),
+    required String vehicleId,
+    required int odometer,
+    required DateTime readAt,
+  }) : vehicleId = Value(vehicleId),
+       odometer = Value(odometer),
+       readAt = Value(readAt);
+  static Insertable<OdometerReading> custom({
+    Expression<int>? id,
+    Expression<String>? vehicleId,
+    Expression<int>? odometer,
+    Expression<DateTime>? readAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (odometer != null) 'odometer': odometer,
+      if (readAt != null) 'read_at': readAt,
+    });
+  }
+
+  OdometerReadingsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? vehicleId,
+    Value<int>? odometer,
+    Value<DateTime>? readAt,
+  }) {
+    return OdometerReadingsCompanion(
+      id: id ?? this.id,
+      vehicleId: vehicleId ?? this.vehicleId,
+      odometer: odometer ?? this.odometer,
+      readAt: readAt ?? this.readAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (odometer.present) {
+      map['odometer'] = Variable<int>(odometer.value);
+    }
+    if (readAt.present) {
+      map['read_at'] = Variable<DateTime>(readAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OdometerReadingsCompanion(')
+          ..write('id: $id, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('odometer: $odometer, ')
+          ..write('readAt: $readAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3302,6 +3604,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $HouseholdEntitlementsTable(this);
   late final $SyncQueueTable syncQueue = $SyncQueueTable(this);
   late final $SyncStatesTable syncStates = $SyncStatesTable(this);
+  late final $OdometerReadingsTable odometerReadings = $OdometerReadingsTable(
+    this,
+  );
   late final Index serviceRecordsVehiclePerformedAt = Index(
     'service_records_vehicle_performed_at',
     'CREATE INDEX service_records_vehicle_performed_at ON service_records (vehicle_id, performed_at DESC)',
@@ -3313,6 +3618,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index syncQueueEntity = Index(
     'sync_queue_entity',
     'CREATE UNIQUE INDEX sync_queue_entity ON sync_queue (entity_type, entity_id)',
+  );
+  late final Index odometerReadingsVehicleReadAt = Index(
+    'odometer_readings_vehicle_read_at',
+    'CREATE INDEX odometer_readings_vehicle_read_at ON odometer_readings (vehicle_id, read_at)',
   );
   late final VehicleDao vehicleDao = VehicleDao(this as AppDatabase);
   late final ServiceRecordDao serviceRecordDao = ServiceRecordDao(
@@ -3335,9 +3644,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     householdEntitlements,
     syncQueue,
     syncStates,
+    odometerReadings,
     serviceRecordsVehiclePerformedAt,
     reminderRulesVehicleActive,
     syncQueueEntity,
+    odometerReadingsVehicleReadAt,
   ];
 }
 
@@ -5413,6 +5724,187 @@ typedef $$SyncStatesTableProcessedTableManager =
       SyncState,
       PrefetchHooks Function()
     >;
+typedef $$OdometerReadingsTableCreateCompanionBuilder =
+    OdometerReadingsCompanion Function({
+      Value<int> id,
+      required String vehicleId,
+      required int odometer,
+      required DateTime readAt,
+    });
+typedef $$OdometerReadingsTableUpdateCompanionBuilder =
+    OdometerReadingsCompanion Function({
+      Value<int> id,
+      Value<String> vehicleId,
+      Value<int> odometer,
+      Value<DateTime> readAt,
+    });
+
+class $$OdometerReadingsTableFilterComposer
+    extends Composer<_$AppDatabase, $OdometerReadingsTable> {
+  $$OdometerReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vehicleId => $composableBuilder(
+    column: $table.vehicleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get odometer => $composableBuilder(
+    column: $table.odometer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$OdometerReadingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $OdometerReadingsTable> {
+  $$OdometerReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vehicleId => $composableBuilder(
+    column: $table.vehicleId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get odometer => $composableBuilder(
+    column: $table.odometer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$OdometerReadingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OdometerReadingsTable> {
+  $$OdometerReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get vehicleId =>
+      $composableBuilder(column: $table.vehicleId, builder: (column) => column);
+
+  GeneratedColumn<int> get odometer =>
+      $composableBuilder(column: $table.odometer, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get readAt =>
+      $composableBuilder(column: $table.readAt, builder: (column) => column);
+}
+
+class $$OdometerReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OdometerReadingsTable,
+          OdometerReading,
+          $$OdometerReadingsTableFilterComposer,
+          $$OdometerReadingsTableOrderingComposer,
+          $$OdometerReadingsTableAnnotationComposer,
+          $$OdometerReadingsTableCreateCompanionBuilder,
+          $$OdometerReadingsTableUpdateCompanionBuilder,
+          (
+            OdometerReading,
+            BaseReferences<
+              _$AppDatabase,
+              $OdometerReadingsTable,
+              OdometerReading
+            >,
+          ),
+          OdometerReading,
+          PrefetchHooks Function()
+        > {
+  $$OdometerReadingsTableTableManager(
+    _$AppDatabase db,
+    $OdometerReadingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$OdometerReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OdometerReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OdometerReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> vehicleId = const Value.absent(),
+                Value<int> odometer = const Value.absent(),
+                Value<DateTime> readAt = const Value.absent(),
+              }) => OdometerReadingsCompanion(
+                id: id,
+                vehicleId: vehicleId,
+                odometer: odometer,
+                readAt: readAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String vehicleId,
+                required int odometer,
+                required DateTime readAt,
+              }) => OdometerReadingsCompanion.insert(
+                id: id,
+                vehicleId: vehicleId,
+                odometer: odometer,
+                readAt: readAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OdometerReadingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OdometerReadingsTable,
+      OdometerReading,
+      $$OdometerReadingsTableFilterComposer,
+      $$OdometerReadingsTableOrderingComposer,
+      $$OdometerReadingsTableAnnotationComposer,
+      $$OdometerReadingsTableCreateCompanionBuilder,
+      $$OdometerReadingsTableUpdateCompanionBuilder,
+      (
+        OdometerReading,
+        BaseReferences<_$AppDatabase, $OdometerReadingsTable, OdometerReading>,
+      ),
+      OdometerReading,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5429,4 +5921,6 @@ class $AppDatabaseManager {
       $$SyncQueueTableTableManager(_db, _db.syncQueue);
   $$SyncStatesTableTableManager get syncStates =>
       $$SyncStatesTableTableManager(_db, _db.syncStates);
+  $$OdometerReadingsTableTableManager get odometerReadings =>
+      $$OdometerReadingsTableTableManager(_db, _db.odometerReadings);
 }
