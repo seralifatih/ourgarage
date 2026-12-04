@@ -1,7 +1,13 @@
-// Generates the free printable PDFs into public/downloads/. Run locally
-// (`npm run pdfs`) when their content changes; outputs are committed.
+// Generates the free printable PDFs into public/downloads/, and the page-1
+// preview of the log into public/guides/. Run locally (`npm run pdfs`) when
+// their content changes; outputs are committed. The preview needs poppler's
+// `pdftoppm` on PATH (Windows: `winget install oschwartz10612.Poppler`).
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
 const outDir = fileURLToPath(new URL('../public/downloads/', import.meta.url));
@@ -15,6 +21,7 @@ const FILL = rgb(0.93, 0.97, 0.96);
 
 const LETTER = [612, 792];
 const LANDSCAPE = [792, 612];
+const A4_LANDSCAPE = [841.89, 595.28];
 const M = 36; // margin
 
 async function newDoc(title) {
@@ -76,46 +83,69 @@ function field(page, font, label, x, y, endX) {
 }
 
 // ---------- 1. Maintenance log ----------
-async function maintenanceLog() {
+// Laid out for US Letter landscape (792 x 612). Other sizes stretch the
+// horizontal positions by `k` and measure vertical ones from the page top, so
+// the Letter file stays byte-identical and A4 gets the same content.
+async function maintenanceLog(size, fileName) {
+  const [W, H] = size;
+  const k = (W - 2 * M) / (792 - 2 * M);
+  const sx = (dx) => M + dx * k; // x at offset dx from the left margin
+  const sc = (cs) => cs.map((c) => ({ ...c, w: c.w * k }));
   const { doc, font, bold } = await newDoc('Car Maintenance Log');
-  const cols = [
+  const cols = sc([
     { label: 'Date', w: 70 }, { label: 'Odometer', w: 70 }, { label: 'Service performed', w: 260 },
     { label: 'Parts / fluids', w: 150 }, { label: 'Shop or DIY', w: 110 }, { label: 'Cost', w: 60 },
-  ];
+  ]);
 
   // Page 1: vehicle details + log
-  let p = doc.addPage(LANDSCAPE);
+  let p = doc.addPage(size);
   header(p, bold, font, 'Car Maintenance Log', 'Write down every service the day it happens. The odometer reading matters as much as the date.');
-  const fy = 612 - 92;
-  field(p, font, 'Vehicle', M, fy, M + 250);
-  field(p, font, 'Year / make / model', M + 270, fy, M + 540);
-  field(p, font, 'Plate', M + 560, fy, 792 - M);
-  field(p, font, 'VIN', M, fy - 22, M + 360);
-  field(p, font, 'Oil type (from manual)', M + 380, fy - 22, 792 - M);
+  const fy = H - 92;
+  field(p, font, 'Vehicle', M, fy, sx(250));
+  field(p, font, 'Year / make / model', sx(270), fy, sx(540));
+  field(p, font, 'Plate', sx(560), fy, W - M);
+  field(p, font, 'VIN', M, fy - 22, sx(360));
+  field(p, font, 'Oil type (from manual)', sx(380), fy - 22, W - M);
   table(p, { x: M, y: fy - 40, cols, rows: 18, font, bold });
   footer(p, font);
 
   // Page 2: more log rows
-  p = doc.addPage(LANDSCAPE);
+  p = doc.addPage(size);
   header(p, bold, font, 'Car Maintenance Log (continued)', null);
-  table(p, { x: M, y: 612 - 64, cols, rows: 23, font, bold });
+  table(p, { x: M, y: H - 64, cols, rows: 23, font, bold });
   footer(p, font);
 
   // Page 3: what's due next
-  p = doc.addPage(LANDSCAPE);
+  p = doc.addPage(size);
   header(p, bold, font, 'What\'s Due Next', 'Copy each interval from your owner\'s manual. When you do a service, update "Last done" and work out "Next due".');
-  const due = [
+  const due = sc([
     { label: 'Item', w: 170 }, { label: 'Interval (miles)', w: 95 }, { label: 'Interval (months)', w: 95 },
     { label: 'Last done: date', w: 95 }, { label: 'Last done: miles', w: 95 }, { label: 'Next due: date / miles', w: 170 },
-  ];
-  const yEnd = table(p, { x: M, y: 612 - 84, cols: due, rows: 16, rowH: 22, font, bold });
+  ]);
+  const yEnd = table(p, { x: M, y: H - 84, cols: due, rows: 16, rowH: 22, font, bold });
   const items = ['Oil and filter', 'Tire rotation', 'Engine air filter', 'Cabin air filter', 'Brake fluid', 'Coolant',
     'Spark plugs', 'Transmission fluid', 'Wiper blades', 'Battery check', 'Registration renewal', 'Inspection'];
-  items.forEach((t, i) => p.drawText(t, { x: M + 4, y: 612 - 84 - 22 * (i + 2) + 7, size: 9, font, color: INK }));
+  items.forEach((t, i) => p.drawText(t, { x: M + 4, y: H - 84 - 22 * (i + 2) + 7, size: 9, font, color: INK }));
   p.drawText('Whichever comes first: if the mileage or the date arrives first, it\'s due.', { x: M, y: yEnd - 18, size: 9, font: bold, color: INK });
   footer(p, font);
 
-  writeFileSync(outDir + 'car-maintenance-log.pdf', await doc.save());
+  writeFileSync(outDir + fileName, await doc.save());
+}
+
+/** Renders page 1 of a downloaded PDF to an 800px-wide PNG (needs poppler's pdftoppm on PATH). */
+async function previewPng(pdfName, outPath) {
+  const tmp = mkdtempSync(join(tmpdir(), 'og-pdf-'));
+  try {
+    try {
+      execFileSync('pdftoppm', ['-png', '-f', '1', '-l', '1', '-singlefile', '-scale-to-x', '1600', '-scale-to-y', '-1', outDir + pdfName, join(tmp, 'p1')]);
+    } catch (e) {
+      if (e.code === 'ENOENT') throw new Error('pdftoppm not found: install poppler to render the PDF preview (see the note at the top of this script).');
+      throw e;
+    }
+    await sharp(join(tmp, 'p1.png')).resize(800).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(outPath);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 }
 
 // ---------- 2. Checklist ----------
@@ -182,6 +212,9 @@ async function checklist() {
   writeFileSync(outDir + 'car-maintenance-checklist.pdf', await doc.save());
 }
 
-await maintenanceLog();
+await maintenanceLog(LANDSCAPE, 'car-maintenance-log.pdf');
+await maintenanceLog(A4_LANDSCAPE, 'car-maintenance-log-a4.pdf');
 await checklist();
+const guidesDir = fileURLToPath(new URL('../public/guides/', import.meta.url));
+await previewPng('car-maintenance-log.pdf', guidesDir + 'car-maintenance-log-page-1.png');
 console.log('PDFs written to public/downloads/');

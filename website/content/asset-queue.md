@@ -7,6 +7,9 @@ always captioned as sample data. No hotlinked, stock or AI images that pretend
 to show a real car. Add an image as a `<figure class="fig">` block (screenshots:
 `fig fig-shot`) with `alt`, `width`, `height`, `loading="lazy"` and a caption;
 `npm run check` fails an `<img>` without alt, width or height.
+Exception: a printable's page preview sits right above its download box as
+`<figure class="download-preview">` with no caption, since the box below it
+says what it is.
 
 ## In use
 
@@ -19,6 +22,7 @@ to show a real car. Add an image as a `<figure class="fig">` block (screenshots:
 | disc-brake-parts.svg | how-long-do-brakes-last, how-long-do-brake-pads-last |
 | shots/01_garage.webp | share-car-maintenance-with-family, track-maintenance-multiple-cars, best-app-to-track-car-maintenance |
 | shots/02_reminders.webp | oil-change-reminder-app |
+| car-maintenance-log-page-1.png (from `npm run pdfs`) | car-maintenance-log-template |
 | shots/03_history.webp | car-service-records-for-resale, teen-driver-car-maintenance |
 
 ## Wanted: real photos

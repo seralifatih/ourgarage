@@ -33,7 +33,7 @@ const jsonLd: object[] = [
     '@type': 'Article',
     headline: data.title,
     description: data.description,
-    image: `${SITE_URL}/og.png`,
+    image: `${SITE_URL}${data.og_image?.src ?? '/og.png'}`,
     datePublished: published,
     dateModified: modified,
     mainEntityOfPage: url,
@@ -69,6 +69,7 @@ if (data.faq.length) {
   publishedTime={published}
   modifiedTime={modified}
   noindex={!isPublished(guide)}
+  ogImage={data.og_image}
 >
   <article class="wrap">
     <p class="article-meta" style="margin:28px 0 0"><a href="/guides/">Guides</a></p>

@@ -3,15 +3,20 @@ title: "Free Vehicle Maintenance Log Template (Printable PDF)"
 meta_title: "Free Vehicle Maintenance Log Template (Printable PDF)"
 description: "A free printable vehicle maintenance log for your car: date, odometer, work and cost columns, plus a page to track what's due next."
 publish_date: 2026-11-24
-updated_date: 2026-11-29
+updated_date: 2026-12-04
 tldr:
-  - "A free vehicle maintenance log template: a three-page printable PDF, no sign-up."
+  - "A free vehicle maintenance log template: a three-page printable PDF in US Letter or A4, or a Google Sheets copy. No sign-up."
   - "Pages 1 and 2 log each service: date, odometer, work, parts, shop and cost."
   - "Page 3 tracks what's due next by date and mileage, from your owner's manual."
   - "Fill in a row the same day as the service, and keep the log with your receipts."
 keywords: ["vehicle maintenance log", "car maintenance log", "auto maintenance log", "vehicle maintenance log template", "car maintenance log template", "car service record template"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "printable-car-maintenance-checklist"]
 cta_topic: "everything in your log"
+og_image:
+  src: "/guides/car-maintenance-log-page-1.png"
+  width: 800
+  height: 619
+  alt: "Printable car maintenance log, page 1"
 faq:
   - q: "What should a car maintenance log include?"
     a: "At minimum: the date, the odometer reading, the work done, the parts and fluids used, who did it and the cost. The odometer reading is the column people skip most and need most, because most service intervals are in miles."
@@ -19,13 +24,27 @@ faq:
     a: "A paper log is free, works anywhere and is easy to hand to a buyer. An app adds reminders, works from your phone at the shop and can be shared with other drivers. Many people use both: the app day to day and a printed history when they sell."
   - q: "Where should I keep a paper maintenance log?"
     a: "In the house with your receipts, not in the car. If the car is stolen or totaled, a log in the glovebox goes with it."
+  - q: "Is there a Google Sheets version?"
+    a: "Yes. [Make a copy in Google Sheets](https://docs.google.com/spreadsheets/d/1DqvvpINjBoAwOFwQmtIC0Wv1zPYH0piEn-GdM0f4J-k/copy) and it's saved to your own Google Drive. It has the same service log, and its \"What's Due Next\" tab works out the next due date and mileage for you."
 ---
 
 <p class="answer"><strong>Short answer:</strong> download the free three-page vehicle maintenance log below and print it. Pages 1 and 2 are a service log with columns for date, odometer, service, parts and fluids, shop or DIY, and cost. Page 3 is a "What's due next" table where you copy each interval from your owner's manual and work out when it's next due. Fill in a row every time the car is serviced, the same day.</p>
 
+<figure class="download-preview">
+  <img src="/guides/car-maintenance-log-page-1.png" alt="Printable car maintenance log, page 1" width="800" height="619">
+</figure>
+
 <div class="download">
-  <div><strong>Car Maintenance Log (PDF, 3 pages, US Letter)</strong>Service log + "What's due next" tracker. Free, no sign-up.</div>
-  <a class="dl-btn" href="/downloads/car-maintenance-log.pdf" download>Download PDF</a>
+  <div><strong>Car Maintenance Log (PDF, 3 pages)</strong>Service log + "What's due next" tracker. Free, no sign-up.</div>
+  <div class="dl-btns">
+    <a class="dl-btn" href="/downloads/car-maintenance-log.pdf" download>US Letter</a>
+    <a class="dl-btn" href="/downloads/car-maintenance-log-a4.pdf" download>A4</a>
+  </div>
+</div>
+
+<div class="download">
+  <div><strong>Prefer a spreadsheet?</strong>In the Google Sheets version, the "What's Due Next" tab works out the next due date and mileage for you.</div>
+  <a class="dl-btn" href="https://docs.google.com/spreadsheets/d/1DqvvpINjBoAwOFwQmtIC0Wv1zPYH0piEn-GdM0f4J-k/copy" target="_blank" rel="noopener">Make a copy in Google Sheets</a>
 </div>
 
 A maintenance log does two jobs. It tells you when the next service is due, and it proves the car was looked after when you sell it or make a warranty claim. The template is set up for both.
