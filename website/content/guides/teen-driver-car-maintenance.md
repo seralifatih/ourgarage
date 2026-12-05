@@ -12,6 +12,7 @@ keywords: ["teen driver car maintenance", "car maintenance for new drivers", "te
 related: ["how-often-to-check-tire-pressure", "share-car-maintenance-with-family", "printable-car-maintenance-checklist"]
 cta_topic: "the whole family"
 cta_body: "With Premium, share the car with your teen's iPhone, so you both see the same reminders and history."
+cta_free: false
 campaign: "teen-driver"
 faq:
   - q: "What car maintenance should a teenager know?"
