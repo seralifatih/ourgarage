@@ -34,9 +34,13 @@ When a car turns, the outside wheels travel farther than the inside ones. The di
 
 Every car has a differential, but how it's serviced depends on the drivetrain:
 
-- **Front-wheel drive:** the differential is usually built into the transaxle and often shares fluid with the transmission. In that case there's no separate differential service; see [how often to change transmission fluid](/guides/how-often-to-change-transmission-fluid/). Some front-wheel-drive transmissions do have a separate differential fluid, so check the manual.
-- **Rear-wheel drive:** a separate rear differential with its own gear oil.
-- **All-wheel drive and four-wheel drive:** often a front differential, a rear differential and a transfer case or power transfer unit, each with its own fluid and interval.
+| Drivetrain | Where the differential fluid is | Separate service? |
+|---|---|---|
+| Front-wheel drive | Usually inside the transaxle, often shared with the transmission | Usually not, but some have a separate differential fluid |
+| Rear-wheel drive | A rear differential with its own gear oil | Yes |
+| All-wheel and four-wheel drive | Often a front and a rear differential, plus a transfer case or power transfer unit | Yes, each with its own fluid and interval |
+
+Where a front-wheel-drive car shares the fluid, the service is the transmission's; see [how often to change transmission fluid](/guides/how-often-to-change-transmission-fluid/).
 
 The maintenance schedule in your owner's manual lists each one.
 
@@ -86,7 +90,7 @@ Your owner's manual lists every unit that needs servicing. If it lists more than
 
 Changing differential fluid usually means removing a drain plug or the differential cover, draining the old oil, and refilling through a fill plug to the correct level. It's quicker and cheaper than many services. A good shop checks the drained oil and the magnetic drain plug. A fine metallic paste is common, but chunks or flakes can point to wear.
 
-Record each fluid separately in your [car maintenance log](/guides/car-maintenance-log-template/) if your vehicle has more than one: front differential, rear differential and transfer case often have different intervals. On a truck or SUV that has towed, those records matter to the next owner; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+Record each fluid separately in your [car maintenance log](/guides/car-maintenance-log-template/) if your vehicle has more than one: front differential, rear differential and transfer case often have different intervals. A [car maintenance app](/guides/best-app-to-track-car-maintenance/) can hold a separate reminder for each one. On a truck or SUV that has towed, those records matter to the next owner; see [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

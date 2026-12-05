@@ -36,6 +36,15 @@ Transmission fluid cools and lubricates the transmission, and in an automatic it
 - **The fluid.** Each transmission specifies its own fluid. Using the wrong type can cause shifting problems or damage.
 - **How the car is used.** Heat is the main enemy. Towing, heavy loads, hilly terrain, stop-and-go traffic and hot climates all raise transmission temperatures.
 
+| Transmission | Fluid | Watch out for |
+|---|---|---|
+| Conventional automatic | The automatic transmission fluid your manual specifies | Many newer ones have no dipstick, so a shop checks the level |
+| CVT | A CVT-specific fluid | Never substitute a general-purpose fluid |
+| Dual-clutch | The fluid your manual specifies for that gearbox | Just as particular about fluid as a CVT |
+| Manual | Gear oil or a manual transmission fluid, occasionally automatic fluid | Some manuals list only an inspection, not a change |
+
+Whatever the type, the interval itself is in your owner's manual, usually with a shorter one on the severe schedule.
+
 ## Is "lifetime" transmission fluid really lifetime?
 
 Some manufacturers list no scheduled change under normal driving. That usually means the fluid is expected to last the transmission's design life under ideal conditions.
@@ -84,7 +93,7 @@ Treat towing as the main reason to change the fluid sooner, even if your daily d
 
 ## Keeping track
 
-Transmission fluid is easy to lose track of because the interval is long and many cars never get a reminder from the dashboard. When it's done, record the date, the mileage and the fluid used in your [car maintenance log](/guides/car-maintenance-log-template/). A record of transmission service is something buyers of high-mileage cars look for; see [keeping service records for resale](/guides/car-service-records-for-resale/). A mileage reminder works the same way as an [oil change reminder](/guides/oil-change-reminder-app/), just with a longer interval.
+Transmission fluid is easy to lose track of because the interval is long and many cars never get a reminder from the dashboard. When it's done, record the date, the mileage and the fluid used in your [car maintenance log](/guides/car-maintenance-log-template/). A record of transmission service is something buyers of high-mileage cars look for; see [keeping service records for resale](/guides/car-service-records-for-resale/). A mileage reminder works the same way as an [oil change reminder](/guides/oil-change-reminder-app/), just with a longer interval, and a [car maintenance app](/guides/best-app-to-track-car-maintenance/) can keep the record and the reminder in one place.
 
 ## The bottom line
 

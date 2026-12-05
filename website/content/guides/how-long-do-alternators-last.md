@@ -87,7 +87,7 @@ If you must drive it to a shop, keep the trip short, switch off everything you c
 
 Shops replace alternators with new or remanufactured units. Ask what warranty comes with the part. It's also worth having the drive belt and battery checked at the same time, since a worn belt or weak battery can shorten the new alternator's life.
 
-Keep the invoice and note the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/). An alternator replacement is a meaningful repair that a later buyer will want to see; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+Keep the invoice and note the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/) or a [car maintenance tracker](/guides/best-app-to-track-car-maintenance/). An alternator replacement is a meaningful repair that a later buyer will want to see; see [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

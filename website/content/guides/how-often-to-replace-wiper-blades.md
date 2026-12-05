@@ -49,6 +49,17 @@ That's why age matters as much as use. A car that's rarely driven still needs ne
 
 Run your finger gently along the rubber edge. It should feel smooth and flexible, not rough, nicked or stiff.
 
+## What is the symptom telling you?
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| Streaks or lines of water | A worn or hardened rubber edge | Replace the blades |
+| Smearing | A worn blade, or wax or road film on the glass | Clean the glass and the blade edge; replace if it continues |
+| Chattering or skipping | Hardened rubber, a bent arm or a weak arm spring | Replace the blades; if new ones chatter, have the arm checked |
+| Unwiped patches | A lifted blade or a bent frame | Replace the blade and check the arm |
+| Streaks from brand-new blades | Dirty or coated glass, the wrong size, or a blade not seated on the arm | Clean the glass, then check the size and the fit |
+| Fog on the inside of the glass | Not the wipers | See the last section below |
+
 ## Choosing replacement blades
 
 - **Get the right sizes.** The driver's and passenger's blades are often different lengths. The owner's manual, the old blades, or a parts store's fitting guide will give the sizes.
@@ -94,8 +105,8 @@ Wipers have no warning light and no mileage interval, which is why they often ge
 - **Replace them on a fixed date**, like the start of fall before the wet season, or every six months.
 - **Check them before a trip.** Our [road trip checklist](/guides/road-trip-car-checklist/) includes wipers and washer fluid, and the [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/) has a monthly box for them.
 
-Wipers are also one of the easiest checks to hand to a new driver; see [car maintenance for teen drivers](/guides/teen-driver-car-maintenance/).
+Wipers are also one of the easiest checks to hand to a new driver; see [car maintenance for teen drivers](/guides/teen-driver-car-maintenance/). If several people share the car, [one garage the whole household can see](/family/) means whoever notices the streaks can check when the blades were last changed.
 
 ## The bottom line
 
-If you can't remember when you last bought wiper blades, or they streak in the rain, replace them now with the sizes your manual or a fitting guide lists. Then pick a fixed date, such as the start of fall, and replace them every year, or every six months if you get hot summers or icy winters. Note the date in your [car maintenance log](/guides/car-maintenance-log-template/) so the next reminder starts from the real date.
+If you can't remember when you last bought wiper blades, or they streak in the rain, replace them now with the sizes your manual or a fitting guide lists. Then pick a fixed date, such as the start of fall, and replace them every year, or every six months if you get hot summers or icy winters. Note the date in your [car maintenance log](/guides/car-maintenance-log-template/), or set a yearly date reminder in a [car maintenance app](/guides/best-app-to-track-car-maintenance/), so the next reminder starts from the real date.

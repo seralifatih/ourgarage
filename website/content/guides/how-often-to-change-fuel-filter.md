@@ -32,6 +32,16 @@ The fuel filter catches dirt, rust and debris in the fuel before it reaches the 
 
 ## Does your car have a lifetime fuel filter?
 
+Three set-ups are common:
+
+| Car | Where the filter is | Replacement |
+|---|---|---|
+| Many modern gasoline cars | Inside the tank, part of the fuel pump module | Often no interval listed; replaced with the pump if it clogs |
+| Older gasoline cars | In the fuel line, under the car or in the engine bay | Often around 20,000 to 30,000 miles in older manuals |
+| Diesels | A separate filter, often with a water separator | Usually a regular interval, plus water draining |
+
+Your owner's manual's maintenance schedule says which applies to your car.
+
 On many modern gasoline cars, the filter is part of the fuel pump module inside the tank. Manufacturers often don't list a replacement interval for it, because it's intended to last a long time, often as long as the pump. If it does clog, it's usually replaced together with the pump.
 
 If your manual's maintenance schedule doesn't list a fuel filter, that's usually why. A shop that recommends a fuel filter replacement on such a car should be able to show you where the filter is.
@@ -86,7 +96,7 @@ On cars with an in-tank filter, the fuel pump and filter are usually one assembl
 
 ## Keeping track
 
-If your car has a serviceable filter, record the date and mileage each time it's changed in your [car maintenance log](/guides/car-maintenance-log-template/), since it's a part that's out of sight and easy to forget. On a diesel, record the water drains too. These are the kind of details a later buyer, especially of a diesel, looks for; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+If your car has a serviceable filter, record the date and mileage each time it's changed in your [car maintenance log](/guides/car-maintenance-log-template/), since it's a part that's out of sight and easy to forget. On a diesel, record the water drains too. A [maintenance tracking app](/guides/best-app-to-track-car-maintenance/) can remind you of both intervals. These are the kind of details a later buyer, especially of a diesel, looks for; see [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

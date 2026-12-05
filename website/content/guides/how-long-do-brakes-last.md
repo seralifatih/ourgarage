@@ -45,6 +45,18 @@ Most cars today have disc brakes at least on the front wheels:
 
 Some cars have drum brakes on the rear wheels, which use shoes inside a drum and generally wear more slowly.
 
+## How long does each brake part last?
+
+| Part | How long it usually lasts | Signs it's due |
+|---|---|---|
+| Pads | Wear fastest of all the parts | A persistent squeal from the wear indicator, or grinding |
+| Rotors | Often through one or two sets of pads, until worn below the minimum thickness | Pulsing when braking, deep grooves, a lip at the edge |
+| Calipers | Much of the car's life | Pulling to one side, one pad wearing faster, a hot wheel |
+| Hoses and lines | Much of the car's life | Cracked or bulging hoses, corroded lines |
+| Brake fluid | Ages on a time schedule in your manual | A soft or sinking pedal |
+
+The sections below cover each one, and your owner's manual gives the inspection intervals.
+
 ## How long do brake rotors last?
 
 Every time the pads clamp the rotor, a small amount of rotor wears away too, just much more slowly than the pads. Many rotors last through one or two sets of pads. Ranges of roughly 30,000 to 70,000 miles are often quoted, but there's no reliable mileage for your car. It depends on:
@@ -95,7 +107,7 @@ Use the parking brake regularly. One that's rarely applied can seize, especially
 
 ## When to have the brakes inspected
 
-Follow the inspection interval in your manual. A practical habit is to have the brakes checked at every [tire rotation](/guides/how-often-to-rotate-tires/), when the wheels are already off. Ask for the pad thickness and rotor condition to be noted on the invoice, and keep it. Over two or three services you'll see how fast your brakes wear and know when the next job is coming. Those invoices also answer a used-car buyer's brake questions; see [keeping service records for resale](/guides/car-service-records-for-resale/).
+Follow the inspection interval in your manual. A practical habit is to have the brakes checked at every [tire rotation](/guides/how-often-to-rotate-tires/), when the wheels are already off. Ask for the pad thickness and rotor condition to be noted on the invoice, and keep it. Over two or three services you'll see how fast your brakes wear and know when the next job is coming. A [car maintenance app](/guides/best-app-to-track-car-maintenance/) keeps those notes with the car, and if several people drive it, [sharing the records with your household](/family/) means whoever takes it in knows what was done last. Those invoices also answer a used-car buyer's brake questions; see [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

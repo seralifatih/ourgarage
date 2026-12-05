@@ -28,12 +28,15 @@ Power steering fluid is one of the quieter items on a car. It rarely needs atten
 
 ## Does your car have power steering fluid?
 
-There are two kinds of power steering:
+There are two main kinds of power steering, plus a mix of the two:
 
-- **Hydraulic power steering** uses a pump, usually driven by the engine's serpentine belt, to push fluid that helps turn the wheels. It has a fluid reservoir in the engine bay.
-- **Electric power steering** uses an electric motor instead. There's no pump and no fluid to check or change.
+| Type | How it helps you steer | Fluid to check |
+|---|---|---|
+| Hydraulic | A pump, usually driven by the serpentine belt, pushes fluid | Yes, in a reservoir in the engine bay |
+| Electro-hydraulic | An electric pump pushes fluid | Yes |
+| Electric | An electric motor, with no pump | None |
 
-Many newer cars use electric steering. Your owner's manual will tell you which you have: if it describes a power steering fluid reservoir and how to check it, you have hydraulic steering. Some systems are electro-hydraulic, using an electric pump with fluid, and they also need fluid checks.
+Many newer cars use electric steering. Your owner's manual will tell you which you have: if it describes a power steering fluid reservoir and how to check it, your car uses fluid.
 
 ## How often should you change power steering fluid?
 
@@ -85,7 +88,7 @@ Whichever way it's done, use only the specified fluid, don't overfill past the m
 
 ## Keeping track
 
-Add the power steering reservoir to your monthly fluid checks, next to the ones on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/). If your manual does list a change interval, record the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/) when it's done.
+Add the power steering reservoir to your monthly fluid checks, next to the ones on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/). If your manual does list a change interval, record the date and mileage in your [car maintenance log](/guides/car-maintenance-log-template/) when it's done, or set it as a reminder in a [maintenance app](/guides/best-app-to-track-car-maintenance/).
 
 ## The bottom line
 

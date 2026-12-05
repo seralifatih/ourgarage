@@ -53,8 +53,12 @@ Because the interval is time-based, it matters just as much for cars that are ra
 
 The type is printed on the reservoir cap and in the manual, usually as a DOT rating:
 
-- **DOT 3, DOT 4 and DOT 5.1** are glycol-based. DOT 4 and DOT 5.1 have higher boiling points than DOT 3. Despite its number, DOT 5.1 is glycol-based, not silicone.
-- **DOT 5** is silicone-based and is not interchangeable with the others.
+| Type | Base | Boiling point | Note |
+|---|---|---|---|
+| DOT 3 | Glycol | Lowest of the glycol types | Absorbs moisture over time |
+| DOT 4 | Glycol | Higher than DOT 3 | Absorbs moisture over time |
+| DOT 5.1 | Glycol, despite the number | Higher than DOT 3 | Not silicone, unlike DOT 5 |
+| DOT 5 | Silicone | Different chemistry from the others | Not interchangeable with the glycol types |
 
 Use only the type your manual specifies, and never mix silicone DOT 5 with the glycol types.
 
@@ -96,4 +100,4 @@ Changing brake fluid usually means bleeding the system: pushing new fluid throug
 
 ## The bottom line
 
-Find the brake fluid interval in your owner's manual, then find the date it was last changed in your records. If it's due, or you have no record and the car is more than a couple of years old, book a change or at least a moisture test. Write down the date in your [car maintenance log](/guides/car-maintenance-log-template/): a two- or three-year interval is easy to lose, and a date-based reminder, set up like an [oil change reminder](/guides/oil-change-reminder-app/), is the simplest way not to. For how it fits with the rest of the schedule, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Find the brake fluid interval in your owner's manual, then find the date it was last changed in your records. If it's due, or you have no record and the car is more than a couple of years old, book a change or at least a moisture test. Write down the date in your [car maintenance log](/guides/car-maintenance-log-template/): a two- or three-year interval is easy to lose, and a date-based reminder, set up like an [oil change reminder](/guides/oil-change-reminder-app/), is the simplest way not to. An [app that tracks car maintenance](/guides/best-app-to-track-car-maintenance/) can set one by date alone, which suits an item that ages with time. For how it fits with the rest of the schedule, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

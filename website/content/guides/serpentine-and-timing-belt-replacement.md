@@ -28,6 +28,18 @@ People often mix the two up, and the difference matters: one failure leaves you 
 
 [[cta]]
 
+## Serpentine belt vs timing belt at a glance
+
+| | Serpentine belt | Timing belt |
+|---|---|---|
+| What it does | Drives accessories such as the alternator, water pump, power steering pump and air conditioning | Keeps the crankshaft and camshafts in exact step |
+| Where it is | Visible, ribbed, at the front of the engine | Behind a cover, out of sight |
+| When to replace | Often around 60,000 to 100,000 miles, or when inspection shows wear | The mileage and time limit in your manual, often around 60,000 to 105,000 miles |
+| Warning before it fails | Cracks, fraying, glazing, squealing | Little or none |
+| If it breaks | The accessories stop: no charging, possible overheating, heavy steering | The engine stops, and on interference engines it can be badly damaged |
+
+Many engines have a timing chain instead of a timing belt; see below for how to tell.
+
 ## How often should a serpentine belt be replaced?
 
 The serpentine (or drive) belt is the visible ribbed belt at the front of the engine. It winds around several pulleys and drives the engine's accessories, which can include:
@@ -84,7 +96,7 @@ Some parts stores sell inexpensive belt wear gauges for ribbed belts. If anythin
 
 ## Keep the receipt
 
-A timing belt replacement is one of the most important records on a car with a belt engine. Used-car buyers ask about it, and without a receipt many assume it hasn't been done. If you buy a car with a timing belt and no proof it was replaced, treat it as overdue and have a shop check it, since the safe interval depends on both mileage and age. Record the date, the mileage and what was replaced in your [car maintenance log](/guides/car-maintenance-log-template/). See [keeping service records for resale](/guides/car-service-records-for-resale/).
+A timing belt replacement is one of the most important records on a car with a belt engine. Used-car buyers ask about it, and without a receipt many assume it hasn't been done. If you buy a car with a timing belt and no proof it was replaced, treat it as overdue and have a shop check it, since the safe interval depends on both mileage and age. Record the date, the mileage and what was replaced in your [car maintenance log](/guides/car-maintenance-log-template/). A [car maintenance app](/guides/best-app-to-track-car-maintenance/) can hold the next one as a single reminder by mileage or time, whichever comes first. See [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

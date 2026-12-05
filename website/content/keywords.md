@@ -81,6 +81,7 @@ printable-car-maintenance-checklist.
 | 40 | electric car maintenance (1,600, KD 24) | electric-car-maintenance | Hybrid (880, KD 20) as an H2 | — |
 | 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | — |
 | 42 | does changing your own oil void warranty (260, KD 33) | diy-maintenance-warranty | FTC source | — |
+| 43 | how long can you go without an oil change (1,300, KD 18; + how many miles over oil change 320, KD 9) | how-long-can-you-go-past-an-oil-change | Write first. GSC shows ~15 variants landing on how-often-to-change-oil at 50–96; that guide keeps the interval answer and links here | — |
 
 Low or no measurable demand (Semrush shows 20 or fewer, or no data): when was
 my last oil change, registration renewal reminder, managing a parent's car,
@@ -130,7 +131,7 @@ Synthetic oil intervals and the oil filter are covered inside how-often-to-chang
 |---|---|---|---|---|
 | 1 | how often to change oil | how-often-to-change-oil | R | scheduled (guide 1) |
 | 2 | oil change every 6 months or by mileage (whichever comes first) | oil-change-time-vs-mileage | R | covered by how-often-to-change-oil |
-| 3 | how long can you go past an oil change | overdue-oil-change | R | low demand (20/mo): FAQ in how-often-to-change-oil |
+| 3 | how long can you go past an oil change | how-long-can-you-go-past-an-oil-change | R | queue #43. The 20/mo figure was the wrong variant; "without an oil change" has 1,300 (Dec 2026) |
 | 4 | severe vs normal maintenance schedule: which one applies to me | severe-vs-normal-maintenance-schedule | R | covered by how-often-to-change-oil (H2) |
 | 5 | how often to check engine oil level | how-often-to-check-oil-level | R | covered by how-often-to-change-oil (H2) |
 | 6 | how often to change brake fluid | how-often-to-change-brake-fluid | R | scheduled 2026-12-07 |

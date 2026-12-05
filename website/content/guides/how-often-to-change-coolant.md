@@ -91,7 +91,7 @@ Coolant is only one part of the system. A few other parts wear out with age and 
 
 A coolant service drains the old coolant, sometimes flushes the system, and refills it with the right type and mix. Air pockets must be bled out, a step that varies by car. Many owners leave it to a shop, and coolant must be disposed of properly. It's toxic to people and animals and can taste sweet, so wipe up spills and keep it away from pets and children.
 
-Record the date, the mileage and the coolant used in your [car maintenance log](/guides/car-maintenance-log-template/). Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/).
+Record the date, the mileage and the coolant used in your [car maintenance log](/guides/car-maintenance-log-template/). Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/). A [car maintenance app](/guides/best-app-to-track-car-maintenance/) that reminds by date or mileage, whichever comes first, covers both limits. If more than one person drives the car, [keep the record where the whole household can see it](/family/), so everyone can see when it was last done.
 
 ## The bottom line
 
