@@ -85,7 +85,7 @@ printable-car-maintenance-checklist.
 | 38 | oil life monitor (390, KD 19) | oil-life-monitor-explained | Link to how-often-to-change-oil, which keeps the interval answer | — |
 | 39 | lease car maintenance (1,300, KD 22) | lease-car-maintenance | What the lease requires, keeping records for return | — |
 | 40 | electric car maintenance (1,600, KD 24) | electric-car-maintenance | Hybrid (880, KD 20) as an H2 | — |
-| 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | — |
+| 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | scheduled 2026-12-18 |
 | 42 | does changing your own oil void warranty (260, KD 33) | diy-maintenance-warranty | FTC source | — |
 | 43 | how long can you go without an oil change (1,300, KD 18; + how many miles over oil change 320, KD 9) | how-long-can-you-go-past-an-oil-change | GSC shows ~15 variants landing on how-often-to-change-oil at 50–96; that guide keeps the interval answer and links here | scheduled 2026-12-06 |
 
