@@ -15,7 +15,7 @@ cta_body: "Keep the log on your phone and get a notification when something fall
 campaign: "spreadsheet-vs-app"
 faq:
   - q: "Is there a free car maintenance spreadsheet template?"
-    a: "Yes. Our car maintenance log has a Google Sheets version you can copy to your own Drive, with a service log and a \"What's Due Next\" tab that works out the next due date and mileage. There's also a printable PDF."
+    a: "Yes. Our car maintenance log comes as an Excel file and as a Google Sheets copy for your own Drive, each with a service log and a \"What's Due Next\" tab that works out the next due date and mileage. There's also a printable PDF."
   - q: "Can a spreadsheet send me maintenance reminders?"
     a: "Not on its own. Google Sheets and Excel can highlight a row when a date passes, but only when you open the file. Sending an email or a phone notification takes scripts or automation tools, which you have to set up and keep working."
   - q: "Can I move my spreadsheet history into an app?"
@@ -38,7 +38,7 @@ The honest answer depends less on the tool than on you. A spreadsheet that you u
 - **It's yours for good.** The file doesn't depend on a company staying in business or an app staying in the App Store. You can keep it for as long as you own the car and hand it to the next owner.
 - **Sharing is free.** With a Google or Microsoft account, a shared file lets everyone in the household see and edit the same log.
 
-If you want a head start, our [car maintenance log template](/guides/car-maintenance-log-template/) has a Google Sheets copy with a service log and a tab that works out what's due next from your intervals.
+If you want a head start, our [car maintenance log template](/guides/car-maintenance-log-template/) has an Excel file and a Google Sheets copy, each with a service log and a tab that works out what's due next from your intervals.
 
 ## What does an app do better?
 

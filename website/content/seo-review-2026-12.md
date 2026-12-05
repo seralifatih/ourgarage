@@ -94,7 +94,7 @@
 **60 gün (Ocak)**
 
 - [x] Kuyruk sırası: #41 `car-maintenance-spreadsheet-vs-app` (12-18), #36 `100000-mile-maintenance` (12-19), #39 `lease-car-maintenance` (12-20), #31 `how-often-should-a-car-be-serviced` (12-21) yazıldı ve planlandı. #32 (yıkama) ve #34 (çalıştırma) arkaya.
-- [ ] Log sayfasına Excel sürümü.
+- [x] Log sayfasına Excel sürümü (`scripts/make-xlsx.py`, `public/downloads/car-maintenance-log.xlsx`).
 - [ ] Basılabilir belgeler için bağlantı çalışması: sürücü kursları, genç sürücü programları, kütüphane ve kaynak listeleri, kişisel finans blogları.
 - [ ] `best-app` sayfasını tarihli olarak aylık güncelle; CARFAX Car Care'i dürüstçe karşılaştır. "X alternative" sayfası açma.
 
