@@ -12,6 +12,7 @@ tldr:
 keywords: ["how to keep car service records", "car maintenance records for resale", "service history", "car maintenance log"]
 related: ["car-maintenance-schedule-by-mileage", "share-car-maintenance-with-family", "how-often-to-change-oil"]
 cta_topic: "your service history"
+cta_body: "Log every service with its date and mileage as it happens, so the history is complete when you sell."
 campaign: "records-resale"
 faq:
   - q: "Do vehicle history reports show all my maintenance?"

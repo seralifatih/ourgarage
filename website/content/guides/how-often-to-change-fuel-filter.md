@@ -11,6 +11,7 @@ tldr:
 keywords: ["fuel filter", "how often to change fuel filter", "fuel filter replacement", "diesel fuel filter"]
 related: ["car-maintenance-schedule-by-mileage", "low-mileage-car-maintenance", "car-service-records-for-resale"]
 cta_topic: "fuel filter changes"
+cta_body: "If your car has a serviceable filter, set its interval once and log each change with the mileage."
 faq:
   - q: "Does my car have a fuel filter that needs changing?"
     a: "Many modern gasoline cars have the fuel filter built into the fuel pump assembly inside the tank, with no scheduled replacement. Older cars and most diesels have a separate filter with a replacement interval. Your owner's manual's maintenance schedule will show it if yours needs one."

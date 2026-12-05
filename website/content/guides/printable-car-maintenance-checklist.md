@@ -12,6 +12,7 @@ tldr:
 keywords: ["car maintenance checklist", "printable car maintenance checklist", "car maintenance checklist pdf", "vehicle maintenance checklist", "monthly car maintenance checklist"]
 related: ["how-often-to-check-tire-pressure", "car-maintenance-log-template", "road-trip-car-checklist"]
 cta_topic: "your monthly checks"
+cta_body: "Turn the checklist into reminders: each item by date, mileage, or both, with a notification when it's due."
 campaign: "checklist"
 faq:
   - q: "What should be on a car maintenance checklist?"

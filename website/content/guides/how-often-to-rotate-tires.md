@@ -12,6 +12,7 @@ tldr:
 keywords: ["how often to rotate tires", "tire rotation interval", "tire rotation pattern", "rotate tires every oil change"]
 related: ["how-often-to-check-tire-pressure", "how-often-to-change-oil", "car-maintenance-schedule-by-mileage"]
 cta_topic: "tire rotations"
+cta_body: "Set rotations by miles, months, or both, and log each one so the next is worked out for you."
 faq:
   - q: "Should I rotate my tires at every oil change?"
     a: "It's a convenient habit if your oil change interval is close to your rotation interval. If your car goes 10,000 miles between oil changes, that's usually too long for rotations, so rotate in between or at every oil change only if your manual allows it."

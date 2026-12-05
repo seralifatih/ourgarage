@@ -11,6 +11,7 @@ tldr:
 keywords: ["power steering fluid", "how often to change power steering fluid", "power steering fluid check", "power steering fluid type"]
 related: ["car-maintenance-schedule-by-mileage", "serpentine-and-timing-belt-replacement", "printable-car-maintenance-checklist"]
 cta_topic: "power steering fluid checks"
+cta_body: "Add a monthly fluid check, or your manual's change interval, and log what was done."
 faq:
   - q: "Does my car even have power steering fluid?"
     a: "Not necessarily. Many newer cars use electric power steering, which has no fluid. If your owner's manual doesn't mention a power steering reservoir or fluid, your car probably has electric steering."

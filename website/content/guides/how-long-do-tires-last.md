@@ -11,6 +11,7 @@ tldr:
 keywords: ["how long do tires last", "how often to replace tires", "how often to replace car tires", "tire mileage", "how old is too old for tires"]
 related: ["how-often-to-rotate-tires", "how-often-to-check-tire-pressure", "low-mileage-car-maintenance"]
 cta_topic: "tire checks"
+cta_body: "Log when the tires went on and at what mileage, and get reminders for rotations and tread checks."
 faq:
   - q: "How many miles do tires last?"
     a: "It depends heavily on the tire and how it's used. Many all-season tires carry treadwear warranties somewhere in the 40,000 to 80,000 mile range, while performance and winter tires usually wear faster. The tread depth on your own tires is the real answer."

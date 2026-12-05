@@ -12,6 +12,7 @@ tldr:
 keywords: ["what to check before a road trip", "road trip car checklist", "car inspection before long drive", "pre trip car check"]
 related: ["how-often-to-check-tire-pressure", "how-often-to-change-oil", "share-car-maintenance-with-family"]
 cta_topic: "pre-trip checks"
+cta_body: "See what's due next on the car before you leave, by date and by mileage."
 faq:
   - q: "Should I get an oil change before a road trip?"
     a: "Only if it will come due during the trip. Add the trip's miles to your current odometer reading. If that passes your next oil change mileage, or the trip runs past the due date, do it before you leave."

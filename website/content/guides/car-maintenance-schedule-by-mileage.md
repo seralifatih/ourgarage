@@ -12,6 +12,7 @@ tldr:
 keywords: ["car maintenance schedule by mileage", "car maintenance schedule", "car maintenance chart", "maintenance intervals", "30k 60k 90k service"]
 related: ["how-often-to-change-oil", "how-often-to-rotate-tires", "car-service-records-for-resale"]
 cta_topic: "your maintenance schedule"
+cta_body: "Add each item from your manual's schedule once, by miles, months, or both, and get a notification when it falls due."
 campaign: "schedule"
 faq:
   - q: "Is the dealer's 30k/60k/90k service the same as my manual's schedule?"

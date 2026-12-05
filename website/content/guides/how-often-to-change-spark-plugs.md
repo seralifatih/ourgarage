@@ -11,6 +11,7 @@ tldr:
 keywords: ["change spark plugs", "how often to change spark plugs", "replace spark plugs", "spark plug replacement interval"]
 related: ["car-maintenance-schedule-by-mileage", "car-service-records-for-resale", "oil-change-reminder-app"]
 cta_topic: "spark plug changes"
+cta_body: "Set the spark plug interval once by mileage, so a job that comes round every few years isn't left to memory."
 faq:
   - q: "How often should spark plugs be replaced?"
     a: "It depends on the plug type your engine uses. Basic copper plugs are often replaced around 20,000 to 30,000 miles, while the iridium or platinum plugs fitted to most newer cars commonly last 60,000 to 100,000 miles or more. Your owner's manual lists the exact interval."

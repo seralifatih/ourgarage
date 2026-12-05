@@ -11,6 +11,7 @@ tldr:
 keywords: ["how long do brake pads last", "how often to replace brake pads", "how often to change brake pads", "brake pad replacement signs"]
 related: ["how-often-to-rotate-tires", "car-maintenance-schedule-by-mileage", "car-service-records-for-resale"]
 cta_topic: "brake inspections"
+cta_body: "Log each brake check with its mileage, and set a reminder for the next inspection by miles or months."
 faq:
   - q: "How often should brake pads be replaced?"
     a: "There's no fixed interval in most owner's manuals; pads are replaced when they're worn. Many last somewhere between about 25,000 and 70,000 miles, but city driving, heavy loads and hilly roads can wear them much faster. Have them inspected at every tire rotation."

@@ -11,6 +11,7 @@ tldr:
 keywords: ["serpentine belt", "serpentine belt replacement", "timing belt replacement", "timing belt vs timing chain"]
 related: ["how-long-do-alternators-last", "car-maintenance-schedule-by-mileage", "car-service-records-for-resale"]
 cta_topic: "belt replacements"
+cta_body: "Put the timing belt's mileage and time limit in one reminder, and keep the record buyers ask for."
 campaign: "belts"
 faq:
   - q: "How often should a serpentine belt be replaced?"

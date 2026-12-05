@@ -11,6 +11,7 @@ tldr:
 keywords: ["brake fluid", "how often to change brake fluid", "replace brake fluid", "brake fluid flush interval"]
 related: ["how-long-do-brake-pads-last", "car-maintenance-schedule-by-mileage", "low-mileage-car-maintenance"]
 cta_topic: "brake fluid changes"
+cta_body: "Set brake fluid as a date reminder, since it ages with time whatever the odometer says."
 faq:
   - q: "How often should brake fluid be replaced?"
     a: "Many owner's manuals specify every two to three years, regardless of mileage. Some give a mileage as well, and some only list an inspection. Your manual has the exact interval."

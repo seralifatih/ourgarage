@@ -11,6 +11,7 @@ tldr:
 keywords: ["how long do car batteries last", "how long does a car battery last", "how often to replace car battery", "when to replace car battery", "car battery life on average"]
 related: ["road-trip-car-checklist", "low-mileage-car-maintenance", "car-maintenance-schedule-by-mileage"]
 cta_topic: "battery checks"
+cta_body: "Log when the battery was fitted, and set a date reminder to have it tested before it leaves you stranded."
 faq:
   - q: "How long does a car battery last on average?"
     a: "Around three to five years is the range most often quoted for a standard car battery. Heat, short trips, long periods of sitting and the electrical load of the car all move it toward the shorter end."

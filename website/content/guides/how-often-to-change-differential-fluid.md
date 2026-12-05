@@ -11,6 +11,7 @@ tldr:
 keywords: ["differential fluid", "how often to change differential fluid", "rear differential fluid change", "differential fluid interval"]
 related: ["how-often-to-change-transmission-fluid", "car-maintenance-schedule-by-mileage", "how-often-to-change-oil"]
 cta_topic: "differential fluid changes"
+cta_body: "Give each differential and the transfer case its own reminder, each with its own interval."
 faq:
   - q: "How often should differential fluid be changed?"
     a: "Intervals vary widely, from around 30,000 to 60,000 miles in many manuals to much longer, or 'inspect only', in others. Towing and heavy loads usually shorten the interval. Your owner's manual has the exact number."

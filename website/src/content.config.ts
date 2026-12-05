@@ -19,6 +19,12 @@ const guides = defineCollection({
     /** Short label for the CTA, e.g. "oil changes" → "Get reminders for oil changes". */
     cta_topic: z.string(),
     /**
+     * Optional CTA sentence about this guide's topic, replacing the generic
+     * one. "Free for one car." is always added after it. Only claim what the
+     * app does; say "with Premium" for household sharing or more than one car.
+     */
+    cta_body: z.string().max(170).optional(),
+    /**
      * Short code for this guide's App Store campaign links (`seo-<code>-m`,
      * `-e`, `-q`). Defaults to the slug without its "how-often-to-change-"
      * style prefix; set it when that is still longer than 24 characters.

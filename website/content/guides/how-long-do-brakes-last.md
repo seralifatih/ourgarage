@@ -11,6 +11,7 @@ tldr:
 keywords: ["how long do brakes last", "how long do brake rotors last", "brake rotors", "when to replace rotors"]
 related: ["how-long-do-brake-pads-last", "how-often-to-change-brake-fluid", "how-often-to-rotate-tires"]
 cta_topic: "brake inspections"
+cta_body: "Note each brake inspection with the mileage, and get reminded when the next one is due."
 faq:
   - q: "How long do brake rotors last?"
     a: "Rotors usually outlast pads, and many last through one or two sets of pads, but it varies widely with the car, the rotor design and how you drive. Each rotor has a minimum thickness, often stamped on it, and must be replaced once it wears below that."

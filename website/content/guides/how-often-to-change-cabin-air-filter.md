@@ -11,6 +11,7 @@ tldr:
 keywords: ["cabin air filter", "how often to change cabin air filter", "pollen filter", "cabin air filter replacement"]
 related: ["car-maintenance-schedule-by-mileage", "printable-car-maintenance-checklist", "how-often-to-change-oil"]
 cta_topic: "cabin air filter changes"
+cta_body: "Set the filter by months, miles, or both, and note each change in your service log."
 faq:
   - q: "Is a cabin air filter the same as a pollen filter?"
     a: "Yes. 'Pollen filter' is another name for the cabin air filter, the one that cleans the air coming into the passenger area. It's different from the engine air filter, which cleans the air the engine breathes."

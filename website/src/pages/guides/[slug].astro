@@ -19,8 +19,8 @@ const rawHtml = guide.rendered?.html ?? '';
 if (!rawHtml.includes('[[cta]]')) throw new Error(`Guide "${slug}" is missing the [[cta]] marker after its key answer.`);
 const code = (await campaignCodes()).get(slug)!;
 const qrSvg = await qrSvgFor(guideStoreUrl(code, 'q'));
-const html = finishGuideHtml(rawHtml, code, data.cta_topic, qrSvg, live);
-const endCta = ctaHtml(code, data.cta_topic, 'end', qrSvg);
+const html = finishGuideHtml(rawHtml, code, data.cta_topic, data.cta_body, qrSvg, live);
+const endCta = ctaHtml(code, data.cta_topic, data.cta_body, 'end', qrSvg);
 
 const related = data.related
   .map((s) => all.find((g) => g.id === s))

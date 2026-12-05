@@ -12,6 +12,7 @@ tldr:
 keywords: ["track maintenance multiple cars", "multiple vehicle maintenance tracker", "manage maintenance for two cars"]
 related: ["car-maintenance-log-template", "share-car-maintenance-with-family", "car-maintenance-schedule-by-mileage"]
 cta_topic: "every car in your garage"
+cta_body: "Each car gets its own reminders and service history in one garage. More than one car needs Premium."
 campaign: "multiple-cars"
 faq:
   - q: "Can I use the same maintenance schedule for all my cars?"

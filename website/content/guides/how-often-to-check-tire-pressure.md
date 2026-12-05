@@ -12,6 +12,7 @@ tldr:
 keywords: ["how often to check tire pressure", "correct tire pressure", "tire pressure in cold weather", "TPMS light"]
 related: ["how-often-to-rotate-tires", "road-trip-car-checklist"]
 cta_topic: "tire pressure checks"
+cta_body: "Set a monthly tire pressure reminder, and keep rotations on track by mileage."
 faq:
   - q: "Should I use the pressure printed on the tire sidewall?"
     a: "No. The sidewall number is the maximum pressure the tire can hold, not the right pressure for your car. Use the pressure on the placard in the driver's door jamb or in the owner's manual."

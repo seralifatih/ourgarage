@@ -11,6 +11,7 @@ tldr:
 keywords: ["transmission fluid", "how often to change transmission fluid", "automatic transmission fluid change", "transmission fluid interval"]
 related: ["car-maintenance-schedule-by-mileage", "how-often-to-change-oil", "car-service-records-for-resale"]
 cta_topic: "transmission fluid changes"
+cta_body: "Set the interval your manual gives, by miles or months, and note the fluid used when it's done."
 faq:
   - q: "How often should automatic transmission fluid be changed?"
     a: "Intervals vary widely, from roughly 30,000 to 100,000 miles, and some manuals call the fluid 'lifetime' under normal use while listing a change on the severe schedule. Your owner's manual is the only reliable answer for your transmission."

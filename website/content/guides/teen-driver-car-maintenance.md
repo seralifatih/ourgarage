@@ -11,6 +11,7 @@ tldr:
 keywords: ["teen driver car maintenance", "car maintenance for new drivers", "teach teen car maintenance", "sharing a car with spouse maintenance"]
 related: ["how-often-to-check-tire-pressure", "share-car-maintenance-with-family", "printable-car-maintenance-checklist"]
 cta_topic: "the whole family"
+cta_body: "With Premium, share the car with your teen's iPhone, so you both see the same reminders and history."
 campaign: "teen-driver"
 faq:
   - q: "What car maintenance should a teenager know?"

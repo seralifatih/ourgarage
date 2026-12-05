@@ -11,6 +11,7 @@ tldr:
 keywords: ["engine air filter", "how often to change engine air filter", "how often to change air filter in car", "engine air filter replacement", "how to check engine air filter"]
 related: ["how-often-to-change-cabin-air-filter", "how-often-to-change-oil", "car-maintenance-schedule-by-mileage"]
 cta_topic: "engine air filter changes"
+cta_body: "Log each filter change with the mileage, and get reminded at your manual's interval."
 faq:
   - q: "How often should you change the air filter in your car?"
     a: "For the engine air filter, the common range is about 12,000 to 30,000 miles, with a shorter interval on dusty or unpaved roads. Many shops also inspect it at every oil change. Your owner's manual gives the exact interval."

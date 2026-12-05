@@ -11,6 +11,7 @@ tldr:
 keywords: ["windshield wipers", "how often to replace wiper blades", "how often to change wiper blades", "wiper blades", "when to change windshield wipers"]
 related: ["road-trip-car-checklist", "printable-car-maintenance-checklist", "low-mileage-car-maintenance"]
 cta_topic: "wiper blade changes"
+cta_body: "Set a yearly date reminder for wiper blades, so they're replaced before a downpour finds them worn."
 faq:
   - q: "How often should windshield wipers be replaced?"
     a: "Every six to twelve months is a common rule of thumb. Sun, heat and freezing weather age the rubber even when you don't use the wipers much, so replace them when they stop wiping cleanly, whatever the date."

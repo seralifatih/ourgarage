@@ -11,6 +11,7 @@ tldr:
 keywords: ["coolant", "how often to change coolant", "antifreeze", "coolant flush interval"]
 related: ["car-maintenance-schedule-by-mileage", "road-trip-car-checklist", "low-mileage-car-maintenance"]
 cta_topic: "coolant changes"
+cta_body: "Set the coolant interval by miles and years, whichever comes first, and note the type that went in."
 faq:
   - q: "How often should coolant be changed?"
     a: "It depends on the coolant type. Older conventional coolants were often changed around every 30,000 miles or two years; many modern long-life coolants are rated for 100,000 miles or more, or several years. Most manuals give both a mileage and a time limit."

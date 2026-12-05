@@ -11,6 +11,7 @@ tldr:
 keywords: ["how long do alternators last", "signs of a failing alternator", "bad alternator symptoms", "alternator or battery"]
 related: ["how-long-do-car-batteries-last", "road-trip-car-checklist", "car-service-records-for-resale"]
 cta_topic: "charging system checks"
+cta_body: "Log the repair with its date and mileage, and set a reminder to have the battery and charging system tested."
 faq:
   - q: "How long does an alternator usually last?"
     a: "There's no service interval for an alternator, and many last for much of a car's life. Lifespans of roughly 7 to 10 years are often quoted, but heat, electrical load and the condition of the drive belt all make a big difference."
