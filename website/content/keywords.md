@@ -83,7 +83,7 @@ printable-car-maintenance-checklist.
 | 36 | 100000 mile maintenance (590, KD 3) | 100000-mile-maintenance | Checklist; links to every interval guide it mentions | scheduled 2026-12-19 |
 | 37 | how to check tire tread depth (480, KD 13) | how-to-check-tire-tread-depth | How-to only; the "when to replace" answer stays in how-long-do-tires-last | — |
 | 38 | oil life monitor (390, KD 19) | oil-life-monitor-explained | Link to how-often-to-change-oil, which keeps the interval answer | — |
-| 39 | lease car maintenance (1,300, KD 22) | lease-car-maintenance | What the lease requires, keeping records for return | — |
+| 39 | lease car maintenance (1,300, KD 22) | lease-car-maintenance | What the lease requires, keeping records for return | scheduled 2026-12-20 |
 | 40 | electric car maintenance (1,600, KD 24) | electric-car-maintenance | Hybrid (880, KD 20) as an H2 | — |
 | 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | scheduled 2026-12-18 |
 | 42 | does changing your own oil void warranty (260, KD 33) | diy-maintenance-warranty | FTC source | — |
