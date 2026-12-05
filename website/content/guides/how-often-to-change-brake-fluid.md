@@ -2,7 +2,7 @@
 title: "How Often to Change Brake Fluid"
 meta_title: "How Often to Change Brake Fluid (and Why It Ages)"
 description: "Many owner's manuals call for new brake fluid every two to three years, regardless of mileage. Why it ages, how to check it and when to replace it."
-publish_date: 2026-12-07
+publish_date: 2026-12-08
 tldr:
   - "Many owner's manuals call for new brake fluid every two to three years, regardless of mileage."
   - "Brake fluid absorbs moisture, which lowers its boiling point; a full, clean-looking reservoir doesn't prove it's fine."

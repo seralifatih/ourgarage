@@ -2,7 +2,7 @@
 title: "How Often to Change Power Steering Fluid"
 meta_title: "How Often to Change Power Steering Fluid (If Ever)"
 description: "Many cars have no fixed power steering fluid interval, and many newer ones use electric steering with no fluid. How to check yours and what to watch for."
-publish_date: 2026-12-16
+publish_date: 2026-12-17
 tldr:
   - "Many owner's manuals list no fixed power steering fluid change, only level checks."
   - "Many newer cars have electric power steering with no fluid at all."

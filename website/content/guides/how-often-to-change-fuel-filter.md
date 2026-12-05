@@ -2,7 +2,7 @@
 title: "How Often to Change a Fuel Filter"
 meta_title: "How Often to Change a Fuel Filter (Gas and Diesel)"
 description: "Many modern cars have a 'lifetime' fuel filter inside the tank, while older cars and diesels have serviceable ones. How to find out which yours has."
-publish_date: 2026-12-15
+publish_date: 2026-12-16
 tldr:
   - "Many modern gasoline cars have a fuel filter inside the tank with no scheduled replacement."
   - "Older cars with a separate in-line filter often had intervals somewhere around 20,000 to 30,000 miles; your owner's manual has the real number."

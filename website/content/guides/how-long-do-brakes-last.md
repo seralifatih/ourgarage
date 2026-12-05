@@ -2,7 +2,7 @@
 title: "How Long Do Brakes Last? Rotors, Calipers and the Rest"
 meta_title: "How Long Do Brakes Last? Rotors, Calipers and Lines"
 description: "Brake parts wear at different rates: pads first, rotors usually later, calipers and hoses much later. How long each lasts and the signs each one is due."
-publish_date: 2026-12-09
+publish_date: 2026-12-10
 tldr:
   - "Brakes are several parts: pads wear fastest, and rotors often last through one or two sets of pads."
   - "Rotor life is often quoted around 30,000 to 70,000 miles, but each rotor's minimum thickness, not the mileage, decides when it's done."

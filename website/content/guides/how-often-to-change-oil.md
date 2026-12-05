@@ -114,7 +114,7 @@ Oil changes are also a good anchor for other jobs. Many people get their [tires 
 
 Going a few hundred miles over once won't ruin a healthy engine. The risk builds when it becomes a habit. Old oil protects less, and over time sludge and deposits can form, which raise wear on parts that are expensive to fix. Overdue oil changes are also exactly the kind of gap a used-car buyer or a warranty claim will look for.
 
-If you've gone well past the interval, change the oil soon, check the level now, and put a reminder in place so it doesn't happen again.
+If you've gone well past the interval, change the oil soon, check the level now, and put a reminder in place so it doesn't happen again. [How long you can go without an oil change](/guides/how-long-can-you-go-past-an-oil-change/) covers what to check and the warning lights to know.
 
 ## The bottom line
 

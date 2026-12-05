@@ -1,15 +1,15 @@
 ---
-title: "Oil Change Reminder: How to Set One Up That Works"
-meta_title: "Oil Change Reminder: How to Set One Up That Works"
-description: "What an oil change reminder needs to go off on time (date and mileage, a current odometer) and how to set one up in an app in a few minutes."
+title: "Oil Change Reminder: Set One Up That Works (Free Sticker)"
+meta_title: "Oil Change Reminder: App Setup and a Free Printable Sticker"
+description: "A free printable oil change reminder sticker with room for date and mileage, and how to set up an app reminder that goes off on time."
 publish_date: 2026-11-27
-updated_date: 2026-11-29
+updated_date: 2026-12-05
 tldr:
   - "An oil change reminder app should track both limits, miles and months, and alert you at whichever comes first."
   - "You need three things: your manual's interval, the date and mileage of your last change, and a current odometer reading."
-  - "A calendar handles only the time limit, and a windshield sticker only the miles."
+  - "A calendar handles only the time limit and some shop stickers only the miles; our free printable sticker has room for both."
   - "Update the odometer every few weeks, or a mileage reminder never fires."
-keywords: ["oil change reminder", "oil change reminder app", "app to remind me to change oil", "oil change tracker"]
+keywords: ["oil change reminder", "oil change reminder app", "oil change reminder sticker", "printable oil change sticker", "app to remind me to change oil", "oil change tracker"]
 related: ["how-often-to-change-oil", "best-app-to-track-car-maintenance", "low-mileage-car-maintenance"]
 cta_topic: "oil changes"
 faq:
@@ -27,6 +27,26 @@ Plenty of apps can remind you about an oil change. Most of the reminders that fa
 
 [[cta]]
 
+## Prefer a sticker? Print one free
+
+Some shop stickers show only the next mileage. These cards have room for both limits: the date and mileage of the last change, and the next due date and mileage, whichever comes first.
+
+<figure class="download-preview">
+  <img src="/guides/oil-change-reminder-stickers.png" alt="Printable oil change reminder stickers with fields for last done, next due date and miles, and oil type" width="800" height="549">
+</figure>
+
+<div class="download">
+  <div><strong>Oil Change Reminder Stickers (PDF, 12 per page)</strong>Date and mileage, last done and next due. Free, no sign-up.</div>
+  <div class="dl-btns">
+    <a class="dl-btn" href="/downloads/oil-change-reminder-stickers.pdf" download>US Letter</a>
+    <a class="dl-btn" href="/downloads/oil-change-reminder-stickers-a4.pdf" download>A4</a>
+  </div>
+</div>
+
+Print on sticker paper, plain paper or card and cut along the dashed lines. Keep it where you'll see it: the sun visor, the driver's door jamb, or a corner of the windshield where it doesn't block your view, if your state allows stickers there.
+
+A sticker only works if you look at it, and its mileage only helps if you glance at the odometer. That's the gap an app closes, as the rest of this guide explains.
+
 ## What does an oil change reminder need to do?
 
 ### Track both limits
@@ -34,7 +54,7 @@ Plenty of apps can remind you about an oil change. Most of the reminders that fa
 Oil ages with time as well as use. A typical manual interval looks like "every 7,500 miles or 12 months, whichever comes first." Your numbers may differ; see [how often to change your oil](/guides/how-often-to-change-oil/) for where to find them and when the severe schedule applies.
 
 - **Date only** (a calendar event): works if you drive little, but a high-mileage driver hits the mileage limit long before the date.
-- **Mileage only** (the windshield sticker): works if you drive a lot, but a low-mileage car can sit for well over a year without reaching it.
+- **Mileage only** (a mileage-only windshield sticker): works if you drive a lot, but a low-mileage car can sit for well over a year without reaching it.
 - **Both:** the reminder fires at whichever comes first. This is the one you want.
 
 ### Know your current mileage
@@ -70,16 +90,16 @@ In OurGarage you get a notification the morning a reminder falls due, and anyone
   <figcaption>Reminders in OurGarage, shown with sample data. The tire rotation uses both a time and a mileage limit.</figcaption>
 </figure>
 
-## Phone calendar vs. a maintenance app
+## Sticker, calendar or maintenance app?
 
-| | Calendar or Reminders | Maintenance app |
-|---|---|---|
-| Time-based reminder | Yes | Yes |
-| Mileage-based reminder | No | Yes, from odometer readings you enter |
-| Restarts from the actual service date | Only if you edit it | Yes, when you log the service |
-| Service history | No | Yes |
-| Other jobs (tires, filters) | One event each, by date only | Yes |
-| Cost | Free | Often free for one car |
+| | Printable sticker | Calendar or Reminders | Maintenance app |
+|---|---|---|---|
+| Time-based reminder | Only when you look at it | Yes | Yes |
+| Mileage-based reminder | Only when you compare it with the odometer | No | Yes, from odometer readings you enter |
+| Restarts from the actual service date | Write a new card | Only if you edit it | Yes, when you log the service |
+| Service history | No | No | Yes |
+| Other jobs (tires, filters) | No | One event each, by date only | Yes |
+| Cost | Free | Free | Often free for one car |
 
 If you drive very little, a repeating calendar event every 6 or 12 months covers the time limit well. Our guide to [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) explains why time limits matter more for those cars. For everyone else, a reminder that also tracks mileage avoids the "it's been 11,000 miles since the last change" surprise.
 
@@ -97,7 +117,7 @@ If you're still choosing an app, our [comparison of car maintenance apps](/guide
 
 ## If a reminder fires and you can't get to it right away
 
-Book the oil change for the next few days. A short overrun now and then is far less of a concern than making a habit of it. Check the oil level in the meantime, since an engine that uses some oil will be at its lowest just before a change.
+Book the oil change for the next few days. A short overrun now and then is far less of a concern than making a habit of it. Check the oil level in the meantime, since an engine that uses some oil will be at its lowest just before a change. See [how long you can go without an oil change](/guides/how-long-can-you-go-past-an-oil-change/) for what to check and which warning lights mean stop.
 
 ## The bottom line
 

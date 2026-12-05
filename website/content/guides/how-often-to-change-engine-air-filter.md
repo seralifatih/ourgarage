@@ -2,7 +2,7 @@
 title: "How Often to Change an Engine Air Filter"
 meta_title: "How Often to Change an Engine Air Filter (and Check It)"
 description: "Most engine air filters last 12,000 to 30,000 miles, less on dusty roads. How to check yours, the signs it's clogged, and the cabin filter difference."
-publish_date: 2026-12-08
+publish_date: 2026-12-09
 tldr:
   - "Most engine air filters need replacing every 12,000 to 30,000 miles; your owner's manual has the exact interval."
   - "Dusty, unpaved or construction-heavy roads mean changing it sooner."

@@ -21,6 +21,7 @@ const FILL = rgb(0.93, 0.97, 0.96);
 
 const LETTER = [612, 792];
 const LANDSCAPE = [792, 612];
+const A4 = [595.28, 841.89];
 const A4_LANDSCAPE = [841.89, 595.28];
 const M = 36; // margin
 
@@ -132,8 +133,44 @@ async function maintenanceLog(size, fileName) {
   writeFileSync(outDir + fileName, await doc.save());
 }
 
-/** Renders page 1 of a downloaded PDF to an 800px-wide PNG (needs poppler's pdftoppm on PATH). */
-async function previewPng(pdfName, outPath) {
+// ---------- 3. Oil change reminder cards ----------
+// Twelve cut-out cards with room for both limits, for sticker paper or plain
+// paper (the guide suggests the sun visor, door jamb or windshield corner).
+async function oilStickers(size, fileName) {
+  const [W, H] = size;
+  const { doc, font, bold } = await newDoc('Oil Change Reminder Stickers');
+  const italic = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const p = doc.addPage(size);
+  header(p, bold, font, 'Oil Change Reminder Stickers', 'Cut along the dashed lines. Fill in both limits from your owner\'s manual: it\'s due at whichever comes first.');
+
+  const cols = 3, rows = 4, cw = 168, ch = 162;
+  const x0 = (W - cols * cw) / 2;
+  const top = H - 92;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const xL = x0 + c * cw, yT = top - r * ch;
+      const xR = xL + cw - 12;
+      p.drawRectangle({ x: xL, y: yT - ch, width: cw, height: ch, borderColor: LINE, borderWidth: 0.8, borderDashArray: [4, 3] });
+      p.drawRectangle({ x: xL + 6, y: yT - 30, width: cw - 12, height: 24, color: TEAL });
+      p.drawText('OIL CHANGE', { x: xL + 12, y: yT - 22, size: 11, font: bold, color: rgb(1, 1, 1) });
+      p.drawText('LAST DONE', { x: xL + 12, y: yT - 46, size: 8, font: bold, color: INK });
+      field(p, font, 'Date', xL + 12, yT - 62, xL + 84);
+      field(p, font, 'Miles', xL + 90, yT - 62, xR);
+      p.drawText('NEXT DUE', { x: xL + 12, y: yT - 82, size: 8, font: bold, color: INK });
+      field(p, font, 'Date', xL + 12, yT - 98, xL + 84);
+      field(p, font, 'Miles', xL + 90, yT - 98, xR);
+      p.drawText('whichever comes first', { x: xL + 12, y: yT - 111, size: 8, font: italic, color: MUTED });
+      field(p, font, 'Oil', xL + 12, yT - 130, xR);
+      const brand = 'ourgarage.app';
+      p.drawText(brand, { x: xR - font.widthOfTextAtSize(brand, 6.5), y: yT - 150, size: 6.5, font, color: MUTED });
+    }
+  }
+  footer(p, font);
+  writeFileSync(outDir + fileName, await doc.save());
+}
+
+/** Renders page 1 of a downloaded PDF to an 800px-wide PNG (needs poppler's pdftoppm on PATH). `topShare` keeps only the top part of the page. */
+async function previewPng(pdfName, outPath, topShare = 1) {
   const tmp = mkdtempSync(join(tmpdir(), 'og-pdf-'));
   try {
     try {
@@ -142,7 +179,9 @@ async function previewPng(pdfName, outPath) {
       if (e.code === 'ENOENT') throw new Error('pdftoppm not found: install poppler to render the PDF preview (see the note at the top of this script).');
       throw e;
     }
-    await sharp(join(tmp, 'p1.png')).resize(800).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(outPath);
+    const resized = await sharp(join(tmp, 'p1.png')).resize(800).toBuffer({ resolveWithObject: true });
+    const height = Math.round(resized.info.height * topShare);
+    await sharp(resized.data).extract({ left: 0, top: 0, width: 800, height }).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(outPath);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -215,6 +254,10 @@ async function checklist() {
 await maintenanceLog(LANDSCAPE, 'car-maintenance-log.pdf');
 await maintenanceLog(A4_LANDSCAPE, 'car-maintenance-log-a4.pdf');
 await checklist();
+await oilStickers(LETTER, 'oil-change-reminder-stickers.pdf');
+await oilStickers(A4, 'oil-change-reminder-stickers-a4.pdf');
 const guidesDir = fileURLToPath(new URL('../public/guides/', import.meta.url));
 await previewPng('car-maintenance-log.pdf', guidesDir + 'car-maintenance-log-page-1.png');
+// The top two rows of cards are enough to show what they look like.
+await previewPng('oil-change-reminder-stickers.pdf', guidesDir + 'oil-change-reminder-stickers.png', 0.53);
 console.log('PDFs written to public/downloads/');

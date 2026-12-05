@@ -2,7 +2,7 @@
 title: "How Often to Change Transmission Fluid"
 meta_title: "How Often to Change Transmission Fluid (by Type)"
 description: "Transmission fluid intervals range from about 30,000 to 100,000 miles, and some manuals say 'lifetime'. How to find yours and what severe use changes."
-publish_date: 2026-12-06
+publish_date: 2026-12-07
 tldr:
   - "Transmission fluid intervals range from about 30,000 to 100,000 miles, and some manuals say lifetime under normal use."
   - "Towing, stop-and-go traffic and hot climates usually put you on the severe schedule, which calls for a change much sooner."

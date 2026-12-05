@@ -2,7 +2,7 @@
 title: "How Long Do Alternators Last? Signs of a Failing Alternator"
 meta_title: "How Long Do Alternators Last? Signs and Testing"
 description: "Alternators have no service interval and often last many years. The signs one is failing, how to tell it from a bad battery, and what to do next."
-publish_date: 2026-12-12
+publish_date: 2026-12-13
 tldr:
   - "Alternators have no service interval, and many last for much of a car's life; roughly 7 to 10 years is often quoted."
   - "Heat, heavy electrical loads, a weak battery and a worn drive belt shorten that."

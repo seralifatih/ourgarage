@@ -2,7 +2,7 @@
 title: "Serpentine Belt and Timing Belt: When to Replace Each"
 meta_title: "Serpentine Belt vs Timing Belt: When to Replace Each"
 description: "A serpentine belt is often replaced around 60,000 to 100,000 miles; a timing belt has its own, more critical interval. How to tell which your engine has."
-publish_date: 2026-12-14
+publish_date: 2026-12-15
 tldr:
   - "The serpentine belt drives the alternator and other accessories; many last around 60,000 to 100,000 miles, but condition decides."
   - "The timing belt has a strict mileage and time interval in your owner's manual, and on interference engines a failure can wreck the engine."

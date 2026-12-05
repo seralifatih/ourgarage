@@ -87,7 +87,7 @@ printable-car-maintenance-checklist.
 | 40 | electric car maintenance (1,600, KD 24) | electric-car-maintenance | Hybrid (880, KD 20) as an H2 | — |
 | 41 | car maintenance spreadsheet (210, KD 11) | car-maintenance-spreadsheet-vs-app | Honest trade-offs, template link | — |
 | 42 | does changing your own oil void warranty (260, KD 33) | diy-maintenance-warranty | FTC source | — |
-| 43 | how long can you go without an oil change (1,300, KD 18; + how many miles over oil change 320, KD 9) | how-long-can-you-go-past-an-oil-change | Write first. GSC shows ~15 variants landing on how-often-to-change-oil at 50–96; that guide keeps the interval answer and links here | — |
+| 43 | how long can you go without an oil change (1,300, KD 18; + how many miles over oil change 320, KD 9) | how-long-can-you-go-past-an-oil-change | GSC shows ~15 variants landing on how-often-to-change-oil at 50–96; that guide keeps the interval answer and links here | scheduled 2026-12-06 |
 
 Low or no measurable demand (Semrush shows 20 or fewer, or no data): when was
 my last oil change, registration renewal reminder, managing a parent's car,
@@ -104,7 +104,7 @@ Comparison guides (#10, #17) must be dated, describe competitors only by what
 their current App Store listing says, leave out prices (they vary by region and
 change), and state OurGarage's limits as plainly as its strengths.
 
-## Guides 15–30: maintenance-item intervals (scheduled Dec 1–16, 2026)
+## Guides 15–30: maintenance-item intervals (scheduled Dec 1–17, 2026; #43 took Dec 6)
 
 One query per guide; variants are H2s or FAQs, never a second page.
 
@@ -115,17 +115,17 @@ One query per guide; variants are H2s or FAQs, never a second page.
 | 17 | how long do tires last | how-long-do-tires-last | 2026-12-03 |
 | 18 | cabin air filter | how-often-to-change-cabin-air-filter | 2026-12-04 |
 | 19 | change spark plugs | how-often-to-change-spark-plugs | 2026-12-05 |
-| 20 | transmission fluid | how-often-to-change-transmission-fluid | 2026-12-06 |
-| 21 | brake fluid | how-often-to-change-brake-fluid | 2026-12-07 |
-| 22 | engine air filter | how-often-to-change-engine-air-filter | 2026-12-08 |
-| 23 | how long do brakes last (rotors) | how-long-do-brakes-last | 2026-12-09 |
-| 24 | windshield wipers | how-often-to-replace-wiper-blades | 2026-12-10 |
-| 25 | coolant / antifreeze | how-often-to-change-coolant | 2026-12-11 |
-| 26 | how long do alternators last | how-long-do-alternators-last | 2026-12-12 |
-| 27 | differential fluid | how-often-to-change-differential-fluid | 2026-12-13 |
-| 28 | serpentine belt / timing belt | serpentine-and-timing-belt-replacement | 2026-12-14 |
-| 29 | fuel filter | how-often-to-change-fuel-filter | 2026-12-15 |
-| 30 | power steering fluid | how-often-to-change-power-steering-fluid | 2026-12-16 |
+| 20 | transmission fluid | how-often-to-change-transmission-fluid | 2026-12-07 |
+| 21 | brake fluid | how-often-to-change-brake-fluid | 2026-12-08 |
+| 22 | engine air filter | how-often-to-change-engine-air-filter | 2026-12-09 |
+| 23 | how long do brakes last (rotors) | how-long-do-brakes-last | 2026-12-10 |
+| 24 | windshield wipers | how-often-to-replace-wiper-blades | 2026-12-11 |
+| 25 | coolant / antifreeze | how-often-to-change-coolant | 2026-12-12 |
+| 26 | how long do alternators last | how-long-do-alternators-last | 2026-12-13 |
+| 27 | differential fluid | how-often-to-change-differential-fluid | 2026-12-14 |
+| 28 | serpentine belt / timing belt | serpentine-and-timing-belt-replacement | 2026-12-15 |
+| 29 | fuel filter | how-often-to-change-fuel-filter | 2026-12-16 |
+| 30 | power steering fluid | how-often-to-change-power-steering-fluid | 2026-12-17 |
 
 Synthetic oil intervals and the oil filter are covered inside how-often-to-change-oil (no separate page).
 
@@ -140,9 +140,9 @@ Synthetic oil intervals and the oil filter are covered inside how-often-to-chang
 | 3 | how long can you go past an oil change | how-long-can-you-go-past-an-oil-change | R | queue #43. The 20/mo figure was the wrong variant; "without an oil change" has 1,300 (Dec 2026) |
 | 4 | severe vs normal maintenance schedule: which one applies to me | severe-vs-normal-maintenance-schedule | R | covered by how-often-to-change-oil (H2) |
 | 5 | how often to check engine oil level | how-often-to-check-oil-level | R | covered by how-often-to-change-oil (H2) |
-| 6 | how often to change brake fluid | how-often-to-change-brake-fluid | R | scheduled 2026-12-07 |
-| 7 | how often to change coolant | how-often-to-change-coolant | R | scheduled 2026-12-11 |
-| 8 | how often to change transmission fluid | how-often-to-change-transmission-fluid | R | scheduled 2026-12-06 |
+| 6 | how often to change brake fluid | how-often-to-change-brake-fluid | R | scheduled 2026-12-08 |
+| 7 | how often to change coolant | how-often-to-change-coolant | R | scheduled 2026-12-12 |
+| 8 | how often to change transmission fluid | how-often-to-change-transmission-fluid | R | scheduled 2026-12-07 |
 | 9 | oil life monitor vs fixed interval | oil-life-monitor-explained | R | queue #38 |
 
 ### Cluster 2: Tires
@@ -165,11 +165,11 @@ Synthetic oil intervals and the oil filter are covered inside how-often-to-chang
 | 18 | 100,000 mile maintenance checklist | 100000-mile-maintenance | C | queue #36 |
 | 19 | monthly car maintenance checklist | monthly-car-maintenance-checklist | C | covered by printable-car-maintenance-checklist |
 | 20 | car maintenance for low-mileage drivers | low-mileage-car-maintenance | R | scheduled 2026-11-30 |
-| 21 | how often to replace engine and cabin air filters | how-often-to-replace-air-filters | R | covered by cabin (2026-12-04) + engine (2026-12-08) air filter guides |
-| 22 | how often to replace wiper blades | how-often-to-replace-wiper-blades | R | scheduled 2026-12-10 |
+| 21 | how often to replace engine and cabin air filters | how-often-to-replace-air-filters | R | covered by cabin (2026-12-04) + engine (2026-12-09) air filter guides |
+| 22 | how often to replace wiper blades | how-often-to-replace-wiper-blades | R | scheduled 2026-12-11 |
 | 23 | how long does a car battery last and when to test it | car-battery-life-and-testing | R | covered by how-long-do-car-batteries-last (2026-12-01) |
 | 24 | how often to replace brake pads (and the signs) | when-to-replace-brake-pads | R | covered by how-long-do-brake-pads-last (2026-12-02) |
-| 25 | timing belt replacement interval (and how to tell if you have a chain) | timing-belt-replacement-interval | R | covered by serpentine-and-timing-belt-replacement (2026-12-14) |
+| 25 | timing belt replacement interval (and how to tell if you have a chain) | timing-belt-replacement-interval | R | covered by serpentine-and-timing-belt-replacement (2026-12-15) |
 | 26 | annual car maintenance budget: how to plan for it | car-maintenance-budget | T | merged into queue #35 car-maintenance-cost |
 
 ### Cluster 4: Seasons and trips

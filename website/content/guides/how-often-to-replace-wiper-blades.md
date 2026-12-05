@@ -2,7 +2,7 @@
 title: "How Often to Replace Windshield Wiper Blades"
 meta_title: "How Often to Replace Wiper Blades (and the Signs)"
 description: "Most windshield wiper blades need replacing every six to twelve months. Here's why rubber wears out, the signs, and how to make new blades last longer."
-publish_date: 2026-12-10
+publish_date: 2026-12-11
 tldr:
   - "Most windshield wipers need new blades every six to twelve months."
   - "Sun, heat and ice age the rubber even if you rarely use the wipers."

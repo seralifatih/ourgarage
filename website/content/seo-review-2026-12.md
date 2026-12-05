@@ -82,10 +82,11 @@
 
 **İlk 30 gün (5 Aralık – 4 Ocak)**
 
-- [ ] **Sıradaki rehberler:** 11 rehberin hepsine yayından önce tablo ve uygulama sayfalarına bağlantı ekle (3. bölüm).
-- [ ] **CTA:** masaüstünde rehber CTA'sına QR kod; isteğe bağlı `cta_body` alanı; kısa ve yerleşime göre ayrılmış kampanya kodları (ortadaki, sondaki, QR; hepsi 30 karakterin altında).
-- [ ] **Yeni sayfa:** `how-long-can-you-go-past-an-oil-change`. Yağ rehberi aralık cevabını kendinde tutsun ve bu sayfaya bağlansın.
-- [ ] **Sticker:** `oil-change-reminder-app` sayfasına ücretsiz, yazdırılabilir cam sticker'ı/kartı (PDF).
+- [x] **Sıradaki rehberler:** 11 rehberin hepsine yayından önce tablo ve uygulama sayfalarına bağlantı ekle (3. bölüm).
+- [x] **CTA:** masaüstünde rehber CTA'sına QR kod; kısa ve yerleşime göre ayrılmış kampanya kodları (ortadaki, sondaki, QR; hepsi 30 karakterin altında).
+- [ ] **CTA metni:** isteğe bağlı `cta_body` alanıyla konuya özel CTA metni.
+- [x] **Yeni sayfa:** `how-long-can-you-go-past-an-oil-change`. Yağ rehberi aralık cevabını kendinde tutsun ve bu sayfaya bağlansın.
+- [x] **Sticker:** `oil-change-reminder-app` sayfasına ücretsiz, yazdırılabilir cam sticker'ı/kartı (PDF).
 - [ ] **App Store:** Custom Product Page'ler (log, yağ, hane) ve siteden `ppid` ile bağlantı; ilk puanları topla.
 - [ ] **Schema:** Organization'a `sameAs` (App Store ve X).
 - [ ] **Site dışı:** AlternativeTo kaydı; sıralanan Reddit konularına (r/Cartalk, r/autorepair) geliştirici olduğunu belirterek cevap.

@@ -2,7 +2,7 @@
 title: "How Often to Change Coolant (Antifreeze)"
 meta_title: "How Often to Change Coolant (Antifreeze) by Type"
 description: "Coolant intervals range from about 30,000 miles for older types to 100,000 miles or more for long-life coolant. How to find yours and check it safely."
-publish_date: 2026-12-11
+publish_date: 2026-12-12
 tldr:
   - "Older conventional coolant was often changed about every 30,000 miles or two years."
   - "Many modern long-life coolants are rated for 100,000 miles or more, or several years; your owner's manual gives both limits."
