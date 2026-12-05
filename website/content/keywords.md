@@ -75,7 +75,7 @@ printable-car-maintenance-checklist.
 
 | Order | Target query (US volume, KD) | Slug | Angle / watch out for | Status |
 |---|---|---|---|---|
-| 31 | how often should a car be serviced (~5,000 across variants, KD 3–15) | how-often-should-a-car-be-serviced | Service types and frequency; links to the schedule hub, must not repeat its chart | — |
+| 31 | how often should a car be serviced (~5,000 across variants, KD 3–15) | how-often-should-a-car-be-serviced | Service types and frequency; links to the schedule hub, must not repeat its chart | scheduled 2026-12-21 |
 | 32 | how often should you wash your car (2,400, KD 10; + wax 720) | how-often-to-wash-car | Climate, salt, parking; wax as an H2 | — |
 | 33 | how often to get a wheel alignment (880 + 260, KD 10–17) | how-often-wheel-alignment | Signs, after new tires/hits | — |
 | 34 | how often should you start your car (880, KD 17) | how-often-to-start-your-car | Absorbs "car sat for months" as an H2 restart checklist | — |
