@@ -60,19 +60,24 @@ export async function campaignCodes(): Promise<Map<string, string>> {
 /** CTA sentence for guides without a `cta_body`. */
 const DEFAULT_CTA_BODY = 'Set it once by date, mileage, or both, and log each service as you go.';
 
+/** The CTA sentence for a guide: its `cta_body` or the default, plus the free-tier line unless `cta_free` is false. */
+export function ctaBody(data: { cta_body?: string; cta_free: boolean }): string {
+  const body = data.cta_body ?? DEFAULT_CTA_BODY;
+  return data.cta_free ? `${body} Free for one car.` : body;
+}
+
 /**
  * The CTA box. `qrSvg` is a QR code for the `-q` link, shown only to desktop
  * visitors (see `.cta-qr` in global.css), who can't install from a computer.
  */
-
-export function ctaHtml(code: string, topic: string, body: string | undefined, position: 'mid' | 'end', qrSvg: string): string {
+export function ctaHtml(code: string, topic: string, body: string, position: 'mid' | 'end', qrSvg: string): string {
   const href = guideStoreUrl(code, position === 'mid' ? 'm' : 'e');
   const qrHref = guideStoreUrl(code, 'q');
   return `<aside class="cta cta-${position}" aria-label="Get the app">
   <img src="/icon-96.png" width="48" height="48" alt="" loading="lazy">
   <div class="cta-text">
     <p class="cta-title">Get reminders for ${escapeHtml(topic)} in OurGarage</p>
-    <p class="cta-body">${escapeHtml(body ?? DEFAULT_CTA_BODY)} Free for one car.</p>
+    <p class="cta-body">${escapeHtml(body)}</p>
     <a class="cta-btn" href="${escapeHtml(href)}" rel="noopener">Download on the App Store</a>
   </div>
   <a class="cta-qr" href="${escapeHtml(qrHref)}" rel="noopener" aria-label="OurGarage on the App Store (QR code to scan with your iPhone)">
@@ -89,7 +94,7 @@ export function ctaHtml(code: string, topic: string, body: string | undefined, p
  *   can link ahead to one scheduled for later; the link appears once that
  *   guide is published and the daily rebuild runs.
  */
-export function finishGuideHtml(html: string, code: string, topic: string, body: string | undefined, qrSvg: string, liveSlugs: Set<string>): string {
+export function finishGuideHtml(html: string, code: string, topic: string, body: string, qrSvg: string, liveSlugs: Set<string>): string {
   let out = html.replace(/<p>\s*\[\[cta\]\]\s*<\/p>/g, () => ctaHtml(code, topic, body, 'mid', qrSvg));
   out = out.replace(
     /<a href="\/guides\/([a-z0-9-]+)\/?(#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g,

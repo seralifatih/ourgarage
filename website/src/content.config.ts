@@ -24,6 +24,8 @@ const guides = defineCollection({
      * app does; say "with Premium" for household sharing or more than one car.
      */
     cta_body: z.string().max(170).optional(),
+    /** Set false to leave out "Free for one car." when cta_body is about a Premium feature. */
+    cta_free: z.boolean().default(true),
     /**
      * Short code for this guide's App Store campaign links (`seo-<code>-m`,
      * `-e`, `-q`). Defaults to the slug without its "how-often-to-change-"

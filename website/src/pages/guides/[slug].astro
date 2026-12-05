@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getGuides, guideUrl, finishGuideHtml, ctaHtml, faqAnswerHtml, isPublished, readingMinutes, campaignCodes, guideStoreUrl, type Guide } from '../../lib/guides';
+import { getGuides, guideUrl, finishGuideHtml, ctaHtml, ctaBody, faqAnswerHtml, isPublished, readingMinutes, campaignCodes, guideStoreUrl, type Guide } from '../../lib/guides';
 import { qrSvgFor } from '../../lib/qr';
 import { SITE_URL, displayDate } from '../../site';
 
@@ -19,8 +19,9 @@ const rawHtml = guide.rendered?.html ?? '';
 if (!rawHtml.includes('[[cta]]')) throw new Error(`Guide "${slug}" is missing the [[cta]] marker after its key answer.`);
 const code = (await campaignCodes()).get(slug)!;
 const qrSvg = await qrSvgFor(guideStoreUrl(code, 'q'));
-const html = finishGuideHtml(rawHtml, code, data.cta_topic, data.cta_body, qrSvg, live);
-const endCta = ctaHtml(code, data.cta_topic, data.cta_body, 'end', qrSvg);
+const body = ctaBody(data);
+const html = finishGuideHtml(rawHtml, code, data.cta_topic, body, qrSvg, live);
+const endCta = ctaHtml(code, data.cta_topic, body, 'end', qrSvg);
 
 const related = data.related
   .map((s) => all.find((g) => g.id === s))

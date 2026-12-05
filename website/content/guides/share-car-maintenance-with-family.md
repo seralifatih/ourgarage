@@ -13,6 +13,7 @@ keywords: ["sharing car maintenance with family", "shared car maintenance log", 
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "road-trip-car-checklist"]
 cta_topic: "the whole household"
 cta_body: "Log services and set reminders for your car. Add Premium to share one garage, so everyone sees the same reminders and history."
+cta_free: false
 campaign: "share-family"
 faq:
   - q: "What's the simplest way to share a car's maintenance history?"
