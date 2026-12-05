@@ -20,6 +20,32 @@ export function appStoreUrl(campaign: string): string {
   return `https://apps.apple.com/us/app/apple-store/id${APP_STORE_ID}?${params}`;
 }
 
+/** The app's App Store page, without campaign tags (for structured data). */
+export const APP_STORE_PAGE = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
+
+/** Founder profile. @fatihbuilds is a personal account, so it sits on the Person, not the Organization. */
+export const FOUNDER = { '@type': 'Person', name: 'Fatih Ilhan', url: 'https://x.com/fatihbuilds', sameAs: ['https://x.com/fatihbuilds'] };
+
+/** Structured-data id of the OurGarage organization, so other pages can refer to it. */
+export const ORG_ID = `${SITE_URL}/#organization`;
+
+/** The organization's core fields, used as the publisher on guide pages. */
+export const ORG_BASE = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` },
+};
+
+/** Full Organization JSON-LD, emitted on the homepage. */
+export const ORGANIZATION = {
+  '@context': 'https://schema.org',
+  ...ORG_BASE,
+  sameAs: [APP_STORE_PAGE],
+  founder: FOUNDER,
+};
+
 export const SUPPORT_URL = '/support/';
 export const PRIVACY_URL = '/privacy/';
 export const TERMS_URL = '/terms/';

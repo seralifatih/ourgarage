@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getGuides, guideUrl, finishGuideHtml, ctaHtml, ctaBody, faqAnswerHtml, isPublished, readingMinutes, campaignCodes, guideStoreUrl, type Guide } from '../../lib/guides';
 import { qrSvgFor } from '../../lib/qr';
-import { SITE_URL, displayDate } from '../../site';
+import { SITE_URL, ORG_BASE, displayDate } from '../../site';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -43,7 +43,7 @@ const jsonLd: object[] = [
     mainEntityOfPage: url,
     keywords: data.keywords.join(', '),
     author: { '@type': 'Person', name: 'Fatih', url: 'https://x.com/fatihbuilds' },
-    publisher: { '@type': 'Organization', name: 'OurGarage', logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` } },
+    publisher: ORG_BASE,
   },
   {
     '@context': 'https://schema.org',

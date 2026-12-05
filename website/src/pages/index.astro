@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getGuides, guideUrl } from '../lib/guides';
 import { qrSvgFor } from '../lib/qr';
-import { SITE_URL, APP_STORE_ID, appStoreUrl } from '../site';
+import { SITE_URL, APP_STORE_PAGE, ORGANIZATION, ORG_ID, appStoreUrl } from '../site';
 
 const guides = (await getGuides()).slice(0, 6);
 const store = appStoreUrl('seo-home');
@@ -13,6 +13,7 @@ const qrUrl = appStoreUrl('seo-home-qr');
 const qrSvg = await qrSvgFor(qrUrl);
 
 const jsonLd = [
+  ORGANIZATION,
   {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
@@ -20,7 +21,8 @@ const jsonLd = [
     operatingSystem: 'iOS',
     applicationCategory: 'UtilitiesApplication',
     url: SITE_URL,
-    installUrl: `https://apps.apple.com/us/app/id${APP_STORE_ID}`,
+    installUrl: APP_STORE_PAGE,
+    publisher: { '@id': ORG_ID },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
   {
@@ -28,6 +30,7 @@ const jsonLd = [
     '@type': 'WebSite',
     name: 'OurGarage',
     url: `${SITE_URL}/`,
+    publisher: { '@id': ORG_ID },
   },
 ];
 ---
