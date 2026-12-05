@@ -80,7 +80,7 @@ printable-car-maintenance-checklist.
 | 33 | how often to get a wheel alignment (880 + 260, KD 10–17) | how-often-wheel-alignment | Signs, after new tires/hits | — |
 | 34 | how often should you start your car (880, KD 17) | how-often-to-start-your-car | Absorbs "car sat for months" as an H2 restart checklist | — |
 | 35 | car maintenance cost (880, KD 8) | car-maintenance-cost | Only sourced figures (e.g. AAA's published driving-cost study); absorbs "cost tracker" | — |
-| 36 | 100000 mile maintenance (590, KD 3) | 100000-mile-maintenance | Checklist; links to every interval guide it mentions | — |
+| 36 | 100000 mile maintenance (590, KD 3) | 100000-mile-maintenance | Checklist; links to every interval guide it mentions | scheduled 2026-12-19 |
 | 37 | how to check tire tread depth (480, KD 13) | how-to-check-tire-tread-depth | How-to only; the "when to replace" answer stays in how-long-do-tires-last | — |
 | 38 | oil life monitor (390, KD 19) | oil-life-monitor-explained | Link to how-often-to-change-oil, which keeps the interval answer | — |
 | 39 | lease car maintenance (1,300, KD 22) | lease-car-maintenance | What the lease requires, keeping records for return | — |
