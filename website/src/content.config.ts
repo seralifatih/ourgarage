@@ -18,6 +18,13 @@ const guides = defineCollection({
     related: z.array(z.string()).default([]),
     /** Short label for the CTA, e.g. "oil changes" → "Get reminders for oil changes". */
     cta_topic: z.string(),
+    /**
+     * Short code for this guide's App Store campaign links (`seo-<code>-m`,
+     * `-e`, `-q`). Defaults to the slug without its "how-often-to-change-"
+     * style prefix; set it when that is still longer than 24 characters.
+     * Never change it once published, or App Analytics splits the history.
+     */
+    campaign: z.string().regex(/^[a-z0-9-]+$/).max(24).optional(),
     /** Optional share image (a path under public/) replacing the site-wide og.png for this guide. */
     og_image: z.object({ src: z.string().startsWith('/'), width: z.number().int(), height: z.number().int(), alt: z.string() }).optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),

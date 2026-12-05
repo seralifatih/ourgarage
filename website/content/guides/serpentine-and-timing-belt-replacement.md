@@ -11,6 +11,7 @@ tldr:
 keywords: ["serpentine belt", "serpentine belt replacement", "timing belt replacement", "timing belt vs timing chain"]
 related: ["how-long-do-alternators-last", "car-maintenance-schedule-by-mileage", "car-service-records-for-resale"]
 cta_topic: "belt replacements"
+campaign: "belts"
 faq:
   - q: "How often should a serpentine belt be replaced?"
     a: "Many modern serpentine belts last around 60,000 to 100,000 miles, but condition matters more than mileage. Have it inspected for cracks, fraying and glazing at regular services, and follow the interval in your owner's manual if it lists one."

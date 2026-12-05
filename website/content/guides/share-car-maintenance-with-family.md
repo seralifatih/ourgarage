@@ -12,6 +12,7 @@ tldr:
 keywords: ["sharing car maintenance with family", "shared car maintenance log", "family car maintenance tracker", "household car maintenance"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "road-trip-car-checklist"]
 cta_topic: "the whole household"
+campaign: "share-family"
 faq:
   - q: "What's the simplest way to share a car's maintenance history?"
     a: "Keep one record that everyone can see and add to, rather than separate notes on separate phones. That can be a shared spreadsheet, a shared note or an app with household sharing, as long as everyone uses the same one."

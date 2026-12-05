@@ -17,6 +17,12 @@ day. The slug is final once a guide is published; never change it afterwards.
   automatically).
 - Frontmatter: `meta_title` (≤60 chars, the SERP title), `description`
   (≤155), `tldr` (2–4 bullets), and FAQs from real questions.
+- `campaign` only when the slug, minus its "how-often-to-change-" style
+  prefix, is over 24 characters: a short code for the App Store links
+  (`seo-<code>-m`, `-e`, `-q`). The build fails on a long or shared code.
+  Never change it after publishing.
+  Until 2026-12-05 every guide CTA used `seo-<full slug>` (both boxes); look
+  there in App Analytics for older data.
 - Main keyword in the H1 and the first 100 words; at least one question-style
   H2; end with a "The bottom line" section that says what to do, not a recap.
 - Banned: unlock, harness, delve, seamless, robust, powerful, cutting-edge,

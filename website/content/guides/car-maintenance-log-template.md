@@ -12,6 +12,7 @@ tldr:
 keywords: ["vehicle maintenance log", "car maintenance log", "auto maintenance log", "vehicle maintenance log template", "car maintenance log template", "car service record template"]
 related: ["car-service-records-for-resale", "car-maintenance-schedule-by-mileage", "printable-car-maintenance-checklist"]
 cta_topic: "everything in your log"
+campaign: "log-template"
 og_image:
   src: "/guides/car-maintenance-log-page-1.png"
   width: 800

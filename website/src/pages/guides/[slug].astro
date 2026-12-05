@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getGuides, guideUrl, finishGuideHtml, ctaHtml, faqAnswerHtml, isPublished, readingMinutes, type Guide } from '../../lib/guides';
+import { getGuides, guideUrl, finishGuideHtml, ctaHtml, faqAnswerHtml, isPublished, readingMinutes, campaignCodes, guideStoreUrl, type Guide } from '../../lib/guides';
+import { qrSvgFor } from '../../lib/qr';
 import { SITE_URL, displayDate } from '../../site';
 
 export async function getStaticPaths() {
@@ -16,8 +17,10 @@ const slug = guide.id;
 const live = new Set(all.map((g) => g.id));
 const rawHtml = guide.rendered?.html ?? '';
 if (!rawHtml.includes('[[cta]]')) throw new Error(`Guide "${slug}" is missing the [[cta]] marker after its key answer.`);
-const html = finishGuideHtml(rawHtml, slug, data.cta_topic, live);
-const endCta = ctaHtml(slug, data.cta_topic, 'end');
+const code = (await campaignCodes()).get(slug)!;
+const qrSvg = await qrSvgFor(guideStoreUrl(code, 'q'));
+const html = finishGuideHtml(rawHtml, code, data.cta_topic, qrSvg, live);
+const endCta = ctaHtml(code, data.cta_topic, 'end', qrSvg);
 
 const related = data.related
   .map((s) => all.find((g) => g.id === s))

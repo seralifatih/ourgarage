@@ -12,6 +12,7 @@ tldr:
 keywords: ["track maintenance multiple cars", "multiple vehicle maintenance tracker", "manage maintenance for two cars"]
 related: ["car-maintenance-log-template", "share-car-maintenance-with-family", "car-maintenance-schedule-by-mileage"]
 cta_topic: "every car in your garage"
+campaign: "multiple-cars"
 faq:
   - q: "Can I use the same maintenance schedule for all my cars?"
     a: "No. Intervals differ between models, engines and model years, and each car has its own mileage and service dates. Use one system, but set up each car's reminders from its own owner's manual."

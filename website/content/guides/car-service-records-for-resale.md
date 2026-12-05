@@ -12,6 +12,7 @@ tldr:
 keywords: ["how to keep car service records", "car maintenance records for resale", "service history", "car maintenance log"]
 related: ["car-maintenance-schedule-by-mileage", "share-car-maintenance-with-family", "how-often-to-change-oil"]
 cta_topic: "your service history"
+campaign: "records-resale"
 faq:
   - q: "Do vehicle history reports show all my maintenance?"
     a: "No. Reports from services like Carfax and AutoCheck only include records that shops or other sources report to them. Work you did yourself, and work at shops that don't report, won't appear. Your own records fill those gaps."

@@ -11,6 +11,7 @@ tldr:
 keywords: ["teen driver car maintenance", "car maintenance for new drivers", "teach teen car maintenance", "sharing a car with spouse maintenance"]
 related: ["how-often-to-check-tire-pressure", "share-car-maintenance-with-family", "printable-car-maintenance-checklist"]
 cta_topic: "the whole family"
+campaign: "teen-driver"
 faq:
   - q: "What car maintenance should a teenager know?"
     a: "How to check tire pressure and tread, the oil level, coolant and washer fluid, how to tell when lights or wipers need replacing, what the main dashboard warning lights mean, and what to do with a flat tire. They should also know who to call and when a problem means stop driving."

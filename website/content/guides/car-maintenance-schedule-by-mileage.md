@@ -12,6 +12,7 @@ tldr:
 keywords: ["car maintenance schedule by mileage", "car maintenance schedule", "car maintenance chart", "maintenance intervals", "30k 60k 90k service"]
 related: ["how-often-to-change-oil", "how-often-to-rotate-tires", "car-service-records-for-resale"]
 cta_topic: "your maintenance schedule"
+campaign: "schedule"
 faq:
   - q: "Is the dealer's 30k/60k/90k service the same as my manual's schedule?"
     a: "Not always. Dealer service packages are built around the manufacturer's schedule but sometimes add items the manual doesn't call for at that mileage. Compare the package to the manual and ask about anything that isn't listed there."

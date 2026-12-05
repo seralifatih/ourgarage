@@ -19,15 +19,62 @@ export function guideUrl(slug: string): string {
   return `/guides/${slug}/`;
 }
 
-export function ctaHtml(slug: string, topic: string, position: 'mid' | 'end'): string {
-  const href = appStoreUrl(`seo-${slug}`);
+/** Slug prefixes left out of a guide's default campaign code. */
+const CAMPAIGN_PREFIX = /^(how-often-to-(change-|replace-)?|how-long-do-|how-long-can-you-go-)/;
+
+/**
+ * Longest campaign code. `seo-` + code + `-m` then stays within 30
+ * characters, the shorter of the two limits Apple's docs give for `ct`.
+ */
+const MAX_CAMPAIGN_CODE = 24;
+
+/** Where a campaign link sits, as the suffix App Analytics reports it under. */
+export type CtaPlacement = 'm' | 'e' | 'q';
+
+/** The App Store link for one CTA placement on a guide. */
+export function guideStoreUrl(code: string, placement: CtaPlacement): string {
+  return appStoreUrl(`seo-${code}-${placement}`);
+}
+
+/**
+ * Every guide's campaign code (scheduled ones included, so a clash shows up
+ * before either guide is live). Throws if a code is too long or shared, since
+ * either would make App Analytics report two guides as one, or drop the link.
+ */
+export async function campaignCodes(): Promise<Map<string, string>> {
+  const codes = new Map<string, string>();
+  const owners = new Map<string, string>();
+  for (const g of await getCollection('guides')) {
+    const code = g.data.campaign ?? g.id.replace(CAMPAIGN_PREFIX, '').replace(/-last$/, '');
+    if (code.length > MAX_CAMPAIGN_CODE) {
+      throw new Error(`Guide "${g.id}": campaign code "${code}" is over ${MAX_CAMPAIGN_CODE} characters. Set a shorter \`campaign\` in its frontmatter.`);
+    }
+    const other = owners.get(code);
+    if (other) throw new Error(`Guides "${other}" and "${g.id}" share the campaign code "${code}". Set \`campaign\` on one of them.`);
+    owners.set(code, g.id);
+    codes.set(g.id, code);
+  }
+  return codes;
+}
+
+/**
+ * The CTA box. `qrSvg` is a QR code for the `-q` link, shown only to desktop
+ * visitors (see `.cta-qr` in global.css), who can't install from a computer.
+ */
+export function ctaHtml(code: string, topic: string, position: 'mid' | 'end', qrSvg: string): string {
+  const href = guideStoreUrl(code, position === 'mid' ? 'm' : 'e');
+  const qrHref = guideStoreUrl(code, 'q');
   return `<aside class="cta cta-${position}" aria-label="Get the app">
   <img src="/icon-96.png" width="48" height="48" alt="" loading="lazy">
-  <div>
+  <div class="cta-text">
     <p class="cta-title">Get reminders for ${escapeHtml(topic)} in OurGarage</p>
     <p class="cta-body">Set it once by date, mileage, or both. Your household sees the same reminders and service history. Free for one car.</p>
     <a class="cta-btn" href="${escapeHtml(href)}" rel="noopener">Download on the App Store</a>
   </div>
+  <a class="cta-qr" href="${escapeHtml(qrHref)}" rel="noopener" aria-label="OurGarage on the App Store (QR code to scan with your iPhone)">
+    <span class="cta-qr-code" aria-hidden="true">${qrSvg}</span>
+    <span class="cta-qr-caption">Scan with your iPhone camera</span>
+  </a>
 </aside>`;
 }
 
@@ -38,8 +85,8 @@ export function ctaHtml(slug: string, topic: string, position: 'mid' | 'end'): s
  *   can link ahead to one scheduled for later; the link appears once that
  *   guide is published and the daily rebuild runs.
  */
-export function finishGuideHtml(html: string, slug: string, topic: string, liveSlugs: Set<string>): string {
-  let out = html.replace(/<p>\s*\[\[cta\]\]\s*<\/p>/g, () => ctaHtml(slug, topic, 'mid'));
+export function finishGuideHtml(html: string, code: string, topic: string, qrSvg: string, liveSlugs: Set<string>): string {
+  let out = html.replace(/<p>\s*\[\[cta\]\]\s*<\/p>/g, () => ctaHtml(code, topic, 'mid', qrSvg));
   out = out.replace(
     /<a href="\/guides\/([a-z0-9-]+)\/?(#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g,
     (match, target: string, _hash, text: string) => (liveSlugs.has(target) ? match : text),

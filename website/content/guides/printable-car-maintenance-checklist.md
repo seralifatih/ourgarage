@@ -12,6 +12,7 @@ tldr:
 keywords: ["car maintenance checklist", "printable car maintenance checklist", "car maintenance checklist pdf", "vehicle maintenance checklist", "monthly car maintenance checklist"]
 related: ["how-often-to-check-tire-pressure", "car-maintenance-log-template", "road-trip-car-checklist"]
 cta_topic: "your monthly checks"
+campaign: "checklist"
 faq:
   - q: "What should be on a car maintenance checklist?"
     a: "Three things: quick monthly checks (tires, oil, coolant, washer fluid, lights, wipers and warning lights), the service items your owner's manual schedules, such as oil changes, tire rotations and filters, and a short list to run through before a long trip. The printable checklist on this page has all three."
