@@ -27,7 +27,7 @@ faq:
   - q: "Where should I keep a paper maintenance log?"
     a: "In the house with your receipts, not in the car. If the car is stolen or totaled, a log in the glovebox goes with it."
   - q: "Is there an Excel or Google Sheets version?"
-    a: "Yes, both. [Download the Excel file](https://ourgarage.app/downloads/car-maintenance-log.xlsx), or [make a copy in Google Sheets](https://docs.google.com/spreadsheets/d/1DqvvpINjBoAwOFwQmtIC0Wv1zPYH0piEn-GdM0f4J-k/copy) and it's saved to your own Google Drive. Each has the same service log and a \"What's Due Next\" tab that works out the next due date and mileage. The Excel file also marks each item OK, Due soon or Due; if Excel opens it in Protected View, click Enable Editing so the formulas run."
+    a: "Yes, both. [Download the Excel file](/downloads/car-maintenance-log.xlsx), or [make a copy in Google Sheets](https://docs.google.com/spreadsheets/d/1DqvvpINjBoAwOFwQmtIC0Wv1zPYH0piEn-GdM0f4J-k/copy) and it's saved to your own Google Drive. Each has the same service log and a \"What's Due Next\" tab that works out the next due date and mileage. The Excel file also marks each item OK, Due soon or Due; if Excel opens it in Protected View, click Enable Editing so the formulas run."
 ---
 
 <p class="answer"><strong>Short answer:</strong> download the free three-page vehicle maintenance log below and print it. Pages 1 and 2 are a service log with columns for date, odometer, service, parts and fluids, shop or DIY, and cost. Page 3 is a "What's due next" table where you copy each interval from your owner's manual and work out when it's next due. Fill in a row every time the car is serviced, the same day.</p>

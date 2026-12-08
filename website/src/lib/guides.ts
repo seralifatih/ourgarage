@@ -105,14 +105,22 @@ export function finishGuideHtml(html: string, code: string, topic: string, body:
 
 /**
  * A FAQ answer from frontmatter as HTML: escaped, with `[text](https://…)`
- * turned into a link. Used both on the page and in the FAQPage JSON-LD, so
- * the visible answer and the structured one stay identical. Only https URLs
- * are linked; anything else stays as literal text.
+ * or `[text](/path)` turned into a link. Used both on the page and in the
+ * FAQPage JSON-LD, so the visible answer and the structured one have the same
+ * text. Site paths stay relative on the page; pass `origin` (the JSON-LD
+ * does) to make them absolute. As in finishGuideHtml, a link to a guide not
+ * in `liveSlugs` becomes plain text. Anything else, `//host` and `/\host`
+ * included (browsers read both as another host), stays as literal text.
  */
-export function faqAnswerHtml(answer: string): string {
+export function faqAnswerHtml(answer: string, liveSlugs: Set<string>, origin = ''): string {
   return escapeHtml(answer).replace(
-    /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
-    (_m, text: string, href: string) => `<a href="${href}" rel="noopener">${text}</a>`,
+    /\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?![/\\])[^\s)]*)\)/g,
+    (_m, text: string, href: string) => {
+      if (!href.startsWith('/')) return `<a href="${href}" rel="noopener">${text}</a>`;
+      const guide = href.match(/^\/guides\/([a-z0-9-]+)\/?(?:[?#]|$)/)?.[1];
+      if (guide && !liveSlugs.has(guide)) return text;
+      return `<a href="${origin}${href}">${text}</a>`;
+    },
   );
 }
 

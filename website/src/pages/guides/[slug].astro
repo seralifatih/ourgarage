@@ -60,7 +60,7 @@ if (data.faq.length) {
     '@type': 'FAQPage',
     // Answer text may carry <a> links (from [text](url) in frontmatter);
     // Google accepts basic HTML links in FAQ answers.
-    mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqAnswerHtml(f.a) } })),
+    mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqAnswerHtml(f.a, live, SITE_URL) } })),
   });
 }
 ---
@@ -98,7 +98,7 @@ if (data.faq.length) {
       <section class="faq">
         <h2>Common questions</h2>
         <dl>
-          {data.faq.map((f) => (<><dt>{f.q}</dt><dd set:html={faqAnswerHtml(f.a)} /></>))}
+          {data.faq.map((f) => (<><dt>{f.q}</dt><dd set:html={faqAnswerHtml(f.a, live)} /></>))}
         </dl>
       </section>
     )}
