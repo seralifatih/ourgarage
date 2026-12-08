@@ -93,7 +93,7 @@ A checklist only works if you remember to use it. What helps:
 
 ## When a printed sheet isn't enough
 
-A paper checklist is a good habit builder, but it has blind spots. It can't tell you when the oil change is due by mileage, it only lives in one place, and it can't remind anyone. If you find that the sheet works for the monthly checks but services still sneak up on you, move the service intervals into a reminder app and keep the paper for the monthly walk-around. [Setting up an oil change reminder app](/guides/oil-change-reminder-app/) shows how.
+A paper checklist is a good habit builder, but it has blind spots. It can't tell you when the oil change is due by mileage, it only lives in one place, and it can't remind anyone. If you find that the sheet works for the monthly checks but services still sneak up on you, move the service intervals into a [car maintenance reminder app](/) and keep the paper for the monthly walk-around. [Setting up an oil change reminder app](/guides/oil-change-reminder-app/) shows how.
 
 ## The bottom line
 

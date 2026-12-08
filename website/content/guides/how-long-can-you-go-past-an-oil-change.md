@@ -82,7 +82,7 @@ If the oil will come due during a road trip, change it before you leave. Highway
 
 ## Getting back on schedule
 
-When the oil is changed, write down the date and the odometer reading. Every later due point is worked out from them, and they're the first thing a warranty claim or a used-car buyer asks about. A paper [car maintenance log](/guides/car-maintenance-log-template/) works, and so does an app.
+When the oil is changed, write down the date and the odometer reading. Every later due point is worked out from them, and they're the first thing a warranty claim or a used-car buyer asks about. A paper [car maintenance log](/guides/car-maintenance-log-template/) works, and so does [an app that reminds you by date and mileage](/).
 
 Then set a reminder for both limits, the miles and the months from your manual, so the next one isn't a guess. Our guide to setting up an [oil change reminder](/guides/oil-change-reminder-app/) shows how, and includes a free printable sticker with room for both. If you're choosing an app, see our [comparison of car maintenance apps](/guides/best-app-to-track-car-maintenance/).
 

@@ -9,7 +9,7 @@ tldr:
   - "A car used mostly for short trips is often on the severe schedule, which shortens the oil interval."
   - "When you drive it, drive long enough to fully warm up, and use a battery maintainer if it sits for weeks."
 keywords: ["low mileage car maintenance", "maintenance for car not driven much", "oil change low mileage", "rarely driven car maintenance"]
-related: ["how-often-to-change-oil", "oil-change-reminder-app", "car-maintenance-schedule-by-mileage"]
+related: ["how-often-to-change-oil", "oil-change-reminder-app", "car-maintenance-schedule-by-mileage", "track-maintenance-multiple-cars"]
 cta_topic: "time-based service"
 cta_body: "Reminders by date as well as mileage, so a car that barely moves still gets its oil and fluids changed on time."
 campaign: "low-mileage"
@@ -56,7 +56,7 @@ Read the severe-schedule description in your manual. If most of your drives are 
 
 ### Set reminders by date
 
-Mileage reminders rarely fire on a car like this, because it may never reach them. Date-based reminders are the ones that will actually remind you. Set them for:
+Mileage reminders rarely fire on a car like this, because it may never reach them. [Date-based reminders](/) are the ones that will actually remind you. Set them for:
 
 - **Oil and filter:** at the time limit in your manual, commonly every 6 or 12 months
 - **Brake fluid:** at the manual's time interval, if it gives one

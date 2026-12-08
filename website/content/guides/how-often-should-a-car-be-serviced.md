@@ -77,7 +77,7 @@ Knowing the interval is the easy part. Remembering when the last service was is 
 
 1. **Write down your intervals** from the manual: the oil interval in miles and months, plus the larger items.
 2. **Log every service** with the date, mileage and work done, and keep the receipt.
-3. **Set a reminder** for the next service by both mileage and date, whichever comes first.
+3. **Set a reminder** for the next service by both mileage and date, whichever comes first. A [car service reminder app](/) can track both.
 4. **Update the odometer** every few weeks if your reminder tracks mileage.
 
 ## The bottom line

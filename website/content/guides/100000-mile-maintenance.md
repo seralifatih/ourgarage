@@ -88,7 +88,7 @@ The long-interval items are the ones that slip, because nothing reminds you for 
 - **Set the next interval now,** by miles and by time. Your manual gives the next timing belt change by mileage and often by years too; write both down today.
 - **Keep the receipts** with the log. They matter when you sell the car.
 
-A printed log works, and so does an app. What matters is that the next due point for each long-interval item is written somewhere you'll see it.
+A printed log works, and so does a [car maintenance reminder app](/). What matters is that the next due point for each long-interval item is written somewhere you'll see it.
 
 ## The bottom line
 

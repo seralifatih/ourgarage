@@ -72,7 +72,7 @@ Here's how a typical schedule groups together. Again, your car's exact contents 
 
 ### Every oil change
 
-Oil and filter, a tire rotation if your interval lines up, a check of all fluid levels, a look at the tires, lights and wiper blades, and on many cars an engine air filter inspection. This is the visit that keeps everything else on track, because someone looks at the car regularly.
+Oil and filter, a tire rotation if your interval lines up, a check of all fluid levels, a look at the tires, lights and wiper blades, and on many cars an engine air filter inspection. This is the visit that keeps everything else on track, because someone looks at the car regularly. For how often that adds up to, see [how often a car should be serviced](/guides/how-often-should-a-car-be-serviced/).
 
 ### Every 12,000 to 30,000 miles
 
@@ -88,11 +88,11 @@ Common items include spark plugs on some engines, transmission fluid on many sch
 
 ### Around 100,000 miles
 
-Long-life spark plugs, long-life coolant, and timing belts on many engines that have one. Hoses, drive belts and suspension parts get a closer look. A car that reaches 100,000 miles with a complete service history is a much easier sell than one without; see our guide to [keeping service records for resale](/guides/car-service-records-for-resale/).
+Long-life spark plugs, long-life coolant, and timing belts on many engines that have one. Hoses, drive belts and suspension parts get a closer look; our [100,000 mile maintenance](/guides/100000-mile-maintenance/) guide goes through it item by item. A car that reaches 100,000 miles with a complete service history is a much easier sell than one without; see our guide to [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## Are dealer 30k, 60k and 90k services worth it?
 
-Dealers often sell "30k", "60k" and "90k" services. They're based on the manufacturer's schedule, which is useful, but the package price sometimes includes extras the manual doesn't call for at that mileage, such as fuel system cleanings or fluid flushes ahead of schedule. Before you approve one, put the package list next to your manual's schedule and ask about anything that doesn't match. You're under no obligation to buy items that aren't in the manual.
+Dealers often sell "30k", "60k" and "90k" services. They're based on the manufacturer's schedule, which is useful, but the package price sometimes includes extras the manual doesn't call for at that mileage, such as fuel system cleanings or fluid flushes ahead of schedule. Before you approve one, put the package list next to your manual's schedule and ask about anything that doesn't match. You're under no obligation to buy items that aren't in the manual. The same goes for a leased car: the lease asks you to follow the manufacturer's schedule, not a dealer package; see [lease car maintenance](/guides/lease-car-maintenance/).
 
 ## Turning the schedule into reminders
 
@@ -111,4 +111,4 @@ If you drive very little, lean on the time limits; see [low-mileage car maintena
 
 ## The bottom line
 
-Use the table above to know what to look for, then spend ten minutes with your owner's manual and copy the real interval for each item, normal or severe. Next to each, write when it was last done. Anything with no record and a car past its interval goes on the list for your next service. From then on, log every service with its date and mileage, and let reminders tell you what's next.
+Use the table above to know what to look for, then spend ten minutes with your owner's manual and copy the real interval for each item, normal or severe. Next to each, write when it was last done. Anything with no record and a car past its interval goes on the list for your next service. From then on, log every service with its date and mileage, and let [car maintenance reminders](/) tell you what's next.

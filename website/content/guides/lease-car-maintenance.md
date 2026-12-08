@@ -79,7 +79,7 @@ A low-mileage lease is still on a schedule. Most items in the manual have a time
 ## A simple system for the length of the lease
 
 1. **On day one,** write down your manual's main intervals: oil, tire rotation, filters, and anything with a time limit.
-2. **Set reminders for each,** by miles and by date, whichever comes first.
+2. **Set reminders for each,** by miles and by date, whichever comes first, in a calendar or a [maintenance reminder app](/).
 3. **Log every service** with the date, mileage, work and shop, and keep the receipt. Our free [car maintenance log template](/guides/car-maintenance-log-template/) works for this, as does an app.
 4. **Rotate the tires on schedule.** Even wear helps them pass the turn-in check. See [how often to rotate tires](/guides/how-often-to-rotate-tires/).
 5. **Six months before the lease ends,** check tires, wear and mileage so there's time to act.

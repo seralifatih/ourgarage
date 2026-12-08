@@ -109,7 +109,7 @@ A simple system:
 3. **Keep the odometer current.** A mileage reminder only works if it knows roughly how far you've driven, so update the mileage every few weeks.
 4. **Keep the receipts.** They prove the work was done on schedule, which matters for warranty claims and when you sell the car. See our guide to [keeping service records for resale](/guides/car-service-records-for-resale/).
 
-Oil changes are also a good anchor for other jobs. Many people get their [tires rotated](/guides/how-often-to-rotate-tires/) at every oil change or every other one, and shops often check the [engine air filter](/guides/how-often-to-change-engine-air-filter/) at the same visit. For the full picture of what's due when, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+Oil changes are also a good anchor for other jobs. Many people get their [tires rotated](/guides/how-often-to-rotate-tires/) at every oil change or every other one, and shops often check the engine air filter at the same visit. For the full picture of what's due when, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/), and for how often to book a full service, [how often a car should be serviced](/guides/how-often-should-a-car-be-serviced/).
 
 ## What happens if you go overdue?
 
@@ -119,4 +119,4 @@ If you've gone well past the interval, change the oil soon, check the level now,
 
 ## The bottom line
 
-Open the maintenance section of your owner's manual and write down two numbers: the oil interval in miles and in months. Decide honestly whether your driving fits the severe schedule, and use that interval if it does. Then log your last oil change with its date and mileage and set a reminder for whichever limit comes first. Check the dipstick monthly in between.
+Open the maintenance section of your owner's manual and write down two numbers: the oil interval in miles and in months. Decide honestly whether your driving fits the severe schedule, and use that interval if it does. Then log your last oil change with its date and mileage and set a [reminder for whichever limit comes first](/). Check the dipstick monthly in between.

@@ -83,4 +83,4 @@ Most hybrids and electric cars still have a small 12-volt battery alongside the 
 
 ## The bottom line
 
-A battery doesn't have a mileage interval in most owner's manuals, which is exactly why it's easy to forget. If you don't know how old yours is, find the date on the case or your receipts today. If it's under three years and starts normally, leave it alone. If it's three or older, book a free load test, then repeat it every year and replace the battery when the test says so. For the rest of what's due on your car, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).
+A battery doesn't have a mileage interval in most owner's manuals, which is exactly why it's easy to forget. If you don't know how old yours is, find the date on the case or your receipts today. If it's under three years and starts normally, leave it alone. If it's three or older, book a free load test, then repeat it every year with a [reminder on your phone](/), and replace the battery when the test says so. For the rest of what's due on your car, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/).

@@ -10,7 +10,7 @@ tldr:
   - "OurGarage is built for households that share cars, with reminders by date and mileage. We make it, so weigh that accordingly."
   - "For one or two date-based reminders, your phone's Reminders app is enough."
 keywords: ["best car maintenance app", "car maintenance app", "auto maintenance app", "best vehicle maintenance app", "best app to track car maintenance", "car maintenance tracker app"]
-related: ["oil-change-reminder-app", "car-maintenance-log-template", "share-car-maintenance-with-family"]
+related: ["oil-change-reminder-app", "car-maintenance-log-template", "share-car-maintenance-with-family", "track-maintenance-multiple-cars"]
 cta_topic: "your car"
 cta_body: "Reminders by date, mileage, or both, a service history for each car, and with Premium, one garage your household shares."
 campaign: "best-app"
@@ -72,7 +72,7 @@ Free to download with paid upgrades. It combines a fuel log, maintenance reminde
 
 ### OurGarage
 
-This is our app, so read this section knowing that. OurGarage does one thing: keep track of what's due on your cars and who did what. You set reminders by date, by mileage or both, log services in seconds (date, odometer, work, cost), and everything works offline with no account unless you choose to share (sharing uses Sign in with Apple). Its main difference is household sharing: several people share one garage, so when one person logs an oil change, everyone sees it, and one Premium purchase covers the whole household.
+This is our app, so read this section knowing that. [OurGarage](/) does one thing: keep track of what's due on your cars and who did what. You set reminders by date, by mileage or both, log services in seconds (date, odometer, work, cost), and everything works offline with no account unless you choose to share (sharing uses Sign in with Apple). Its main difference is household sharing: several people share one garage, so when one person logs an oil change, everyone sees it, and one Premium purchase covers the whole household.
 
 Free for one car with unlimited records and reminders. Premium adds more vehicles, household sharing, cost totals and export (CSV, or a PDF service history per car), with a lifetime or an annual option.
 

@@ -74,7 +74,7 @@ If two people drive the car, the reminder should reach whoever is going to deal 
 
 ## How do you set up an oil change reminder?
 
-These steps work in most maintenance apps. We'll use OurGarage as the example since we know it best.
+These steps work in most maintenance apps. We'll use [OurGarage](/) as the example since we know it best.
 
 1. **Add the car** with a nickname and its current odometer reading.
 2. **Create a reminder** of type "Oil change."

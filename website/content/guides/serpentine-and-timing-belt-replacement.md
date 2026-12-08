@@ -102,4 +102,4 @@ A timing belt replacement is one of the most important records on a car with a b
 
 ## The bottom line
 
-Start by finding out whether your engine has a timing belt or a chain. If it's a belt, put its mileage and time limit on your calendar and treat them as firm, because the belt rarely warns you. If you can't prove it was done, assume it wasn't. For the serpentine belt, have it inspected at regular services and replace it when it shows wear, along with a worn tensioner. The [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) shows where both belts fit.
+Start by finding out whether your engine has a timing belt or a chain. If it's a belt, put its mileage and time limit in your calendar or a [service reminder app](/) and treat them as firm, because the belt rarely warns you. If you can't prove it was done, assume it wasn't. For the serpentine belt, have it inspected at regular services and replace it when it shows wear, along with a worn tensioner. The [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) shows where both belts fit.

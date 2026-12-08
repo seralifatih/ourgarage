@@ -112,7 +112,7 @@ There's also a [printable car maintenance checklist](/guides/printable-car-maint
 
 Paper is reliable, but it can't tap you on the shoulder. The most common failure isn't a missing row; it's that nobody checks page 3 until the car is already overdue. It's also stuck in one place: if two people drive the car, only the one holding the folder knows what's been done.
 
-That's where an app helps. You set each interval once, log services from your phone at the shop, and get a notification when something is due by date or mileage. Our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers the options. A good setup is to use an app day to day and keep this PDF for a printed record to hand over when you sell.
+That's where a [maintenance reminder app](/) helps. You set each interval once, log services from your phone at the shop, and get a notification when something is due by date or mileage. Our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers the options. A good setup is to use an app day to day and keep this PDF for a printed record to hand over when you sell. If you can't decide between the spreadsheet version and an app, see [car maintenance spreadsheet vs. app](/guides/car-maintenance-spreadsheet-vs-app/).
 
 ## The bottom line
 

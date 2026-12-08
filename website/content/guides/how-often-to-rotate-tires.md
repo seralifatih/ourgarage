@@ -95,7 +95,7 @@ Rotation is easy to forget because nothing tells you it's due. There's no warnin
 What works for most people:
 
 - **Pair it with your oil change.** If your [oil change interval](/guides/how-often-to-change-oil/) is 5,000 to 7,500 miles, ask for a rotation every time. If it's longer, rotate at the halfway point or at every oil change, depending on your manual.
-- **Set a mileage reminder.** Note the odometer reading at the rotation and set a reminder for the next one. Add a time limit too, such as every 6 months, so a low-mileage car still gets looked at.
+- **Set a mileage reminder.** Note the odometer reading at the rotation and set a [car maintenance reminder](/) for the next one. Add a time limit too, such as every 6 months, so a low-mileage car still gets looked at.
 - **Write down the date and mileage.** That record is what a tire warranty claim asks for, and it's what a buyer looks for when you sell.
 
 ## The bottom line

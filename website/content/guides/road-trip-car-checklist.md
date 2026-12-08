@@ -100,7 +100,7 @@ Check your owner's manual for the vehicle's towing and payload limits, and for a
 
 A long trip can add a lot of miles quickly. Update your odometer reading when you get home so any mileage-based reminders, such as oil changes and tire rotations, move closer to reality. If you noticed anything odd on the road, write it down while you remember the details.
 
-If several people share the car, tell them what you checked and what's coming due. Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to keep everyone on the same page without a group chat full of "did anyone check the tires?"
+If several people share the car, tell them what you checked and what's coming due, or log it in [a maintenance tracker the whole family shares](/family/). Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to keep everyone on the same page without a group chat full of "did anyone check the tires?"
 
 ## The bottom line
 

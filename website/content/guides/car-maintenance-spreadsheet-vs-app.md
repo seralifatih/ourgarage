@@ -82,7 +82,7 @@ Copy the key details (date, odometer, work, cost) from the app into the spreadsh
 
 ## How OurGarage fits
 
-We make OurGarage, so weigh this accordingly. It's an iPhone app for reminders and service history: reminders by date, mileage or both, a notification the morning one falls due, and a nudge to update the odometer when you have mileage reminders. It's free for one car with unlimited records and reminders. Premium adds more cars, [household sharing](/guides/share-car-maintenance-with-family/), service costs, and export of your history as a CSV file of every service or a PDF service history per car, which you can open in a spreadsheet.
+We make [OurGarage](/), so weigh this accordingly. It's an iPhone app for reminders and service history: reminders by date, mileage or both, a notification the morning one falls due, and a nudge to update the odometer when you have mileage reminders. It's free for one car with unlimited records and reminders. Premium adds more cars, [household sharing](/guides/share-car-maintenance-with-family/), service costs, and export of your history as a CSV file of every service or a PDF service history per car, which you can open in a spreadsheet.
 
 What it doesn't do: import an existing spreadsheet, track fuel, or chart your spending the way a spreadsheet can. If cost analysis is the main thing you want, a spreadsheet is the better tool.
 

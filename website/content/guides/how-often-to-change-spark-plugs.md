@@ -89,7 +89,7 @@ Shops often narrow it down by swapping the coil from the misfiring cylinder with
 
 ## How do you know when they were last changed?
 
-A 60,000- or 100,000-mile interval is easy to lose track of, especially if you bought the car used. Look through the service records for the last spark plug change. If there's no record and the car is near or past the interval, it's worth having them checked or changed.
+A 60,000- or 100,000-mile interval is easy to lose track of without a [mileage-based reminder](/), especially if you bought the car used. Look through the service records for the last spark plug change. If there's no record and the car is near or past the interval, it's worth having them checked or changed.
 
 Once they're done, record the date, the mileage and the plug type in your [car maintenance log](/guides/car-maintenance-log-template/). That one line answers a question every future owner will ask; see [keeping service records for resale](/guides/car-service-records-for-resale/). Then set a mileage reminder for the next change, the same way you'd set up an [oil change reminder](/guides/oil-change-reminder-app/). If you're choosing a tool for long intervals like this, our comparison of [apps to track car maintenance](/guides/best-app-to-track-car-maintenance/) covers the options.
 

@@ -92,7 +92,7 @@ These habits also keep the brakes cooler, which is kinder to the rotors.
 - **Use pads that suit your car** and how you drive.
 - **New pads need bedding in.** Follow the shop's or the pad maker's instructions for the first miles.
 
-Keep the invoice and note the mileage. Brake work is one of the things a used-car buyer asks about, and a record of when the pads were done answers it. See [keeping service records for resale](/guides/car-service-records-for-resale/).
+Keep the invoice and note the mileage, on paper or in a [car maintenance app with reminders](/). Brake work is one of the things a used-car buyer asks about, and a record of when the pads were done answers it. See [keeping service records for resale](/guides/car-service-records-for-resale/).
 
 ## The bottom line
 

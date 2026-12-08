@@ -108,7 +108,7 @@ If you've kept a digital log, export it or print it for the summary.
 
 ## Keeping it going with more than one driver
 
-The history only stays complete if every service gets logged, no matter who took the car in. In a household where several people handle the car, records go missing because each person assumes the receipt went somewhere. Agree on one shared log and log each service at the shop, when the details are in front of you. Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to set that up.
+The history only stays complete if every service gets logged, no matter who took the car in. In a household where several people handle the car, records go missing because each person assumes the receipt went somewhere. Agree on [one shared log for the household](/family/) and log each service at the shop, when the details are in front of you. Our guide to [sharing car maintenance with family](/guides/share-car-maintenance-with-family/) covers how to set that up.
 
 For what should be in that history at each mileage, see the [car maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/). The most common gap in a service history is missed or late [oil changes](/guides/how-often-to-change-oil/), so that's the one to be most consistent about.
 

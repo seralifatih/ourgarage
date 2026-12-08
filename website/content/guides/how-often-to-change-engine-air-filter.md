@@ -93,7 +93,7 @@ When you change the filter, make sure it sits flat in the housing, all the clips
 | Usual location | Box on top or front of the engine | Often behind the glovebox |
 | What a clogged one does | Reduces engine performance | Weak airflow, musty smell |
 
-Both are cheap and easy to replace, and many people do them together. Both have a row on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/).
+Both are cheap and easy to replace, and many people do them together, with one [maintenance reminder](/) for both. Both have a row on our [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/).
 
 ## The bottom line
 

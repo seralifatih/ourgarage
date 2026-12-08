@@ -10,7 +10,7 @@ tldr:
   - "Pressure drops about 1 psi for every 10°F, so the first cold morning often sets off the warning light."
   - "The TPMS light only warns at 25% low; it doesn't replace a monthly check."
 keywords: ["how often to check tire pressure", "correct tire pressure", "tire pressure in cold weather", "TPMS light"]
-related: ["how-often-to-rotate-tires", "road-trip-car-checklist"]
+related: ["how-often-to-rotate-tires", "road-trip-car-checklist", "teen-driver-car-maintenance"]
 cta_topic: "tire pressure checks"
 cta_body: "Set a monthly tire pressure reminder, and keep rotations on track by mileage."
 faq:
@@ -85,7 +85,7 @@ Monthly is easy to say and easy to forget, because nothing about the car reminds
 - **A pre-trip check**, as part of a [road trip checklist](/guides/road-trip-car-checklist/)
 - **The first cold morning of the season**, when pressures drop the most
 
-If more than one person drives the car, agree on who does it. Otherwise everyone assumes someone else checked; see [sharing car maintenance with family](/guides/share-car-maintenance-with-family/).
+If more than one person drives the car, agree on who does it, and [keep the record where every driver sees it](/family/). Otherwise everyone assumes someone else checked; see [sharing car maintenance with family](/guides/share-car-maintenance-with-family/).
 
 ## The bottom line
 

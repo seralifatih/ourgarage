@@ -91,4 +91,4 @@ Because the cabin filter has no warning light, it gets forgotten. Two easy ways 
 
 ## The bottom line
 
-If you can't remember when the cabin filter was last changed, it's probably due. Pull it out and look: if it's gray, clogged or full of leaves, replace it with the type your manual specifies. Then pick one fixed moment each year, such as early spring, and note the date and mileage so next year's reminder starts from the real date.
+If you can't remember when the cabin filter was last changed, it's probably due. Pull it out and look: if it's gray, clogged or full of leaves, replace it with the type your manual specifies. Then pick one fixed moment each year, such as early spring, and note the date and mileage so next year's [maintenance reminder](/) starts from the real date.

@@ -95,7 +95,7 @@ Stored tires still age, so check the DOT date before putting them back on.
 - **Match the size and load rating** on the door-jamb placard or in the manual.
 - **Get an alignment check** if the old tires wore unevenly.
 
-Write down the date and mileage of each new set, and the DOT dates of the tires, in your [car maintenance log](/guides/car-maintenance-log-template/). Then the two questions that matter, how far you've driven on them and how old they are, are always one glance away.
+Write down the date and mileage of each new set, and the DOT dates of the tires, in your [car maintenance log](/guides/car-maintenance-log-template/) or a [car maintenance reminder app](/). Then the two questions that matter, how far you've driven on them and how old they are, are always one glance away.
 
 ## The bottom line
 

@@ -107,4 +107,4 @@ OurGarage was built for shared cars. Everyone in the household shares one garage
 
 ## The bottom line
 
-Spend one weekend afternoon doing the monthly checks together, including changing a tire in the driveway. Set up one shared record for the car and agree on the split in the table above. Then hand over one more job every few months, until your teen is booking their own oil changes before they leave home.
+Spend one weekend afternoon doing the monthly checks together, including changing a tire in the driveway. Set up [one shared record for the car](/family/) and agree on the split in the table above. Then hand over one more job every few months, until your teen is booking their own oil changes before they leave home.

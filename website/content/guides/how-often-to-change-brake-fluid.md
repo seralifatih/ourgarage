@@ -48,7 +48,7 @@ The interval is in the maintenance schedule of your owner's manual. Common patte
 - **A time and a mileage**, whichever comes first.
 - **Inspect only, or a much longer interval.** Some manuals list a regular inspection rather than a fixed change, and a few give long intervals. A shop can test the fluid and advise.
 
-Because the interval is time-based, it matters just as much for cars that are rarely driven. See [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) for the other items that age by the calendar.
+Because the interval is time-based, it matters just as much for cars that are rarely driven, and a [reminder by date](/) catches it even when the odometer barely moves. See [low-mileage car maintenance](/guides/low-mileage-car-maintenance/) for the other items that age by the calendar.
 
 ## Types of brake fluid
 
