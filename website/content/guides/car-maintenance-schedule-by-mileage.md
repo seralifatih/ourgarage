@@ -51,7 +51,7 @@ These are general ranges you'll see across many owner's manuals. Your car's numb
 | Timing belt (if equipped) | Commonly 60,000–105,000 miles | Many engines use a timing chain instead. See [serpentine and timing belts](/guides/serpentine-and-timing-belt-replacement/). |
 | Fuel filter | Often no interval on newer cars | Older cars and diesels have one. See [fuel filter](/guides/how-often-to-change-fuel-filter/). |
 | Power steering fluid | Often check only | Many newer cars have no fluid. See [power steering fluid](/guides/how-often-to-change-power-steering-fluid/). |
-| Battery | Often lasts 3–5 years | Heat shortens it. See [how long car batteries last](/guides/how-long-do-car-batteries-last/). |
+| Battery | Often lasts 3–5 years | Heat shortens it. See [how long car batteries last](/guides/how-long-do-car-batteries-last/). If a newer battery keeps going flat, have the [alternator](/guides/how-long-do-alternators-last/) checked too. |
 | Brake pads and rotors | No fixed interval | Inspect at rotations. See [brake pads](/guides/how-long-do-brake-pads-last/) and [rotors](/guides/how-long-do-brakes-last/). |
 
 ## How do you read your owner's manual schedule?

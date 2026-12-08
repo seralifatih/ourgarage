@@ -73,7 +73,7 @@ Checking it monthly is easy, and it's one of the checks on our [road trip checkl
 - **The temperature gauge running higher** than usual, or a warning light.
 - **Steam** from under the hood.
 - **A sweet smell**, inside or outside the car. Inside, with a film on the windshield, it can mean a heater core leak; see [how often to change a cabin air filter](/guides/how-often-to-change-cabin-air-filter/) for how to tell it from a dirty filter.
-- **Puddles or drips**, often green, orange, pink or blue, under the front of the car.
+- **Puddles or drips**, often green, orange, pink or blue, under the front of the car. A drip near the front can also be [power steering fluid](/guides/how-often-to-change-power-steering-fluid/) or transmission fluid, so note the color and where it lands.
 - **A level that keeps dropping.**
 - **Weak heat** from the heater in winter.
 
@@ -85,14 +85,14 @@ Coolant is only one part of the system. A few other parts wear out with age and 
 
 - **Water pump.** It circulates the coolant. Signs of trouble include leaks near the front of the engine, a whining noise, or overheating. On many engines it's driven by the timing belt and replaced along with it; see [serpentine and timing belt replacement](/guides/serpentine-and-timing-belt-replacement/).
 - **Thermostat.** It controls engine temperature. A stuck thermostat can cause overheating, or an engine that takes a long time to warm up and a weak heater.
-- **Radiator and hoses.** Hoses can crack, soften or swell with age. Squeeze them gently when the engine is cold: they should feel firm, not brittle or mushy.
+- **Radiator and hoses.** Hoses can crack, soften or swell with age. Squeeze them gently when the engine is cold: they should feel firm, not brittle or mushy. On many automatic cars the radiator also cools the [transmission fluid](/guides/how-often-to-change-transmission-fluid/).
 - **Radiator cap.** It holds the system's pressure, and a worn seal can let coolant boil off.
 
 ## What a coolant change involves
 
 A coolant service drains the old coolant, sometimes flushes the system, and refills it with the right type and mix. Air pockets must be bled out, a step that varies by car. Many owners leave it to a shop, and coolant must be disposed of properly. It's toxic to people and animals and can taste sweet, so wipe up spills and keep it away from pets and children.
 
-Record the date, the mileage and the coolant used in your [car maintenance log](/guides/car-maintenance-log-template/). Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/). A [car maintenance app](/guides/best-app-to-track-car-maintenance/) that reminds by date or mileage, whichever comes first, covers both limits. If more than one person drives the car, [keep the record where the whole household can see it](/family/), so everyone can see when it was last done.
+Record the date, the mileage and the coolant used in your [car maintenance log](/guides/car-maintenance-log-template/). Coolant intervals are measured in years as well as miles, so it matters even for cars that don't drive much; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/). A car maintenance app that reminds by date or mileage, whichever comes first, covers both limits. If more than one person drives the car, [keep the record where the whole household can see it](/family/), so everyone can see when it was last done.
 
 ## The bottom line
 

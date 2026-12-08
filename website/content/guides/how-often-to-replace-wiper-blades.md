@@ -103,7 +103,7 @@ If new blades still chatter or skip, look at the arm and the glass:
 
 Wipers have no warning light and no mileage interval, which is why they often get replaced only after they've failed in the rain. Two easy habits:
 
-- **Replace them on a fixed date**, like the start of fall before the wet season, or every six months.
+- **Replace them on a fixed date**, like the start of fall before the wet season, or every six months, and keep that date with the other time-based items in your [maintenance schedule](/guides/car-maintenance-schedule-by-mileage/).
 - **Check them before a trip.** Our [road trip checklist](/guides/road-trip-car-checklist/) includes wipers and washer fluid, and the [printable car maintenance checklist](/guides/printable-car-maintenance-checklist/) has a monthly box for them.
 
 Wipers are also one of the easiest checks to hand to a new driver; see [car maintenance for teen drivers](/guides/teen-driver-car-maintenance/). If several people share the car, [one garage the whole household can see](/family/) means whoever notices the streaks can check when the blades were last changed.

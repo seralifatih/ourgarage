@@ -24,7 +24,7 @@ faq:
 
 <p class="answer"><strong>Short answer:</strong> about a week before a road trip, check the tires (pressure, tread and spare), the oil level and when your next oil change is due, the other fluid levels, all lights and the wipers, the battery's age, and how the brakes feel. Doing it a week out leaves time to fix anything you find. The night before, just check tire pressure again and pack an emergency kit.</p>
 
-Most roadside breakdowns come from things a quick check would have caught: a tire that was already low, a battery near the end of its life, a coolant level nobody looked at. None of these checks need tools beyond a tire gauge and a flashlight.
+Most roadside breakdowns come from things a quick check would have caught: a tire that was already low, a battery near the end of its life, a coolant level nobody looked at. None of these checks need tools beyond a tire gauge and a flashlight, and they're a good set to teach a [new driver](/guides/teen-driver-car-maintenance/).
 
 [[cta]]
 

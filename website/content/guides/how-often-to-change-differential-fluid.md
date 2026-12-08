@@ -85,7 +85,7 @@ On four-wheel-drive and many all-wheel-drive vehicles, the transfer case or powe
 - **The interval varies too**, and towing or off-road use usually shortens it.
 - **Some AWD couplings** have their own fluid and service interval as well.
 
-Your owner's manual lists every unit that needs servicing. If it lists more than one, keep separate records for each, and give each its own [service reminder](/).
+Your owner's manual lists every unit that needs servicing, usually in the same table as longer-interval fluids like [coolant](/guides/how-often-to-change-coolant/). If it lists more than one, keep separate records for each, and give each its own [service reminder](/).
 
 ## What the service involves
 

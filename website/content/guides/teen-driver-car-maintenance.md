@@ -90,7 +90,7 @@ Mileage is the piece teens forget. Mileage-based reminders only work if someone 
 
 Couples who share cars run into the same problems on a smaller scale. Each person assumes the other handled it, or both handle it. The fix is the same:
 
-- **One owner per car** who keeps an eye on the schedule and books services.
+- **One owner per car** who keeps an eye on the schedule and books services; with [several cars](/guides/track-maintenance-multiple-cars/), name one for each.
 - **Whoever does something logs it,** whether that's an oil change, new wipers or a tire pressure top-up.
 - **Both see the same record and reminders,** so it doesn't matter who drove the car this week.
 

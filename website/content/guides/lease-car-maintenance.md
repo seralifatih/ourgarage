@@ -33,7 +33,7 @@ Leasing feels like renting, so it's easy to assume someone else looks after the 
 
 The exact wording is in your lease agreement, usually in a section on maintenance and care of the vehicle. Most leases ask for three things:
 
-1. **Follow the manufacturer's maintenance schedule.** That's the schedule in your owner's manual, including the severe schedule if your driving fits it. See [how often to change your oil](/guides/how-often-to-change-oil/) for how to read the two schedules.
+1. **Follow the manufacturer's maintenance schedule.** That's the schedule in your owner's manual, including the severe schedule if your driving fits it; our [typical maintenance schedule by mileage](/guides/car-maintenance-schedule-by-mileage/) shows what it usually covers. See [how often to change your oil](/guides/how-often-to-change-oil/) for how to read the two schedules.
 2. **Keep the car in good repair.** Fix damage and worn parts rather than leaving them for turn-in.
 3. **Keep records.** Receipts that show the date, mileage and work done. The leasing company may ask for them, and the warranty may depend on them.
 

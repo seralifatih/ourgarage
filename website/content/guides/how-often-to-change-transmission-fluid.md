@@ -34,7 +34,7 @@ Transmission repairs are among the most expensive a car can need, and the fluid 
 Transmission fluid cools and lubricates the transmission, and in an automatic it also transmits power and controls shifting. Over time, heat breaks it down and it picks up wear particles. How fast depends on:
 
 - **The transmission type.** Conventional automatics, continuously variable transmissions (CVTs), dual-clutch automatics and manual gearboxes all use different fluids and have different intervals. CVTs and dual-clutch transmissions are especially particular about fluid, so never substitute a general-purpose one.
-- **The fluid.** Each transmission specifies its own fluid. Using the wrong type can cause shifting problems or damage.
+- **The fluid.** Each transmission specifies its own fluid. Using the wrong type can cause shifting problems or damage. Some older cars also use automatic transmission fluid in the power steering system; see [how often to change power steering fluid](/guides/how-often-to-change-power-steering-fluid/).
 - **How the car is used.** Heat is the main enemy. Towing, heavy loads, hilly terrain, stop-and-go traffic and hot climates all raise transmission temperatures.
 
 | Transmission | Fluid | Watch out for |
@@ -90,11 +90,11 @@ Heat is what wears transmission fluid out fastest, and towing creates a lot of i
 - **Use the tow/haul mode** if your vehicle has it, which changes the shift points to reduce heat.
 - **Watch the transmission temperature gauge** if the vehicle has one.
 
-Treat towing as the main reason to change the fluid sooner, even if your daily driving is gentle.
+Treat towing as the main reason to change the fluid sooner, even if your daily driving is gentle, and keep an eye on the [engine coolant](/guides/how-often-to-change-coolant/) too, since the engine runs hotter as well.
 
 ## Keeping track
 
-Transmission fluid is easy to lose track of because the interval is long and many cars never get a reminder from the dashboard. When it's done, record the date, the mileage and the fluid used in your [car maintenance log](/guides/car-maintenance-log-template/). A record of transmission service is something buyers of high-mileage cars look for; see [keeping service records for resale](/guides/car-service-records-for-resale/). A mileage reminder works the same way as an [oil change reminder](/guides/oil-change-reminder-app/), just with a longer interval, and a [car maintenance app](/guides/best-app-to-track-car-maintenance/) can keep the record and the reminder in one place.
+Transmission fluid is easy to lose track of because the interval is long and many cars never get a reminder from the dashboard. When it's done, record the date, the mileage and the fluid used in your [car maintenance log](/guides/car-maintenance-log-template/). A record of transmission service is something buyers of high-mileage cars look for; see [keeping service records for resale](/guides/car-service-records-for-resale/). A mileage reminder works the same way as an oil change reminder, just with a longer interval, and a [car maintenance app](/guides/best-app-to-track-car-maintenance/) can keep the record and the reminder in one place.
 
 ## The bottom line
 

@@ -97,4 +97,4 @@ A paper checklist is a good habit builder, but it has blind spots. It can't tell
 
 ## The bottom line
 
-Print the sheet, put it where you'll see it, and choose your monthly day now. Do the nine checks, tick the box, and write down anything that needs attention. Use the middle section as a simple record of services for the year, and the bottom section a week before any long drive. In January, start a new sheet and file the old one with your service records.
+Print the sheet, put it where you'll see it, and choose your monthly day now. Do the nine checks, tick the box, and write down anything that needs attention. Use the middle section as a simple record of services for the year, and the bottom section a week before any long drive. In January, start a new sheet and file the old one with your [service records](/guides/car-service-records-for-resale/).

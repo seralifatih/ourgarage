@@ -49,7 +49,7 @@ If your manual's maintenance schedule doesn't list a fuel filter, that's usually
 
 ## Serviceable filters
 
-Some cars have a separate filter in the fuel line, often under the car or in the engine bay. Older owner's manuals commonly listed replacing it at a set mileage, often somewhere around 20,000 to 30,000 miles. If your car has one, the interval is in the manual. Don't confuse it with the [engine air filter](/guides/how-often-to-change-engine-air-filter/), which cleans the air the engine breathes and has its own, usually shorter, interval. Gasoline fuel lines can hold pressure and fuel is flammable, so most owners leave filter changes to a shop.
+Some cars have a separate filter in the fuel line, often under the car or in the engine bay. Older owner's manuals commonly listed replacing it at a set mileage, often somewhere around 20,000 to 30,000 miles. If your car has one, the interval is in the manual. Don't confuse it with the [engine air filter](/guides/how-often-to-change-engine-air-filter/), which cleans the air the engine breathes and has its own, usually shorter, interval, or with the [cabin air filter](/guides/how-often-to-change-cabin-air-filter/) for the air inside the car. Gasoline fuel lines can hold pressure and fuel is flammable, so most owners leave filter changes to a shop.
 
 ## Diesel fuel filters
 

@@ -51,7 +51,7 @@ Follow your manual first. If it gives no interval and the fluid looks clean, the
 
 ## How to check the level
 
-1. **Find the reservoir.** It's usually a small plastic tank near the belt end of the engine, often with a steering-wheel symbol on the cap. The manual shows where.
+1. **Find the reservoir.** It's usually a small plastic tank near the belt end of the engine, often with a steering-wheel symbol on the cap; don't confuse it with the [coolant reservoir](/guides/how-often-to-change-coolant/), which has its own markings. The manual shows where.
 2. **Check whether the manual says hot or cold.** Many reservoirs have separate HOT and COLD marks, and some caps have a small dipstick.
 3. **Read the level** against the right mark.
 4. **Top up only with the specified fluid.** Some cars use a dedicated power steering fluid, some older ones use [automatic transmission fluid](/guides/how-often-to-change-transmission-fluid/) (only if the manual specifies it), and some need a specific manufacturer fluid. The wrong type can damage seals.

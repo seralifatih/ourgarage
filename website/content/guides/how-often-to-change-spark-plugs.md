@@ -43,7 +43,7 @@ Diesel engines don't use spark plugs; they use glow plugs for cold starts, which
 
 These are general ranges and vary by engine and plug design. The interval for your engine is in the maintenance schedule of your owner's manual, and it assumes the plug type the manufacturer fitted. If you or a previous owner switched to a different type, the interval changes with it.
 
-Some manuals also list a time limit, and many specify a shorter interval on the severe maintenance schedule.
+Some manuals also list a time limit, and many specify a shorter interval on the severe maintenance schedule. Long-life plugs often fall due with the other [100,000-mile items](/guides/100000-mile-maintenance/).
 
 ## What are the signs of worn spark plugs?
 

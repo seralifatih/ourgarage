@@ -25,7 +25,7 @@ faq:
 
 <p class="answer"><strong>Short answer:</strong> most engine air filters need replacing every 12,000 to 30,000 miles, and sooner if you drive on dusty, unpaved or construction-heavy roads. Many shops check it at every oil change, and you can check it yourself in a couple of minutes. Your owner's manual gives the interval for your car.</p>
 
-People often ask about "the air filter in a car" without realizing most cars have two. This guide is about the engine air filter, the one that cleans the air your engine breathes. The other one, the cabin air filter, cleans the air coming through your vents; see [how often to change a cabin air filter](/guides/how-often-to-change-cabin-air-filter/).
+People often ask about "the air filter in a car" without realizing most cars have two. This guide is about the engine air filter, the one that cleans the air your engine breathes. The other one, the cabin air filter, cleans the air coming through your vents; see [how often to change a cabin air filter](/guides/how-often-to-change-cabin-air-filter/). Diesels and some older cars also have a [separate fuel filter](/guides/how-often-to-change-fuel-filter/), a different part again.
 
 [[cta]]
 

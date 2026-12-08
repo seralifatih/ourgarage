@@ -33,7 +33,7 @@ Air comes into the car from outside, usually near the base of the windshield, an
 
 Most modern cars have one, though some older and some base-model cars don't. Your owner's manual will say whether yours has a cabin filter and where it is.
 
-It's separate from the engine air filter, which cleans the air going into the engine. The two are often changed at similar intervals, but they're different parts in different places; see [how often to change the engine air filter](/guides/how-often-to-change-engine-air-filter/).
+It's separate from the engine air filter, which cleans the air going into the engine. The two are often changed at similar intervals, but they're different parts in different places; see [how often to change the engine air filter](/guides/how-often-to-change-engine-air-filter/). The [fuel filter](/guides/how-often-to-change-fuel-filter/) is another separate part, and on many cars it sits inside the tank with no routine change.
 
 ## How often should you change a cabin air filter?
 
