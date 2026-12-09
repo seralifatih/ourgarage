@@ -1,20 +1,25 @@
 name: Supabase Keepalive
 
 # Free-tier Supabase projects pause after a week without activity, which takes
-# household sharing down for everyone (it happened in November 2026). A real
-# database query every two days keeps the project awake. Same approach as the
-# JudgeMe keepalive.
+# household sharing down for everyone (it happened in November 2026). Same
+# approach as the JudgeMe keepalive.
 #
-# The query reads `households` with the anon key. RLS gives anon no rows, so
-# the response is `[]` — but Postgres still runs the query, which is what
-# counts as activity. A 200 is required; anything else fails the run, so a
-# paused or broken project shows up as a red workflow (and a GitHub email).
+# Until December 2026 this read `households` with the anon key. Every run
+# returned 200, but RLS answered with zero rows and Supabase still warned on
+# 2026-12-09 that the project would be paused. So the run now writes: it calls
+# keepalive_ping() (migration 20261209000100), which updates one row in
+# public.keepalive and returns the new timestamp.
+#
+# The run fails unless it gets a 200 and a timestamp from the last few
+# minutes. The function exists only in this project, so a SUPABASE_URL
+# pointing elsewhere fails too. A failure shows up as a red workflow and a
+# GitHub email.
 
 on:
   schedule:
-    # 06:00 UTC on every second day of the month (1st, 3rd, …). The 31st and
-    # the 1st both fire, so the longest gap is still two days.
-    - cron: "0 6 */2 * *"
+    # Daily. GitHub often starts scheduled runs hours late, so daily keeps a
+    # wide margin under Supabase's seven days.
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -24,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Query Supabase through the REST API
+      - name: Write the heartbeat through the REST API
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -34,15 +39,34 @@ jobs:
             exit 1
           fi
 
-          status=$(curl --silent --show-error --output /dev/null \
+          status=$(curl --silent --show-error --output body.json \
             --write-out "%{http_code}" \
             --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors \
+            -X POST \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            "${SUPABASE_URL%/}/rest/v1/households?select=id&limit=1")
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "${SUPABASE_URL%/}/rest/v1/rpc/keepalive_ping")
 
           echo "HTTP status: $status"
           if [ "$status" != "200" ]; then
-            echo "::error::Supabase keepalive failed with HTTP $status (paused or unreachable?)"
+            echo "::error::Supabase keepalive failed with HTTP $status (paused, unreachable, or wrong project?)"
+            cat body.json || true
+            exit 1
+          fi
+
+          if ! pinged_at=$(jq -r . body.json); then
+            echo "::error::Response is not JSON: $(cat body.json)"
+            exit 1
+          fi
+          echo "Heartbeat written at: $pinged_at"
+          if ! date -d "$pinged_at" >/dev/null 2>&1; then
+            echo "::error::Expected a timestamp, got: $(cat body.json)"
+            exit 1
+          fi
+          age=$(( $(date +%s) - $(date -d "$pinged_at" +%s) ))
+          if [ "$age" -lt -300 ] || [ "$age" -gt 300 ]; then
+            echo "::error::Heartbeat timestamp is ${age}s off; the write did not happen."
             exit 1
           fi
