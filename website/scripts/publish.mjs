@@ -9,9 +9,13 @@
 //   node scripts/publish.mjs --plan              keyword clash check for every queued topic
 //   node scripts/publish.mjs --queue <file>      use another queue file (tests)
 //
+// auto_publish is true in the queue file, so a plain local run publishes for
+// real; use AUTO_PUBLISH=false to only check.
+//
 // AUTO_PUBLISH=true|false overrides auto_publish in the queue file. With it
-// off (the default) a run stages the draft, builds, checks, then puts
-// everything back: nothing changes on disk except dist/.
+// off a run stages the draft, builds, checks, then puts everything back:
+// nothing changes on disk except dist/. If publishing itself fails partway,
+// the queue, the log, the draft and the guide are restored before exiting.
 //
 // Exit codes: 0 = published, checked OK, or nothing to do; 1 = a check
 // failed or the run broke.
@@ -371,14 +375,44 @@ function main() {
     return summary(lines);
   }
 
-  // Publish: move the draft into the collection, dated today.
-  const raw = readFileSync(join(DRAFTS, `${topic.slug}.md`), 'utf8');
-  const dated = asGuide(raw, date);
-  markPublished(topic.slug, date); // first: it's the step that can throw
-  writeFileSync(join(GUIDES, `${topic.slug}.md`), dated);
-  rmSync(join(DRAFTS, `${topic.slug}.md`));
-  if (!existsSync(LOG)) writeFileSync(LOG, 'date,url,keyword,lane\n');
-  appendFileSync(LOG, `${date},${url},"${topic.keyword.replace(/"/g, '""')}",${lane}\n`);
+  // Publish: move the draft into the collection, dated today. All or nothing:
+  // if any step throws, every file goes back to how it was, so the draft stays
+  // a draft, the topic stays planned and the log gets no row.
+  const draftPath = join(DRAFTS, `${topic.slug}.md`);
+  const guidePath = join(GUIDES, `${topic.slug}.md`);
+  const raw = readFileSync(draftPath, 'utf8');
+  const queueBefore = readFileSync(QUEUE);
+  const logBefore = existsSync(LOG) ? readFileSync(LOG) : null;
+  try {
+    const dated = asGuide(raw, date);
+    markPublished(topic.slug, date);
+    writeFileSync(guidePath, dated);
+    if (logBefore === null) writeFileSync(LOG, 'date,url,keyword,lane\n');
+    appendFileSync(LOG, `${date},${url},"${topic.keyword.replace(/"/g, '""')}",${lane}\n`);
+    rmSync(draftPath);
+  } catch (err) {
+    // Each restore runs even if another fails; the draft and guide go first.
+    const restore = [
+      ['draft', () => writeFileSync(draftPath, raw)],
+      ['guide', () => rmSync(guidePath, { force: true })],
+      ['queue', () => writeFileSync(QUEUE, queueBefore)],
+      ['log', () => (logBefore === null ? rmSync(LOG, { force: true }) : writeFileSync(LOG, logBefore))],
+    ];
+    const notRestored = [];
+    for (const [name, undo] of restore) {
+      try {
+        undo();
+      } catch (e) {
+        notRestored.push(`${name} (${e.message})`);
+      }
+    }
+    lines.push('', `Not published: ${err.message}.`);
+    lines.push(notRestored.length
+      ? `Could not put back: ${notRestored.join('; ')}. Check these files before the next run.`
+      : 'Everything was put back; the draft stays in content/drafts/.');
+    summary(lines);
+    process.exit(1);
+  }
   lines.push('', `Published ${url}`, '', 'Request indexing in Google Search Console for:', url);
   summary(lines);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `published=${url}\n`);

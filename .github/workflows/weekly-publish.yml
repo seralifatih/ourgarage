@@ -1,12 +1,20 @@
 name: Weekly guide
 
-# Publishes the next guide from website/content/topic-queue.yml twice a week:
-# Saturday (lane A) and Tuesday (lane B) at 10:00 Istanbul time, 07:00 UTC.
-# GitHub may start scheduled runs some minutes late.
+# Publishes the next guide from website/content/topic-queue.yml twice a week,
+# Tuesday and Saturday at 10:00 Istanbul time (07:00 UTC). Which lane each day
+# takes is set in the queue file. GitHub may start scheduled runs some minutes
+# late.
 #
-# With auto_publish: false in the queue file (the default) a run only checks
-# the next draft and writes a summary. When a guide is published, this commits
-# it and starts the Website workflow to deploy it.
+# Scheduled runs publish when auto_publish is true in the queue file and every
+# check passes: the guide is committed and the Website workflow deploys it.
+#
+# A manual run is a dry run by default: it picks the slot, runs every check and
+# writes the result to the run summary, with no commit, push or deploy. Untick
+# dry_run to publish for real.
+#
+# If anything fails before the push (a check, the verification build, the push
+# itself), nothing reaches the repository: the draft stays in content/drafts/,
+# the topic stays planned and publish-log.csv gets no row.
 on:
   schedule:
     - cron: '0 7 * * 2,6'
@@ -15,6 +23,10 @@ on:
       date:
         description: 'Run as if it were this date (YYYY-MM-DD); blank = today'
         required: false
+      dry_run:
+        description: 'Dry run: checks and summary only, no commit, push or deploy'
+        type: boolean
+        default: true
 
 concurrency:
   group: weekly-publish
@@ -29,6 +41,9 @@ jobs:
     defaults:
       run:
         working-directory: website
+    env:
+      # true only for a manual run with dry_run ticked; scheduled runs never are.
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,14 +60,28 @@ jobs:
         env:
           PUBLIC_APPSTORE_PT: ${{ vars.APPSTORE_PT }}
           DATE_ARG: ${{ inputs.date }}
-        run: node scripts/publish.mjs ${DATE_ARG:+--date "$DATE_ARG"}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            export AUTO_PUBLISH=false
+            echo "**Dry run** (manual run with dry_run): nothing is committed, pushed or deployed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          node scripts/publish.mjs ${DATE_ARG:+--date "$DATE_ARG"}
 
-      # Pushes made with the workflow token don't trigger other workflows, so
-      # the deploy is started explicitly.
-      - name: Commit and deploy
-        if: steps.publish.outputs.published != ''
+      # The published guide has to pass the same build the deploy runs before
+      # anything is committed. If it fails, the job stops here and the runner's
+      # changes are thrown away.
+      - name: Verify the site builds
+        if: steps.publish.outputs.published != '' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          PUBLIC_APPSTORE_PT: ${{ vars.APPSTORE_PT }}
+        run: |
+          npm run check
+          npm run build
+
+      - name: Commit and push
+        id: push
+        if: steps.publish.outputs.published != '' && env.DRY_RUN != 'true'
+        env:
           URL: ${{ steps.publish.outputs.published }}
         run: |
           git config user.name "github-actions[bot]"
@@ -60,8 +89,18 @@ jobs:
           git add content
           git commit -m "content(website): publish ${URL}"
           git pull --rebase
+          # Changes pulled in from upstream could break the guide checks.
+          npm run check
           git push
-          gh workflow run website.yml --ref "${{ github.ref_name }}"
+
+      # Pushes made with the workflow token don't trigger other workflows, so
+      # the deploy is started explicitly. If only this step fails, the guide is
+      # already in the repository: run the Website workflow by hand.
+      - name: Deploy
+        if: steps.push.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run website.yml --ref "${{ github.ref_name }}"
 
       # Scheduled workflows stop after 60 days without repository activity.
       - name: Keep schedule alive

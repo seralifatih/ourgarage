@@ -9,9 +9,10 @@
 #   (written and reviewed beforehand). No draft, nothing is published.
 # - Before publishing, every check in publish.mjs has to pass. If one fails the
 #   draft stays a draft and the run fails with the reason.
-# - auto_publish: false means a run only checks the next draft and prints a
-#   summary. Set it to true to let runs publish. The AUTO_PUBLISH environment
-#   variable overrides it for a single run.
+# - auto_publish: true lets scheduled runs publish; false means a run only
+#   checks the next draft and prints a summary. The AUTO_PUBLISH environment
+#   variable overrides it for a single run (a manual workflow run with
+#   dry_run, the default, sets it to false).
 #
 # Write each value on one line. Comments go on their own line: there are no
 # inline comments, so "status: planned # note" would never publish.
@@ -34,7 +35,7 @@
 #              published: set by publish.mjs, with the date
 
 settings:
-  auto_publish: false
+  auto_publish: true
   timezone: Europe/Istanbul
   # Lane B is empty for now, so both days take lane A. Set tuesday back to B
   # (or saturday) once lane B has planned topics.
