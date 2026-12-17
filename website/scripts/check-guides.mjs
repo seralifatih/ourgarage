@@ -6,7 +6,7 @@
 //
 // Exits 1 if any guide fails. Rules that live guides predate (TL;DR, meta
 // title, 4–8 links) are only enforced on unpublished guides unless --all.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const all = process.argv.includes('--all');
 const onlyAt = process.argv.indexOf('--only');
@@ -15,6 +15,10 @@ const dir = new URL('../content/guides/', import.meta.url);
 // Same override as site.ts, so `BUILD_DATE=… npm run check` matches that build.
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const slugs = new Set(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
+// Drafts waiting in content/drafts/ are valid link targets: a link to one
+// renders as plain text until it publishes (see finishGuideHtml).
+const draftsDir = new URL('../content/drafts/', import.meta.url);
+const drafts = new Set(existsSync(draftsDir) ? readdirSync(draftsDir).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => f.slice(0, -3)) : []);
 
 const PILLARS = new Set(['car-maintenance-schedule-by-mileage']);
 
@@ -67,7 +71,7 @@ for (const slug of [...slugs].sort()) {
   const links = [...body.matchAll(/\]\(\/guides\/([a-z0-9-]+)\/[^)]*\)/g)].map((m) => m[1]);
   const unique = new Set(links);
   if (unique.has(slug)) problems.push('links to itself');
-  for (const l of unique) if (!slugs.has(l)) problems.push(`links to missing guide "${l}"`);
+  for (const l of unique) if (!slugs.has(l) && !drafts.has(l)) problems.push(`links to missing guide "${l}"`);
   // The schedule guide is the hub of the cluster and links to every interval guide.
   const maxLinks = PILLARS.has(slug) ? 30 : 8;
   if (unique.size < 4 || unique.size > maxLinks) problems.push(`${unique.size} distinct internal links (want 4–${maxLinks})`);

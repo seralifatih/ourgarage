@@ -34,7 +34,7 @@ The honest answer depends less on the tool than on you. A spreadsheet that you u
 
 - **It's free.** Google Sheets, Excel, Numbers or LibreOffice: you probably already have one.
 - **You decide the columns.** Add fuel, tolls, insurance, parking, parts numbers, tire brands, whatever you care about. No app has every field you might want.
-- **Cost analysis.** Totals per year, cost per mile, spending by category, charts: a spreadsheet does all of this with a few formulas. Some maintenance apps track costs too, often as a paid feature, but a spreadsheet lets you add up the numbers any way you like.
+- **Cost analysis.** Totals per year, cost per mile, spending by category, charts: a spreadsheet does all of this with a few formulas. Some maintenance apps track costs too, often as a paid feature, but a spreadsheet lets you add up the numbers any way you like. Our guide to [budgeting for car maintenance](/guides/car-maintenance-cost/) shows how to turn those totals into next year's budget.
 - **It's yours for good.** The file doesn't depend on a company staying in business or an app staying in the App Store. You can keep it for as long as you own the car and hand it to the next owner.
 - **Sharing is free.** With a Google or Microsoft account, a shared file lets everyone in the household see and edit the same log.
 

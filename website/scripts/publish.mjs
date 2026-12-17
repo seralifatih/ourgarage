@@ -146,7 +146,7 @@ function clashes(topic, guides) {
 // Numbers and claims that need a source: percentages, money, and wording
 // that cites research. Each one has to sit in a paragraph that links out
 // (https). A heuristic, not proof: a person still reviews every draft.
-const CLAIM = [/\d[\d,.]*\s?%|\bpercent\b/i, /\$\s?\d/, /\b(stud(y|ies)|survey(ed|s)?|research(ers)? (shows?|finds?|found)|statistics?|according to|data (from|shows?)|reports? (by|from))\b/i];
+const CLAIM = [/\d[\d,.]*\s?%|\bpercent\b/i, /\$\s?\d/, /\d[\d,.]*\s?(¢|cents?\b)/i, /\b(stud(y|ies)|survey(ed|s)?|research(ers)? (shows?|finds?|found)|statistics?|according to|data (from|shows?)|reports? (by|from))\b/i];
 function unsourcedClaims(text) {
   const { fm, body } = frontmatter(text);
   // Body paragraphs, plus every front matter line (title, description, tldr, FAQ, CTA).
@@ -161,6 +161,15 @@ function unsourcedClaims(text) {
     if (CLAIM.some((re) => re.test(unit)) && !/\]\(https:\/\//.test(unit) && !/href="https:\/\//.test(unit)) out.push(unit.trim().slice(0, 160));
   }
   return out;
+}
+
+// A draft as it goes into content/guides: dated, with HTML comments (review
+// notes) removed so none can reach the page source.
+function asGuide(raw, date) {
+  const text = raw.replace(/\r?\n?<!--[\s\S]*?-->/g, '');
+  return /^publish_date:.*$/m.test(text)
+    ? text.replace(/^publish_date:.*$/m, `publish_date: ${date}`)
+    : text.replace(/^---\r?\n/, (m) => `${m}publish_date: ${date}\n`);
 }
 
 function run(cmd, cmdArgs, env = {}) {
@@ -196,9 +205,7 @@ function checkDraft(topic, date) {
     pass('2. Title, description, H1, canonical', ['content/guides already has this slug; not staging']);
     return results;
   }
-  const stagedText = /^publish_date:.*$/m.test(fm)
-    ? raw.replace(/^publish_date:.*$/m, `publish_date: ${date}`)
-    : raw.replace(/^---\r?\n/, (m) => `${m}publish_date: ${date}\n`);
+  const stagedText = asGuide(raw, date);
   writeFileSync(staged, stagedText);
   let html = '';
   let sitemap = '';
@@ -274,14 +281,15 @@ function checkDraft(topic, date) {
     for (const f of files) if (!existsSync(join(ROOT, 'public', 'downloads', f))) p5.push(`lane B: /downloads/${f} is missing from public/downloads`);
   }
 
-  // 6. No unsourced numbers or research claims.
+  // 6. No unsourced numbers or research claims, and no open review notes.
+  for (const m of raw.matchAll(/<!--\s*(VERIFY|TODO|FIXME|CHECK)\b[\s\S]*?-->/gi)) p6.push(`open review note: ${m[0].slice(0, 120)}`);
   for (const c of unsourcedClaims(raw)) p6.push(`needs a source link or removal: "${c}"`);
 
   pass('2. Title, description, H1, canonical', p2);
   pass('3. Internal links', p3);
   pass('4. CTA and App Store link', p4);
   pass('5. Build, sitemap, downloads', p5);
-  pass('6. No unsourced statistics', p6);
+  pass('6. No unsourced statistics or open review notes', p6);
   return results;
 }
 
@@ -365,7 +373,7 @@ function main() {
 
   // Publish: move the draft into the collection, dated today.
   const raw = readFileSync(join(DRAFTS, `${topic.slug}.md`), 'utf8');
-  const dated = /^publish_date:.*$/m.test(raw) ? raw.replace(/^publish_date:.*$/m, `publish_date: ${date}`) : raw.replace(/^---\r?\n/, (m) => `${m}publish_date: ${date}\n`);
+  const dated = asGuide(raw, date);
   markPublished(topic.slug, date); // first: it's the step that can throw
   writeFileSync(join(GUIDES, `${topic.slug}.md`), dated);
   rmSync(join(DRAFTS, `${topic.slug}.md`));

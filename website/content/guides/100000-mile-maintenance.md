@@ -68,7 +68,7 @@ Before you approve a package:
 
 You're not required to use the dealer. Any qualified shop can do the work, and you can do simpler items yourself; the timing belt is usually a job for a qualified shop.
 
-Cost varies a lot by car, engine and shop, mostly with the timing belt: on some engines it's a short job, on others much of the front of the engine comes apart. An itemized quote from two shops is the easiest way to know what's fair for your car. Keep receipts with the date, mileage and parts used.
+Cost varies a lot by car, engine and shop, mostly with the timing belt: on some engines it's a short job, on others much of the front of the engine comes apart. An itemized quote from two shops is the easiest way to know what's fair for your car. For planning the year's spending around it, see [what car maintenance costs](/guides/car-maintenance-cost/). Keep receipts with the date, mileage and parts used.
 
 ## Buying a car with around 100,000 miles?
 

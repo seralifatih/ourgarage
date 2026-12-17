@@ -83,6 +83,8 @@ Fill in one row per visit or job, the same day. Waiting a week is how details ge
 | Shop or DIY | Where, or "DIY" | Main Street Auto |
 | Cost | Total paid | $89.40 |
 
+The Cost column is also how you build a realistic [car maintenance budget](/guides/car-maintenance-cost/) after a year.
+
 Log repairs and one-off jobs too: a new battery, tires, brakes, a windshield, recall work. They're part of the car's history, and a buyer will ask about them.
 
 If you do the work yourself, keep the parts receipt with the log and note the date and mileage. That's your evidence it was done. Our guide to [keeping service records for resale](/guides/car-service-records-for-resale/) covers what buyers and warranty claims look for.
