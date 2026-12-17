@@ -3,7 +3,7 @@ title: "Free Vehicle Maintenance Log Template (Printable PDF)"
 meta_title: "Free Vehicle Maintenance Log Template (Printable PDF)"
 description: "A free printable vehicle maintenance log for your car: date, odometer, work and cost columns, plus a page to track what's due next."
 publish_date: 2026-11-24
-updated_date: 2026-12-05
+updated_date: 2026-12-17
 tldr:
   - "A free vehicle maintenance log template: a three-page printable PDF in US Letter or A4, an Excel file, or a Google Sheets copy. No sign-up."
   - "Pages 1 and 2 log each service: date, odometer, work, parts, shop and cost."
@@ -97,6 +97,20 @@ This is the page that keeps you from going overdue.
 4. **Whichever comes first wins.** If you drive a lot, the mileage arrives first. If you drive little, the date does.
 
 Each time you log a service on page 1, update the matching row on page 3.
+
+## What makes a good maintenance log for vehicle records?
+
+The test is whether someone else could read it a year from now and understand what happened to the car, without asking you. Short, consistent entries beat long ones: the same column order every time, the odometer on every row, and the part or fluid spec rather than "oil change, done." Keep one log per vehicle, even if a household shares the paperwork, so two cars' histories never get mixed up.
+
+## Using it as a car service record template
+
+When you sell the car, this log becomes its service record. A buyer will look for regular oil changes on time, the big interval items done when the manual says, and repairs explained rather than missing. Before you hand it over:
+
+- Check that every service with a receipt has a row, and every row has a date and a mileage.
+- Note anything done under warranty or as recall work, since that's part of the history too.
+- Make a copy for yourself before the original goes with the car.
+
+If you already have a stack of receipts and no log, start with the most recent and work backwards. The rows don't need to be in order to be useful.
 
 ## Tips that make a paper log work
 

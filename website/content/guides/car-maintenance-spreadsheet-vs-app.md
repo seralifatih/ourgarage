@@ -8,7 +8,7 @@ tldr:
   - "Its weakness: it never reminds you. You have to open it to find out something is due."
   - "An app sends reminders by date and mileage and lives on the phone you have at the shop."
   - "Many people use both: an app day to day, and a spreadsheet or printed log for long-term records and costs."
-keywords: ["car maintenance spreadsheet", "vehicle maintenance spreadsheet", "car maintenance spreadsheet vs app", "car maintenance tracker spreadsheet", "google sheets car maintenance", "excel car maintenance log"]
+keywords: ["car maintenance spreadsheet", "car maintenance sheet", "vehicle maintenance spreadsheet", "car maintenance spreadsheet vs app", "car maintenance tracker spreadsheet", "google sheets car maintenance"]
 related: ["car-maintenance-log-template", "best-app-to-track-car-maintenance", "car-service-records-for-resale"]
 cta_topic: "your car"
 cta_body: "Keep the log on your phone and get a notification when something falls due, by date, mileage, or both."
@@ -38,7 +38,7 @@ The honest answer depends less on the tool than on you. A spreadsheet that you u
 - **It's yours for good.** The file doesn't depend on a company staying in business or an app staying in the App Store. You can keep it for as long as you own the car and hand it to the next owner.
 - **Sharing is free.** With a Google or Microsoft account, a shared file lets everyone in the household see and edit the same log.
 
-If you want a head start, our [car maintenance log template](/guides/car-maintenance-log-template/) has an Excel file and a Google Sheets copy, each with a service log and a tab that works out what's due next from your intervals.
+If you want a head start, our [car maintenance log template](/guides/car-maintenance-log-template/) has an Excel file and a Google Sheets copy of a ready-made car maintenance sheet, each with a service log and a tab that works out what's due next from your intervals.
 
 ## What does an app do better?
 
