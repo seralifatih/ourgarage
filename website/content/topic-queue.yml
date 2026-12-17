@@ -1,0 +1,104 @@
+# Weekly guide queue, read and updated by scripts/publish.mjs.
+#
+# How it works
+# - Each slot publishes the next planned topic in its lane, in the order
+#   listed, at 10:00 Istanbul time on Tuesday and Saturday (07:00 UTC, see
+#   .github/workflows/weekly-publish.yml). The settings below say which lane
+#   each day takes. Both take lane A until lane B has planned topics.
+# - A topic can only publish once its draft exists at content/drafts/<slug>.md
+#   (written and reviewed beforehand). No draft, nothing is published.
+# - Before publishing, every check in publish.mjs has to pass. If one fails the
+#   draft stays a draft and the run fails with the reason.
+# - auto_publish: false means a run only checks the next draft and prints a
+#   summary. Set it to true to let runs publish. The AUTO_PUBLISH environment
+#   variable overrides it for a single run.
+#
+# Write each value on one line. Comments go on their own line: there are no
+# inline comments, so "status: planned # note" would never publish.
+#
+# Topic fields
+#   slug       URL slug, becomes /guides/<slug>/
+#   keyword    target keyword; must not be one another guide already targets
+#   lane       A = informational, B = linkable printable or template (must
+#              link a file in public/downloads/)
+#   landing    the landing page the guide links to: / or /family/
+#   hub        topic cluster hub the guide must link to (see the internal
+#              linking rules); blank if none
+#   angle      what the guide covers and what it must stay out of
+#   must_link  guides the draft has to link to (a link to one not live yet
+#              still counts; it renders once that guide publishes)
+#   title_includes  word the draft's title must contain
+#   status     planned: publishes when its slot comes
+#              pending-serp-check: a candidate, never published until you
+#              change it to planned
+#              published: set by publish.mjs, with the date
+
+settings:
+  auto_publish: false
+  timezone: Europe/Istanbul
+  # Lane B is empty for now, so both days take lane A. Set tuesday back to B
+  # (or saturday) once lane B has planned topics.
+  saturday: A
+  tuesday: A
+  # 2026-12-19: first weekly slot is Tuesday 2026-12-22.
+  # 2026-12-26: Christmas week, one guide only.
+  skip_dates: [2026-12-19, 2026-12-26]
+
+topics:
+  # Lane A: informational, in this order. Expected slots:
+  # 12-22 cost, 12-29 hybrid, 01-02 reset, 01-05 electric, 01-09 preventative.
+  - slug: car-maintenance-cost
+    keyword: car maintenance cost
+    lane: A
+    landing: /
+    hub: car-maintenance-log-template
+    angle: "What a car costs to maintain: routine service vs. repairs, and how to budget and track it. Only sourced figures (for example AAA's published driving-cost study); no invented numbers. Link the 100,000-mile and lease guides."
+    must_link: [100000-mile-maintenance, lease-car-maintenance]
+    status: planned
+
+  - slug: hybrid-car-maintenance
+    keyword: hybrid car maintenance
+    lane: A
+    landing: /
+    hub: car-maintenance-schedule-by-mileage
+    angle: "What's different about maintaining a hybrid and what stays the same: engine oil, brakes, the 12-volt battery, the hybrid battery and its cooling. A separate page from electric car maintenance, and the two link to each other."
+    must_link: [electric-car-maintenance]
+    status: planned
+
+  - slug: reset-oil-change-reminder
+    keyword: reset oil change reminder
+    lane: A
+    landing: /
+    hub: how-often-to-change-oil
+    angle: "How to reset the oil change or maintenance reminder on the dashboard after an oil change. The title says plainly that it's about resetting the dashboard reminder, so it doesn't compete with oil-change-reminder-app (setting up a reminder). General steps plus the owner's manual; no invented per-model button sequences."
+    must_link: [oil-change-reminder-app]
+    title_includes: reset
+    status: planned
+
+  - slug: electric-car-maintenance
+    keyword: electric car maintenance
+    lane: A
+    landing: /
+    hub: car-maintenance-schedule-by-mileage
+    angle: "Maintenance for battery-electric cars: what goes away (engine oil, spark plugs, timing belt), what stays (tires, brakes, cabin filter, battery coolant, the 12-volt battery). A separate page from hybrid car maintenance, and the two link to each other."
+    must_link: [hybrid-car-maintenance]
+    status: planned
+
+  - slug: vehicle-preventative-maintenance
+    keyword: vehicle preventative maintenance
+    lane: A
+    landing: /
+    hub: car-maintenance-schedule-by-mileage
+    angle: "What preventive maintenance is, how it differs from repairs, and what it covers. Stay out of the mileage schedule and service frequency; link to the schedule guide and how-often-should-a-car-be-serviced for those."
+    must_link: [how-often-should-a-car-be-serviced]
+    status: planned
+
+  # Lane B: candidates only, waiting for a SERP check. Slugs are tentative.
+  # Per-make schedules (Honda Civic, VW) were dropped: keywords.md rules out per-make numbers.
+  - slug: summer-car-maintenance-tips
+    keyword: summer vehicle maintenance tips
+    lane: B
+    landing: /
+    hub: printable-car-maintenance-checklist
+    angle: "Summer checks: A/C, coolant, battery, tires and tire pressure in heat. Targets the summer query only, never plain \"car maintenance checklist\"; links to the printable checklist."
+    status: pending-serp-check

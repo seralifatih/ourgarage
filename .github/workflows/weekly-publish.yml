@@ -1,0 +1,72 @@
+name: Weekly guide
+
+# Publishes the next guide from website/content/topic-queue.yml twice a week:
+# Saturday (lane A) and Tuesday (lane B) at 10:00 Istanbul time, 07:00 UTC.
+# GitHub may start scheduled runs some minutes late.
+#
+# With auto_publish: false in the queue file (the default) a run only checks
+# the next draft and writes a summary. When a guide is published, this commits
+# it and starts the Website workflow to deploy it.
+on:
+  schedule:
+    - cron: '0 7 * * 2,6'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Run as if it were this date (YYYY-MM-DD); blank = today'
+        required: false
+
+concurrency:
+  group: weekly-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the published guide
+      actions: write # start the Website deploy, keepalive
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - run: npm ci
+
+      - name: Check and publish
+        id: publish
+        env:
+          PUBLIC_APPSTORE_PT: ${{ vars.APPSTORE_PT }}
+          DATE_ARG: ${{ inputs.date }}
+        run: node scripts/publish.mjs ${DATE_ARG:+--date "$DATE_ARG"}
+
+      # Pushes made with the workflow token don't trigger other workflows, so
+      # the deploy is started explicitly.
+      - name: Commit and deploy
+        if: steps.publish.outputs.published != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.publish.outputs.published }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add content
+          git commit -m "content(website): publish ${URL}"
+          git pull --rebase
+          git push
+          gh workflow run website.yml --ref "${{ github.ref_name }}"
+
+      # Scheduled workflows stop after 60 days without repository activity.
+      - name: Keep schedule alive
+        if: always() && github.event_name == 'schedule'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/weekly-publish.yml/enable"

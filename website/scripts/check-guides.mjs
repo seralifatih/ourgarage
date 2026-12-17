@@ -2,12 +2,15 @@
 //
 //   npm run check            unpublished guides only (publish_date after today, UTC)
 //   npm run check -- --all   every guide
+//   npm run check -- --only <slug>   one guide, whatever its date (used by publish.mjs)
 //
 // Exits 1 if any guide fails. Rules that live guides predate (TL;DR, meta
 // title, 4–8 links) are only enforced on unpublished guides unless --all.
 import { readdirSync, readFileSync } from 'node:fs';
 
 const all = process.argv.includes('--all');
+const onlyAt = process.argv.indexOf('--only');
+const only = onlyAt > -1 ? process.argv[onlyAt + 1] : undefined;
 const dir = new URL('../content/guides/', import.meta.url);
 // Same override as site.ts, so `BUILD_DATE=… npm run check` matches that build.
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
@@ -34,7 +37,7 @@ for (const slug of [...slugs].sort()) {
     failed++;
     continue;
   }
-  if (!all && !(date > today)) continue;
+  if (only ? slug !== only : !all && !(date > today)) continue;
 
   const problems = [];
   const title = field(fm, 'title') ?? '';
@@ -85,6 +88,10 @@ for (const slug of [...slugs].sort()) {
   console.log(`${status} ${date}  ${slug}  (${words} words, ${unique.size} links)`);
   for (const p of problems) console.log(`       - ${p}`);
   if (problems.length) failed++;
+}
+if (only && !slugs.has(only)) {
+  console.error(`No guide "${only}" in content/guides.`);
+  process.exit(1);
 }
 if (failed) {
   console.error(`\n${failed} guide(s) need fixes.`);
