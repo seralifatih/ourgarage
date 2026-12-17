@@ -66,9 +66,7 @@ The fastest way to a realistic budget is a year of your own numbers. Every time 
 
 - **On paper:** our free [car maintenance log template](/guides/car-maintenance-log-template/) has a Cost column on every row, so the yearly total is a matter of adding it up.
 - **In a spreadsheet:** a spreadsheet makes totals per year and cost per mile easy. See [spreadsheet vs. app](/guides/car-maintenance-spreadsheet-vs-app/) for the trade-offs.
-- **In an app:** a [maintenance reminder app](/) keeps the schedule and the history on your phone, along with the costs you log in the app.
-
-<!-- VERIFY: does logging service costs in OurGarage need Premium? Waiting on the owner's answer; keep the neutral wording above until then. publish.mjs won't publish while this note is here. -->
+- **In an app:** a [maintenance reminder app](/) keeps the schedule and the history on your phone, along with the costs you log in the app (cost logging is a Premium feature).
 
 Keep the receipts with the log. They back up every number when you sell the car or make a warranty claim.
 
