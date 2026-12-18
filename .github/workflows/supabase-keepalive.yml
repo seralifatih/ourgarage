@@ -17,9 +17,11 @@ name: Supabase Keepalive
 
 on:
   schedule:
-    # Daily. GitHub often starts scheduled runs hours late, so daily keeps a
-    # wide margin under Supabase's seven days.
-    - cron: "0 6 * * *"
+    # Every six hours, as an experiment. Daily writes (2026-12-09 to 12-17,
+    # ping_count 9) still drew a second pause warning on 2026-12-18. Supabase
+    # does not define "sufficient activity"; if this also fails, Pro is the
+    # only sure fix.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
