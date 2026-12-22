@@ -1,4 +1,5 @@
 ---
+publish_date: 2026-12-22
 title: "Car Maintenance Cost: How to Budget for Service and Repairs"
 meta_title: "Car Maintenance Cost: What to Budget and How to Track It"
 description: "What AAA's 2026 figures say new-car maintenance costs, why an older car is different, and how to build a maintenance budget from your own schedule."

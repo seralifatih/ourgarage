@@ -55,7 +55,8 @@ topics:
     hub: car-maintenance-log-template
     angle: "What a car costs to maintain: routine service vs. repairs, and how to budget and track it. Only sourced figures (for example AAA's published driving-cost study); no invented numbers. Link the 100,000-mile and lease guides."
     must_link: [100000-mile-maintenance, lease-car-maintenance]
-    status: planned
+    status: published
+    published: 2026-12-22
 
   - slug: hybrid-car-maintenance
     keyword: hybrid car maintenance
