@@ -20,7 +20,7 @@ faq:
   - q: "What if I drive very few miles a year?"
     a: "Follow the time limits as well as the mileage. Oil, brake fluid, coolant, wiper blades and batteries all age with time, so a low-mileage car still needs regular service. Most manuals say whichever comes first."
   - q: "Do electric vehicles follow the same schedule?"
-    a: "No. EVs have no engine oil, spark plugs or timing belt, but they still need tire rotations, cabin air filters, brake fluid, wiper blades and periodic inspections. Check the EV's owner's manual for its own schedule."
+    a: "No. EVs have no engine oil, spark plugs or timing belt, but they still need tire rotations, cabin air filters, brake fluid, wiper blades and periodic inspections. Check the EV's owner's manual for its own schedule. Hybrids keep most of the gas schedule; see [maintaining a hybrid](/guides/hybrid-car-maintenance/)."
 ---
 
 <p class="answer"><strong>Short answer:</strong> most cars need an oil change every 5,000 to 10,000 miles, a tire rotation every 5,000 to 7,500 miles, air filters every 12,000 to 30,000 miles, and fluid and part replacements at larger milestones such as 30,000, 60,000 and 100,000 miles. Every car's schedule is different, so the chart below is a starting point. Copy the exact numbers from your owner's manual.</p>

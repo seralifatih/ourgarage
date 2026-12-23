@@ -15,10 +15,18 @@ const dir = new URL('../content/guides/', import.meta.url);
 // Same override as site.ts, so `BUILD_DATE=… npm run check` matches that build.
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const slugs = new Set(readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
-// Drafts waiting in content/drafts/ are valid link targets: a link to one
-// renders as plain text until it publishes (see finishGuideHtml).
+// Drafts waiting in content/drafts/, and topics planned in the queue whose
+// draft isn't written yet, are valid link targets: a link to one renders as
+// plain text until it publishes (see finishGuideHtml).
 const draftsDir = new URL('../content/drafts/', import.meta.url);
 const drafts = new Set(existsSync(draftsDir) ? readdirSync(draftsDir).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => f.slice(0, -3)) : []);
+const queueFile = new URL('../content/topic-queue.yml', import.meta.url);
+if (existsSync(queueFile)) {
+  for (const block of readFileSync(queueFile, 'utf8').split(/^\s*-\s+slug:/m).slice(1)) {
+    const slug = block.match(/^\s*(\S+)/)?.[1];
+    if (slug && /^\s+status:\s*planned\s*$/m.test(block)) drafts.add(slug);
+  }
+}
 
 const PILLARS = new Set(['car-maintenance-schedule-by-mileage']);
 

@@ -71,7 +71,7 @@ Replace it with the type your owner's manual specifies. Cars with start-stop sys
 
 ## Hybrids and EVs: the 12-volt battery
 
-Most hybrids and electric cars still have a small 12-volt battery alongside the big drive battery. It runs the lights, locks and computers, and it's what wakes the car up. It wears out like a regular car battery, and when it goes, a car with a perfectly healthy drive battery may refuse to switch on. Ask for it to be tested at service visits once it's a few years old. The high-voltage battery is a separate part with its own warranty; the warranty booklet gives its terms.
+Most hybrids and electric cars still have a small 12-volt battery alongside the big drive battery. It runs the lights, locks and computers, and it's what wakes the car up. It wears out like a regular car battery, and when it goes, a car with a perfectly healthy drive battery may refuse to switch on. Ask for it to be tested at service visits once it's a few years old. The high-voltage battery is a separate part with its own warranty; the warranty booklet gives its terms. For the rest of a hybrid's upkeep, see [hybrid car maintenance](/guides/hybrid-car-maintenance/).
 
 ## Making your next battery last longer
 

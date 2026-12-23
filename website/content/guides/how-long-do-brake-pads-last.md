@@ -69,7 +69,7 @@ Write that number down. If the front pads measure 6 millimeters at one service a
 
 ## Hybrids, EVs and cars that sit a lot
 
-Hybrids and electric cars use regenerative braking, where the motor slows the car and recovers energy. The friction brakes do less work, so pads often last much longer. That doesn't mean the brakes can be ignored: brakes that are rarely used can develop rust on the rotors or sticking caliper parts. Follow the inspection interval in the manual even if the pads look thick.
+Hybrids and electric cars use regenerative braking, where the motor slows the car and recovers energy. The friction brakes do less work, so pads often last much longer. That doesn't mean the brakes can be ignored: brakes that are rarely used can develop rust on the rotors or sticking caliper parts. Follow the inspection interval in the manual even if the pads look thick. Our [hybrid maintenance guide](/guides/hybrid-car-maintenance/) covers the other items that change on a hybrid.
 
 The same applies to cars that sit for long periods; see [low-mileage car maintenance](/guides/low-mileage-car-maintenance/).
 
